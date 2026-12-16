@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata · Generations</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="markets.css">
+<link rel="stylesheet" href="generations.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m2 23 12-18 6 9 5-7 13 19-18 10L2 26m5-1 7-10 6 8 5-7 6 9-11 6-7-4 2-3 5 3 5-4 2-3"/></svg>Strata</div>
+  <span class="subtitle">Generations</span><a class="marketLink" id="atlas" href="index.html">← Atlas</a>
+  <button id="load">Open save</button><button id="download" disabled>Save branch ↓</button>
+  <input id="file" type="file" accept=".json" hidden>
+</div></header>
+<main class="wrap">
+  <p id="notice" role="status">Surveying the country and assembling the first census…</p>
+  <div id="interface" hidden>
+    <div class="countryTitle">
+      <div><div class="eyebrow" id="region"></div><h1 id="dateTitle"></h1></div>
+      <div class="row"><button id="advance">+ 1 year</button><label>To year <input type="number" min="27" id="target" value="65"></label>
+        <button class="primary" id="run">Run history</button><button id="pause" hidden>Pause</button></div>
+    </div>
+    <details id="controls">
+      <summary>Simulation settings &amp; scheduled events <span id="scheduled"></span></summary>
+      <div class="inset">
+        <div class="row">
+          <label>History seed <input id="history" type="number" min="0"></label>
+          <label>Weather seed <input id="weather" type="number" min="0"></label>
+          <label>Decline in years <input id="decline" type="number" min="1"></label>
+          <label>Surviving % <input id="floor" type="number" min="0" max="100"></label>
+          <label>Shared levy % <input id="dues" type="number" min="0" max="100"></label>
+        </div>
+        <p>Apply changes from the next year, or start a fresh history on this terrain. A fresh start resets events and uses the new history seed. Save your current branch first.</p>
+        <div class="row"><button id="apply">Apply to future</button><button id="restart">Restart from year 26</button></div>
+        <hr>
+        <div class="row">
+          <label>Year <input id="when" type="number" value="35"></label>
+          <select id="event" aria-label="Event"><option value="drought">Harvest loss</option><option value="plague">Fictional plague</option><option value="crop">Medicinal plant</option><option value="source">Magic source</option></select>
+          <select id="where" aria-label="Affected village"></select>
+          <select id="sex" aria-label="Population" hidden><option value="">Everyone</option><option value="F">Females</option><option value="M">Males</option></select>
+          <label id="strengthLabel"><span id="measure">Loss %</span><input id="strength" type="number" min="1" max="100" value="35"></label>
+          <button id="schedule">Schedule</button>
+        </div>
+        <div id="queue"></div>
+      </div>
+    </details>
+    <div id="metrics" class="metrics"></div>
+    <div class="row" id="jump">
+      <span id="rulesLabel"></span><button id="enable" hidden>Enable realms from next year</button>
+      <a href="#plans" id="comparePlans">Compare plans</a><a href="#farmland" id="farmJump" hidden>Farmland</a>
+      <a href="#resTitle">People</a><a class="realmOnly" href="#training">Food &amp; training</a><a href="#dayPanel">Workday</a><a class="realmOnly" href="#courts">Kingdoms</a>
+      <a class="realmOnly" href="#workshops">Crafts</a><a class="realmOnly" href="#vaultPanel">Vaults</a>
+      <a class="realmOnly" href="#archivePanel">Archives</a><a href="#chronicle">Chronicle</a>
+    </div>
+    <section id="comparison">
+      <div class="panelTitle"><div><h2 id="compareTitle">Compare two histories</h2><span id="compareHint">Keep this run as a reference, then restart or open another save of the same country.</span></div>
+        <div class="row"><button id="pinRun">Keep reference</button><button id="swap" hidden>Swap histories</button><button id="clear" hidden>Clear reference</button>
+        <a id="example" class="marketLink" href="generations.html?experiment=plant" target="_blank" rel="noopener">Try plant experiment ↗</a></div></div>
+      <div id="difference" hidden></div>
+    </section>
+    <div class="overview">
+      <section>
+        <div class="panelTitle"><h2>Settlements</h2><select id="overlay" aria-label="Map layer"><option>Population</option><option>Food shortages</option><option>Magic</option><option>Medicinal plant</option><option>Kingdoms</option><option>Urban growth</option></select></div>
+        <canvas id="land" width="1000" height="940" aria-label="Country map. Select a settlement or use the village menu."></canvas>
+        <div id="mapKey"></div>
+      </section>
+      <section>
+        <div class="panelTitle"><h2 id="placeType">Village plan</h2><div class="row"><select id="district" aria-label="District" hidden></select><select id="villageSelect" aria-label="Village"></select></div></div>
+        <div class="summary" id="townInfo"></div>
+        <canvas id="planMap" width="1440" height="720" aria-label="Select a roof or a path"></canvas>
+        <div class="summary" id="planSummary"></div>
+        <div id="villageBooks" class="row" hidden></div>
+        <div class="inset">
+          <div class="panelTitle"><h2 id="placeTitle"></h2><select id="place" aria-label="Building"></select></div>
+          <div id="placeInfo"></div>
+        </div>
+      </section>
+    </div>
+    <details id="plans">
+      <summary>Compare settlement plans</summary>
+      <div class="panelTitle">
+        <div><h2 id="planYear"></h2><span class="subtle">Each view covers 144 × 72 m. Choose a plan to inspect it.</span></div>
+        <div class="row"><button id="prevPlans">Previous</button><span id="planRange"></span><button id="nextPlans">Next</button></div>
+      </div>
+      <div id="planGrid"></div>
+    </details>
+    <section id="farmland" hidden>
+      <div class="panelTitle">
+        <h2 id="farmTitle">Farmland</h2>
+        <div class="row"><select id="farmPlace" aria-label="Compare village harvests"></select>
+          <select id="farmLayer" aria-label="Land layer"><option>Land use</option><option>Soil</option><option>Rainfall</option><option>Flood risk</option></select></div>
+      </div>
+      <div class="farmGrid">
+        <div class="inset">
+          <div id="fieldMap" role="group" aria-label="Select a square kilometre around the village"></div>
+          <div id="fieldKey"></div>
+          <div class="subtle">North up · 1 km squares · ◆ village centre</div>
+        </div>
+        <div>
+          <div class="inset" id="ground"></div>
+          <div class="inset" id="farmSummary"></div>
+          <div class="scroll" id="harvest"></div>
+          <div class="inset subtle" id="farmTrade"></div>
+        </div>
+      </div>
+    </section>
+    <section id="dayPanel" hidden></section>
+    <div class="overview">
+      <section>
+        <div class="panelTitle"><h2>Country census</h2><select id="trend" aria-label="Measure"><option value="population">Population</option><option value="births">Births</option><option value="deaths">Deaths</option><option value="hunger">Food shortfall</option><option value="untreated">Untreated cases</option><option value="medicine">Remedies produced</option><option value="crops">Villages with plant</option><option value="trade">Trade value</option><option value="tools">Missing tools</option><option value="density">Creature density %</option><option value="great">Great wizards</option><option value="mages">All mages</option><option value="relics">Seals</option></select></div>
+        <div class="inset">
+          <canvas id="series" width="1000" height="190"></canvas>
+          <label>Inspect census <input id="sample" type="range" min="0" max="0" value="0"></label>
+          <p id="numbers"></p>
+          <div id="pyramid"></div><div id="occupations"></div>
+        </div>
+      </section>
+      <section>
+        <div class="panelTitle"><h2 id="resTitle">Residents</h2><select id="resident" aria-label="Resident"></select></div>
+        <div class="row lookup"><label>Find anyone <input type="search" id="lookup" placeholder="Name or household" maxlength="80"></label>
+          <select id="matches" aria-label="All current and former residents matching search" hidden></select></div>
+        <div id="person" class="inset"></div>
+        <div class="panelTitle"><h2>Village accounts</h2><span id="cash"></span></div>
+        <div class="inset" id="annual"></div>
+        <div class="scroll"><table><thead><tr><th>December</th><th>Made</th><th>In</th><th>Used</th><th>Out</th><th>Stock</th><th>Short</th></tr></thead><tbody id="goods"></tbody></table></div>
+      </section>
+    </div>
+    <div id="realms" hidden>
+      <section id="training">
+        <div class="panelTitle"><h2>Food &amp; training</h2><span id="trainingYear"></span></div>
+        <div class="overview">
+          <div class="inset" id="livelihood"></div>
+          <div class="inset" id="qualifications"></div>
+        </div>
+        <details class="inset"><summary>Compare settlements and find masters</summary>
+          <div id="masters"></div>
+          <div class="scroll" id="labourList"></div>
+        </details>
+      </section>
+      <div class="overview">
+        <section id="courts">
+          <div class="panelTitle"><h2>Kingdoms</h2><select id="crown" aria-label="Kingdom"></select></div>
+          <div id="succession" class="inset"></div>
+        </section>
+        <section id="workshops">
+          <div class="panelTitle"><h2>Crafts &amp; makers</h2><select id="craftSite" aria-label="Workshop settlement"></select></div>
+          <div id="fixtures" class="inset"></div>
+        </section>
+      </div>
+      <section id="vaultPanel"></section>
+      <section id="archivePanel">
+        <div class="panelTitle"><h2>Surviving records</h2><select id="library" aria-label="Archive"></select></div>
+        <div class="inset">
+          <div class="row">
+            <label>Repository <select id="shelf"></select></label>
+            <label>Received by year <input id="receivedBy" type="number" min="0" step="1"></label>
+            <button id="latestBooks">Present year</button>
+            <button id="nextBooks">Next village with records</button>
+          </div>
+          <p id="bookCount" role="status"></p>
+          <div id="folio" hidden>
+            <div class="row">
+              <label>Illustrated register <select id="leaf"></select></label>
+              <label>Interpretation <select id="medium"><option value="book">Manuscript</option><option value="panel">Painted panel</option><option value="relief">Stone relief</option></select></label>
+              <label id="compareLeaf">Compare account <select id="edition"></select></label>
+            </div>
+            <p class="subtle">Modern interpretations of surviving words. The images are invented. A transcript and its source count as one account.</p>
+            <div id="reading" aria-live="polite"></div>
+          </div>
+          <div id="documents" role="region" aria-label="Local register entries" tabindex="0"></div>
+        </div>
+      </section>
+    </div>
+    <section id="chronicle">
+      <div class="panelTitle"><h2>Chronicle</h2><div class="row">
+        <select id="scope" aria-label="Chronicle scope"><option value="town">Current village</option><option value="all">Whole country</option></select>
+        <label>Through year <input id="through" type="number" min="26" placeholder="Latest"></label>
+        <select id="filterLog" aria-label="Chronicle events"><option value="">All events</option><option value="life">Families</option><option value="places">Buildings</option><option value="trade">Occupations</option><option value="magic">Magic</option><option value="events">World events</option><option value="rulers">Kingdoms</option><option value="craft">Crafts &amp; skills</option><option value="vaults">Vaults &amp; relics</option></select></div>
+      </div>
+      <div class="inset" id="records"></div>
+    </section>
+    <p id="notes">The census slider shows past country totals. Buildings, people and accounts show the current year. Each food unit is one adult’s monthly ration. Starts with the first 25 years of settlement and a new wave of migrant families. Saves stay on your computer.</p>
+  </div>
+</main>
+<script src="planet.js"></script><script src="watershed.js"></script><script src="ecology.js"></script>
+<script src="territory.js"></script><script src="village.js"></script><script src="settlement.js"></script>
+<script src="village-map.js"></script><script src="country.js"></script><script src="country-map.js"></script>
+<script src="day.js"></script><script src="day-view.js"></script>
+<script src="families.js"></script><script src="skills.js"></script><script src="crafting.js"></script>
+<script src="society.js"></script><script src="vaults.js"></script><script src="vault-view.js"></script><script src="archive.js"></script>
+<script src="archive-art.js"></script>
+<script src="farming.js"></script><script src="economy.js"></script><script src="livelihood.js"></script><script src="schools.js"></script>
+<script src="census.js"></script><script src="generations.js"></script>
+<script src="farm-view.js"></script><script src="realm-view.js"></script><script src="register.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Strata.Contracts/Strata.Contracts.csproj" />
+    <ProjectReference Include="../Strata.Core/Strata.Core.csproj" />
+  </ItemGroup>
+</Project>

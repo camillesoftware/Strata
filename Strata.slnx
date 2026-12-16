@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="src/Strata.Contracts/Strata.Contracts.csproj" />
+  <Project Path="src/Strata.Core/Strata.Core.csproj" />
+  <Project Path="src/Strata.Simulation/Strata.Simulation.csproj" />
+  <Project Path="src/Strata.Storage/Strata.Storage.csproj" />
+  <Project Path="src/Strata.Diagnostics/Strata.Diagnostics.csproj" />
+  <Project Path="src/Strata.Generator/Strata.Generator.csproj" />
+</Solution>

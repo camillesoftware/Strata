@@ -1,0 +1,20 @@
+STRATA    /    EDRIN EXPLORER    /    Windows x64
+
+Extract everything and open Windows\Strata.exe.
+You start above Heatherwood, paused at year 26.
+
+Drag or use WASD or arrows to pan. Shift moves faster.
+Wheel over a point to zoom. Click to inspect. Double-click to focus.
+Use Planet, Region, Fields, Village and House as camera shortcuts.
+Auto roofs opens occupied houses as you get closer. Try clicking a hearth.
+
+Play and Reverse run the history in either direction. Pause with Space.
+Step a year with -1 or +1 or scrub the slider to any year from 26 to 185.
+This is a read-only annual replay of one simulation across 56 settlement sites.
+The house inspector follows a building as its occupants change.
+
+World atlas opens terrain tools and the workshop. Explore Edrin returns here.
+Detailed history is limited to the Edrin survey. The village archive examples
+are separate runs. Existing saves are untouched.
+
+See Windows\EXPLORER.md for controls, limits and keyboard shortcuts.

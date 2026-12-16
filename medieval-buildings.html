@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who lives here? · Strata field atlas</title>
+<style>
+:root{--ink:#203b35;--muted:#52645e;--line:#d7d6c8;--paper:#f7f5ed;--red:#974323;--pine:#183d36}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 'Segoe UI',sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font:normal 1em/1.12 Georgia,serif}
+header{background:var(--pine);color:#fffcf1}
+.wrap{max-width:1440px;margin:auto;padding:0 4vw}
+header .wrap,.row,.actions,footer>div,.legend{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header .wrap{padding-block:20px}h1{font-size:clamp(28px,3vw,42px)}h2{font-size:clamp(26px,2.6vw,36px)}
+.kicker,nav h3{font:bold 11px/1.5 'Segoe UI',sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+header .kicker{color:#e8c998;margin-bottom:3px}
+a{color:inherit;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:transparent;border-radius:4px;padding:8px 14px;font-weight:600;font-size:14px}
+button:hover{background:#e9e7da}button:focus-visible,a:focus-visible{outline:3px solid #cc7930;outline-offset:3px}
+header button{border-color:#adbcaf}header button:hover,header [aria-pressed=true]{background:#f4e7c9;color:var(--pine)}
+.actions{font-size:14px}
+main.wrap{display:grid;grid-template-columns:202px 1fr;gap:3vw;padding-block:32px 20px}
+nav{border-right:1px solid var(--line);padding-right:16px}
+nav h3{margin:18px 0 7px 10px}nav h3:first-child{margin-top:0}
+nav button{display:flex;align-items:baseline;gap:11px;border:0;width:100%;font-weight:500;text-align:left;padding:9px 10px;white-space:nowrap}
+nav button span{font:12px monospace;opacity:.75}
+nav [aria-current]{background:var(--pine);color:white}
+article{min-width:0}.row .kicker{margin-bottom:5px}
+.pair{display:grid;grid-template-columns:1.8fr 1fr;gap:26px;margin-top:22px}
+figure{margin:0;min-width:0}
+.sheet{border:1px solid #cccbbd;border-radius:4px;background-color:#fffcf3;background-image:linear-gradient(#d0c9b42d 1px, transparent 1px),linear-gradient(90deg,#d0c9b42d 1px, transparent 1px);background-size:19px 19px}
+svg{display:block;width:100%;height:auto}
+.legend{justify-content:center;padding:8px 8px 14px;font-size:12px;color:#344b46;gap:12px}
+.legend i{display:inline-block;width:10px;height:10px;border:1px solid #66746b;margin-right:4px}
+figcaption{font-size:14px;color:var(--muted);padding:12px 0}
+#measure{font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
+aside h3{font-size:25px}
+ol{list-style:none;padding:0;margin:10px 0 16px;font-size:15px}
+li{display:flex;gap:10px;border-top:1px solid var(--line);padding:10px 0}
+li b{background:var(--red);color:white;border-radius:50%;font-size:12px;flex:none;text-align:center;width:21px;height:21px;line-height:21px;margin-top:2px}
+#reveal{width:100%;background:var(--pine);color:white;padding:11px}
+#reveal:hover{background:#28594f}
+#answer{background:#e9ebdf;border-left:4px solid #637b65;margin:14px 0 18px;padding:19px 22px}
+#answer h3{font-size:24px;margin:3px 0 8px}
+#answer p{max-width:86ch}#answer p+p{margin-top:7px}
+footer{color:var(--muted);font-size:13px;padding:16px 0 26px}footer>div{border-top:1px solid var(--line);padding-top:14px}
+#source{font-size:14px;color:var(--red)}
+@media(max-width:1120px){main.wrap{grid-template-columns:1fr;gap:18px;padding-top:14px}nav{display:flex;gap:4px;overflow:auto;padding:0 0 8px;border:0}nav h3{display:none}nav button{width:auto}}
+@media(max-width:800px){.pair{grid-template-columns:1fr;gap:10px;margin-top:12px}.row{gap:10px}.actions{gap:10px}header .wrap{padding-block:14px}aside h3{font-size:21px}.legend{gap:8px;font-size:11px}.row button{padding:6px 9px}ol{margin-bottom:6px}#answer{margin-top:16px}h2{font-size:25px}}
+@media print{nav,button,.actions{display:none}main.wrap{display:block}.pair{grid-template-columns:1.7fr 1fr}header{color:var(--pine)}*{print-color-adjust:exact}}
+.regions{display:flex;gap:4px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--line)}
+.regions [aria-pressed=true]{color:#fff;background:var(--pine)}
+.regions button{border:0;font-size:14px;padding:7px 13px}
+main.wrap{padding-top:18px}
+details{margin:16px 0 4px;padding:12px 16px;background:#eaece2;border-radius:4px;font-size:14px}
+summary{font-weight:600;cursor:pointer}
+.sunControls{display:flex;gap:12px 22px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.sunControls label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+input{accent-color:var(--pine);width:106px}
+select{font:inherit;color:inherit;background:var(--paper);border:1px solid #a3aa9b;border-radius:3px;padding:4px}
+#wall{height:22px;background:linear-gradient(to right,#395a57 0 var(--shade),#edc277 var(--shade) 100%);margin:6px 0;border-radius:2px}
+.ends{display:flex;justify-content:space-between;font-size:12px}#solarText{margin:8px 0 4px}
+@media(max-width:650px){.regions button{font-size:12px;padding:6px}.regions{gap:1px}.sunControls{display:grid}}
+@media print{.regions{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><div class="kicker">Strata &nbsp; / &nbsp; Medieval field atlas</div><h1>Who lives here?</h1></div>
+<div class="actions"><a href="MEDIEVAL-BUILDINGS.md">Research guide ↗</a><button id="quiz" aria-pressed="false">Hide uses &amp; room names</button></div>
+</div></header>
+<div class="wrap regions" id="regions" role="group" aria-label="Jump to a region"></div>
+<main class="wrap">
+<nav aria-label="Example plans"></nav>
+<article>
+<div class="row"><div aria-live="polite"><div class="kicker" id="index"></div><h2 id="title"></h2></div>
+<div class="actions"><button id="prev" aria-label="Previous plan">← Previous</button><button id="next">Next →</button></div></div>
+<div class="pair">
+<figure>
+<div class="sheet">
+<svg viewBox="0 0 620 406" role="img" aria-labelledby="diagramTitle diagramDesc" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="legend"></div>
+</div>
+<figcaption><span id="measure"></span><span id="site"></span></figcaption>
+</figure>
+<aside><h3>What can you infer?</h3><ol></ol><button id="reveal" aria-expanded="false" aria-controls="answer">Reveal the story ↓</button></aside>
+</div>
+<section id="answer" hidden><div class="kicker" id="kind"></div><h3 id="people"></h3><p id="reading"></p><p id="history"></p></section>
+<a id="source" target="_blank" rel="noopener"></a>
+<details id="sun">
+<summary>Compare noon sunlight · <span id="latSummary"></span></summary>
+<p style="margin-top:10px">Try the same courtyard at different latitudes. A 5 m roof edge stands due south of the wall shown below. This separate experiment assumes flat ground and a clear horizon.</p>
+<div class="sunControls">
+<label>Latitude <input id="latitude" type="range" min="36" max="70" value="38"><output id="north" for="latitude"></output></label>
+<label>Season <select id="season"><option value="-23.4">Winter solstice</option><option value="0">Equinox</option><option value="23.4">Summer solstice</option></select></label>
+<label>Gap <input id="gap" type="range" min="2" max="30" value="8"><output id="spacing" for="gap"></output></label>
+</div>
+<div class="ends"><span>Ground · shade</span><span>Sunlit · 5 m high</span></div>
+<div id="wall" aria-hidden="true"></div>
+<p id="solarText" aria-live="polite"></p>
+<small>Plans start at rounded example latitudes. Change the latitude to compare sites. A ridge, cloud or neighbouring roof may block additional light.</small>
+</details>
+</article>
+</main>
+<footer class="wrap"><div><p>Original scenarios inspired by medieval sites. Each drawing uses its own scale. Areas omit wall thickness.</p><p>North is up · Wall gaps mark connections</p></div></footer>
+<script>
+// Rooms use metres from the northwest of the plan. A range can include several rooms.
+// The last item in a room identifies a field note. Open areas are excluded from floor totals.
+const plans = [
+{
+place:'Flint Lane',type:'Small cottage',level:'Ground floor',
+rooms:[[0,0,5,6,'Hall',0,1],[5,0,3,6,'Inner room',2,2],[0,6,8,2,'Lane',3,3]],
+doors:[[2,6],[5,3,1]],
+site:'The door faces the southern lane. The east end catches morning light. A new patch of flint braces one corner.',
+notes:['Two bedding rolls lie beside the hearth. A smaller blanket is folded into one of them.','The second room contains an oven, a flour bin and a kneading board. There is little clear floor.','Only a footpath reaches the door. Nobody collects batches of bread.'],
+people:'Three sleepers · one household',
+reading:'Two adults work for neighbouring farmers and share the cottage with a child. The hall is also the bedroom. The oven is for their own meals. A bakery would need more evidence of regular output.',
+history:'The family paid for a corner repair last spring. The wall beneath it has stood for two generations.',
+src:['Hangleton cottages','https://www.wealddown.co.uk/buildings/medieval-building-hangleton/']},
+{
+place:'Lower Beck',type:'Farm longhouse',level:'Ground floor',
+rooms:[[0,0,3,6,'Inner room',1,1],[3,0,5,6,'Hall',0],[8,0,2,6,'Passage',0,2],[10,0,6,6,'Byre',2,3]],
+doors:[[3,3,1],[8,3,1],[9,0],[9,6],[10,3,1]],
+site:'The land falls east towards pasture. The warm end is uphill to the west. Both long walls have an entrance.',
+notes:['Two steps rise to a curtained bed and chest. More rolls lie beside the hall fire.','Boots have worn a path straight across the house from the yard to the fields.','Hoof marks converge on the lower door. A drain runs out through the east wall.'],
+people:'Five sleepers · cattle and crops',
+reading:'Two adults, two children and an older relative share 48 m² of living rooms. The rest is a 12 m² passage and 36 m² of animal space. A smaller cottage might offer just as much space to sleep.',
+history:'The private room was divided off when the older relative moved in. The drain is still in daily use.',
+src:['Hound Tor building 3','https://historicengland.org.uk/listing/heritage-gateway/results/record/c39bc47e-3b72-4a06-9863-681629e456a2/MDV70961']},
+{
+place:'Clay Bank',type:'Potter’s holding',level:'Compound',
+rooms:[[0,0,6,4,'Workroom',2,1],[6,0,4,4,'Drying shed',2],[10,0,4,4,'Kiln yard',3,2],[0,4,8,4,'Family hall',0,3],[8,4,6,4,'Cart yard',3]],
+doors:[[6,2,1],[10,2,1],[3,4],[8,6,1],[8.9,4]],
+site:'The workroom has open light from the north. A covered shed opens to a firing yard. Carts come from the east.',
+notes:['Wet clay, repeated vessel shapes and boards dusted with fine grit fill the benches.','Warped jars have fused together in the rubbish pile. Fresh fuel stands under cover.','Four sleeping places share a hearth room. Six people are eating here at midday.'],
+people:'Four sleepers · two more workers by day',
+reading:'Two potters, a child and a live-in learner occupy the hall. Two neighbours help at the busiest times. The ruined pots, work in progress and drying space make production more likely than resale.',
+history:'The household added the shed after losing a batch to rain. Its posts stand outside an older row of sockets.',
+src:['Tyler Hill ceramic production','https://historicengland.org.uk/listing/the-list/list-entry/1426019']},
+{
+place:'Quay Street',type:'Merchant’s house',level:'Street level',
+rooms:[[0,0,3,6,'Inner room',1,1],[3,0,5,6,'Hall',0,2],[8,0,4,6,'Shop',2,3],[12,0,2,6,'Street',3]],
+doors:[[0,4,1],[3,3,1],[8,3,1],[12,3,1]],
+site:'The street lies east. A separate cellar stair takes goods below. Two chambers above the ends are linked across the hall.',
+notes:['The west wall has an old window packed with stone and a newer cellar entrance beside it.','A gallery joins two upper chambers. Bedding is also stored below the stair.','A shutter opens over a counter. Identical sealed parcels fill the cellar but there is no production waste.'],
+people:'Seven sleepers · family and apprentices',
+reading:'The merchant, a partner, three children and two apprentices share the premises. The 72 m² street floor gains 42 m² of upper chambers and a 36 m² cellar. Much of the resulting 150 m² serves trade.',
+history:'The back corner collapsed and was rebuilt. Goods now enter by a different route. The fine new work conceals the age of the house.',
+src:['58 French Street, Southampton','https://historicengland.org.uk/listing/the-list/list-entry/1014618']},
+{
+place:'Ash Court',type:'Manor house',level:'Principal ranges',
+rooms:[[0,0,6,8,'Services',2,1],[6,0,12,8,'Great hall',0,2],[18,0,6,8,'Chamber',1,3],[0,8,6,6,'Kitchen',2],[6,8,12,6,'Court',3],[18,8,6,6,'Office',1]],
+doors:[[6,4,1],[18,4,1],[3,8],[9,8],[6,11,1],[18,11,1],[21,8]],
+site:'Visitors enter from the south. Food arrives from the west. The high table stands at the east end beside a private door.',
+notes:['Two adjoining rooms hold casks and serving boards. The short passage to dinner is worn smooth.','The stone dais has space for a handful of diners. Stacked trestles could seat many more.','Fine shutters are closed. The steward has the keys and keeps rent tallies next door.'],
+people:'Five regular keepers · 27 at supper on a visit',
+reading:'A steward, cook, groom and two servants keep the estate. Twelve workers eat with them today. The owner and nine companions are due tonight. The records and visiting tenants distinguish estate business from hospitality alone.',
+history:'The private range is the oldest. A wealthier successor built the hall against it and added a larger kitchen.',
+src:['Penhallam manor','https://historicengland.org.uk/listing/the-list/list-entry/1013669']},
+{
+place:'High Rock',type:'Castle residence',level:'Upper floor of the main block',
+rooms:[[0,0,6,8,'Kitchen',2,1],[6,0,14,8,'Great hall',0,2],[20,0,4,8,'Stair',0],[0,8,6,6,'Service',2],[6,8,10,6,'Chamber',1,3],[16,8,8,6,'Chapel',1]],
+doors:[[6,4,1],[20,4,1],[22,8],[3,8],[11,8],[16,11,1],[24,6,1]],
+site:'The principal floor sits above stores. A north-lit hall overlooks the valley. The household has a warmer south chamber and a small chapel.',
+notes:['Only a few cooking vessels are out. Many more hang clean. Extra provisions are arriving.','The tables have just been brought out. A cart below is piled high with bedding.','A locked chest still carries road dust. Servants are hanging rich cloth on the walls.'],
+people:'18 regular sleepers across the site · 60 arrivals',
+reading:'A travelling household has arrived at a wealthy residence. Allow visitors to sleep in several ranges or in town. The crowd in the court cannot be assigned to beds in this one block.',
+history:'The hall belongs to an earlier residence. The chapel doorway cuts through its former outer wall. Portable furnishings arrived only today.',
+src:['Castle Rising hall and chamber','https://historicengland.org.uk/listing/the-list/list-entry/1008356/']},
+{
+place:'Old Yew',type:'Parish church',level:'Ground floor',
+rooms:[[0,0,16,8,'Nave',0,1],[16,1,6,6,'Chancel',1,2],[2,8,4,4,'Porch',0],[10,8,6,5,'Side chapel',1,3]],
+doors:[[4,12],[4,8],[16,4,1],[13,8]],
+site:'The main axis points east. Visitors come up a southern path between graves. A smaller house stands across the churchyard.',
+notes:['A broad room has a basin near the door and a clear path down the centre. No cooking hearth or bedding is visible.','A low screen divides off the raised eastern end. A cloth-covered table stands below its window.','The southern addition overlaps two older grave outlines. One family emblem repeats on the glass.'],
+people:'No regular sleepers · 80 at a feast',
+reading:'The priest lives across the yard. Of the 128 m² nave, 96 m² are available in this scene. At 1.2 m² per worshipper that gives 80. The congregation comes from several hamlets.',
+history:'A prosperous household endowed the side chapel after the churchyard had been in use for generations. Its size says little about the number who attend today.',
+src:['Berwick church and later chapel','https://historicengland.org.uk/listing/the-list/list-entry/1019902']},
+{
+place:'White Vale',type:'Religious house',level:'Cloister ranges',
+rooms:[[0,0,28,8,'Church',0],[0,8,6,14,'West range',1,1],[6,8,14,14,'Cloister',3,2],[20,8,8,14,'East range',1],[0,22,10,6,'Kitchen',2],[10,22,18,6,'Refectory',0,3]],
+doors:[[3,8],[10,8],[24,8],[6,14,1],[20,14,1],[8,22],[15,22],[10,25,1],[0,4,1],[0,25,1]],
+site:'The church lies north of a court edged by covered walks. The east range has a dormitory upstairs. A guest house stands beyond this plan.',
+notes:['Several doors on the west walk are blocked. A single furnished chamber occupies part of the old common room.','A covered path links the long room to the north with shared sleeping and eating spaces.','Benches and bowls are laid for twelve at regular intervals. Another table is stored against a wall.'],
+people:'Twelve community members · occasional guests',
+reading:'A resident religious community follows a common timetable. Movement between worship, meetings, work, food and sleep explains the continuous covered walk. Guests are housed separately.',
+history:'A declining community has adapted rooms formerly used by lay brothers. The surviving buildings are larger than the present group needs.',
+src:['Rievaulx Abbey cloister ranges','https://www.english-heritage.org.uk/visit/places/rievaulx-abbey/history-and-stories/history/description/']},
+{
+place:'West Gate',type:'Galleried inn',level:'Upper lodging floor',
+rooms:[[0,0,4,4,'Room 1',1],[4,0,4,4,'Room 2',1,1],[8,0,4,4,'Room 3',1],[0,4,12,2,'Covered gallery',0,2],[0,6,12,4,'Open court',3,3],[0,10,12,2,'Covered gallery',0],[0,12,4,4,'Room 4',1],[4,12,4,4,'Room 5',1],[8,12,4,4,'Room 6',1]],
+doors:[[2,4],[6,4],[10,4],[2,12],[6,12],[10,12],[0,5,1],[0,11,1]],
+site:'Each gallery has its own external stair at the west end. The open court is visible below. Meals and stabling are at ground level.',
+notes:['Near-identical rooms contain unrelated travelling chests. One guest has hung wet clothes to dry.','Every door can be reached without passing through another chamber. Fresh linen waits at both stairs.','Several pack animals are being unloaded below. Their handlers have come from different roads.'],
+people:'Four keepers · eleven guests tonight',
+reading:'Six guest rooms offer 96 m² before galleries. A keeper’s household lives below. Sharing changes each night. Pack traffic and short stays help distinguish the place from tenements.',
+history:'The owners added a second gallery as the market grew. Newer timber faces older work across the court.',
+src:['Gloucester’s New Inn and the Fleece','https://historicengland.org.uk/whats-new/research/back-issues/the-fleece-hotel-westgate-street-gloucester/']},
+{
+place:'Charity Close',type:'Hospital',level:'Ground floor',
+rooms:[[0,0,6,4,'Kitchen',2,1],[0,4,6,4,'Linen',2],[6,0,20,8,'Infirmary',0,2],[26,1,6,6,'Chapel',1,3]],
+doors:[[0,2,1],[3,4],[6,2,1],[6,6,1],[26,4,1],[10,8]],
+site:'Light reaches both long sides. A clear central route connects meals and bedding at the west with a raised eastern chamber.',
+notes:['One service room holds bundles of washed sheets. Bowls of prepared food leave the next room in pairs.','Twelve bedsteads stand in two lines. Eight have personal belongings beside them.','The far room is visible from the beds. A visiting cleric is setting out candles.'],
+people:'Eight staying · three carers on duty',
+reading:'A charitable institution provides long-term care and worship. The other four places stand empty. A visiting chaplain and staff on duty need separate headcounts.',
+history:'The foundation later opened a second service door. Carers can bring clean linen directly into the ward.',
+src:['Hospitals and almshouses','https://historicengland.org.uk/research/inclusive-heritage/disability-history/1050-1485/hospitals-and-almshouses/']},
+{
+place:'Market Row',type:'Guildhall',level:'Meeting floor',
+rooms:[[0,0,6,8,'Office',1,1],[6,0,18,8,'Meeting hall',0,2],[24,0,6,8,'Services',2,3]],
+doors:[[6,4,1],[24,4,1],[10,8],[27,8]],
+site:'The main entrance faces the market to the south. A smaller door admits deliveries. The chambers at the ends are later additions.',
+notes:['A chest holds sealed agreements and a long list of contributions. A clerk arrives to unlock it.','Stacked benches face a raised table. Many different trade marks have been cut into the timbers.','There are serving vessels for a crowd but no everyday bedding or family effects in this range.'],
+people:'No sleepers here · 40 at a meeting',
+reading:'A keeper opens the building for an association of townspeople. Large meals are occasional. Repeated assemblies, shared records and a public entrance distinguish this hall from a private residence.',
+history:'Two timber joints show where the main room was lengthened. The side wings followed. Municipal officials now use the space too.',
+src:['Leicester Guildhall','https://historicengland.org.uk/listing/the-list/list-entry/1361405']},
+{
+place:'Mill End',type:'Watermill',level:'Working floor and cottage',
+rooms:[[0,0,10,2,'Watercourse',3,1],[0,2,10,6,'Mill room',2,2],[10,0,4,8,'Yard',3],[14,0,6,8,'Cottage',0,3]],
+doors:[[10,5,1],[14,5,1],[5,8]],
+site:'The watercourse runs west to east. The house stands on a higher bank across the yard. The road reaches the south door.',
+notes:['An old channel curves away from a fresh timber lining. Running water disappears beneath a platform.','Stone fragments and pale flour dust collect below the work floor. Sacks bear several family marks.','Across the yard are a cooking fire, adult bedding and two smaller pallets.'],
+people:'Two at work · four sleeping next door',
+reading:'The miller processes neighbours’ grain with a helper who goes home at dusk. The miller’s partner and two children share the cottage. Counting the production building as a second household would duplicate the miller.',
+history:'Flood damage forced the builders to renew the water supply. A predecessor survives as the dry curve in the grass.',
+src:['Tamworth mill excavation','https://archaeologydataservice.ac.uk/catalogue/adsdata/arch-281-1/dissemination/pdf/cba_rr_083.pdf#page=15']},
+{
+place:'Sicily · Olive Lane',type:'Village house',level:'Ground floor',lat:38,
+rooms:[[0,0,5,3,'Inner room',1,1],[0,3,5,3,'Hearth room',0,2],[0,6,5,2,'Lane',3,3]],
+doors:[[1,3],[4,6]],
+site:'Thick stone walls meet the neighbouring houses on both sides. A removable shade covers the south door at midday.',
+notes:['Two bundles of small clothes rest on a family chest. Larger bedding lies rolled against the wall.','A board on trestles fits the space left by the bedding. Fresh fruit fills the baskets beneath it.','Several people sort olives outside at dusk. They carry their boards back to different houses.'],
+people:'Five sleepers · seasonal farm workers',
+reading:'Two adults, two children and an aunt share 30 m². The lane becomes a workplace during harvest. The evidence supports crop processing. It says little about who owns the groves.',
+history:'One side wall now belongs to two homes. A blocked opening shows where daylight once reached the back room before the next house went up.',
+src:['Brucato village measurements','https://www.storiamediterranea.it/wp-content/uploads/mediterranea/p4121/Tome%20I.pdf#page=25']},
+{
+place:'Tuscany · Linen Street',type:'City palazzo',level:'Entrance floor',lat:44,
+rooms:[[0,0,12,4,'Stockroom',2,1],[0,4,4,6,'Stair',1,2],[4,4,5,6,'Court',3],[9,4,3,6,'Office',2],[0,10,12,3,'Loggia',0,3]],
+doors:[[2,4],[4,7,1],[9,7,1],[6,4],[6,10],[6,13],[10.5,10]],
+site:'The street lies south. From its shaded arcade a bright court opens up, with a worn staircase leading to three levels above.',
+notes:['Bundles of cloth carry the same marks as entries in the account book. No loom stands here.','Servants carry fuel all the way to the top. Meals come back down past a painted bedchamber.','Clients wait beside a door into the accounts room. A large shield on the façade cuts across older stonework.'],
+people:'Nine sleepers upstairs · trading household',
+reading:'Five relatives, two servants and two trainees sleep above the business. The family can afford specialist decoration and water provision on several floors. Partnership records would tell us which residents own the trade.',
+history:'A buyer commissioned the shield a century after construction. The name facing the street belongs to the second household.',
+src:['Palazzo Davanzati, Florence','https://efrdgeric.cultura.gov.it/Project/Detail/e18d7cf7-012c-4b17-71c4-08dbe75c20f7']},
+{
+place:'Italian Alps · Pine Ridge',type:'Summer castle',level:'Residence wings',lat:46,
+rooms:[[0,0,14,6,'Painted hall',0,1],[14,0,6,6,'Chamber',1,2],[0,6,5,8,'Kitchen',2],[5,6,10,8,'Court',3,3],[15,6,5,8,'Guests',1]],
+doors:[[14,3,1],[9,6],[3,6],[5,10,1],[15,10,1],[17,6]],
+site:'A sunny upper slope faces a valley road. The older masonry encloses a south-facing court. Snow still lies under the north eaves.',
+notes:['Fashionable scenes cover an older patched wall. Two merchants’ marks appear among painted scenes of courtly life.','Fine textiles are packed in chests marked for the town below. The bed has been stripped for winter.','Two sets of tracks lead to the kitchen. The broad road has seen no cart for weeks.'],
+people:'Two winter keepers · thirteen people in summer',
+reading:'A prosperous trading family hosts visitors here in the warmer months. The painted hall expresses its ambitions. A castle alone cannot establish noble ancestry.',
+history:'Two siblings bought the old residence and refitted it for summer visits. The year-round keepers still use the original kitchen.',
+src:['Castel Roncolo near Bolzano','https://www.runkelstein.info/en/history-castle']},
+{
+place:'Sicily · King’s Hill',type:'Royal church',level:'Church and connecting rooms',lat:38,
+rooms:[[0,8,26,12,'Nave and aisles',0,1],[26,4,8,20,'Transept',0],[34,8,8,12,'Sanctuary',1,2],[26,0,8,4,'Palace link',1,3],[26,24,8,4,'Cloister link',1]],
+doors:[[0,14,1],[26,14,1],[34,14,1],[30,4],[30,24],[30,0],[30,28]],
+site:'Approach from the west. The short north and south arms connect two larger precincts beyond the drawing.',
+notes:['Two lines of polished columns frame the public route. Some capitals are older than the walls.','Two exceptional seats occupy the east end, one with a crown and the other with an ecclesiastical emblem.','The short passage to the north is swept for a visit. The opposite passage is in use every morning.'],
+people:'No regular sleepers · two institutional households nearby',
+reading:'A ruler and a religious community share a ceremonial space. The northern visitors come from a palace. The daily procession comes from a monastery. Eighty people attend today, and most leave by the public door.',
+history:'The patron brought carved stone from older buildings. Those ancient details cannot date the church as a whole.',
+src:['Monreale cathedral and royal precinct','https://www.diocesimonreale.it/diocesi/basilica-cattedrale/storia-del-duomo/']},
+{
+place:'Murcia · Fig Court',type:'Patio house',level:'Ground floor',lat:38,
+rooms:[[0,0,12,3,'Winter hall',0,1],[0,3,3,4,'Kitchen',2],[3,3,6,4,'Patio',3,2],[9,3,3,4,'Entry',0],[0,7,12,2,'Summer hall',0,3]],
+doors:[[6,3],[3,5,1],[9,5,1],[12,4,1],[6,7]],
+site:'The street climbs past the east door. Each long room opens to the court. High southern openings also catch the valley breeze.',
+notes:['Morning sun falls through south-facing arches in winter. The best cushions have been moved away for the summer.','One fig tree grows beside a channel cut into the paving. The finest plasterwork faces inward.','The room opening north now holds bedding, spinning baskets and the same cushions seen in the other room last winter.'],
+people:'Five sleepers · one family moving with the seasons',
+reading:'Two adults, two children and a relative share 84 m² under cover around 24 m² of open court. The two halls offer different light and air. Counting each as a separate household would double the population.',
+history:'A patched drain passes through an older foundation. One owner joined two plots and kept a single entry.',
+src:['Siyâsa seasonal rooms and courtyard study','https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=d44d37de-022e-4722-b918-9de166879aa1&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=12']},
+{
+place:'Catalan Pyrenees · Grey Ledge',type:'Hill farm',level:'Home and livestock areas',lat:42,
+rooms:[[4,0,5,2.5,'Chamber',1],[4,2.5,5,4,'Hearth room',0,1],[0,6.5,4,3,'Oven room',2,2],[4,6.5,5,2,'Stock passage',2,3],[4,8.5,5,4,'Lower yard',3]],
+doors:[[5,2.5],[6,6.5],[4,7.5,1],[7,8.5],[9,11,1]],
+site:'Uphill to the north, the house meets a rock face on the west. The only approach climbs from the east through a lower enclosure.',
+notes:['A natural ledge stands where a built wall would normally be. Folded bedding lies on the dry side.','An oven stands in a recess. The shortest route from the hearth to the oven briefly leaves the living room.','Boot marks and hoof prints cross on the way indoors. A timber rail keeps livestock off the upper step.'],
+people:'Four sleepers · hillside stock keepers',
+reading:'Three relatives and a hired worker use 32.5 m² of main rooms. The other covered spaces serve animals and baking. An entrance shared with animals reflects terrain and livelihood.',
+history:'The outer pen is a recent, rougher addition. The upper rooms have been repaired against the same rock for generations.',
+src:['Excavation of Mas B at Vilosiu','https://calaix.gencat.cat/bitstream/handle/10687/8878/qmem4024_web.pdf?isAllowed=y&sequence=8#page=26']},
+{
+place:'Granada · Myrtle Walk',type:'Pool palace',level:'Audience court',lat:37,
+rooms:[[0,0,22,6,'Audience hall',0,1],[0,6,4,18,'West rooms',1],[4,6,14,18,'Pool court',3,2],[18,6,4,18,'East rooms',1],[0,24,22,4,'Portico',0,3]],
+doors:[[11,6],[4,15,1],[18,15,1],[11,24],[16,28]],
+site:'Visitors enter from the south. The long pool occupies the centre of the open court. Foot traffic follows its two shaded margins.',
+notes:['A single raised seat faces the entrance across the water. Visitors stop well short of it.','Workers clear leaves from a narrow water inlet. Clipped shrubs line the pool. There is no sign of domestic washing.','An attendant checks names before leading guests along the water. The private doors stay closed.'],
+people:'Thirty petitioners today · household size unknown',
+reading:'An audience, formal planting and a maintained water supply point to a wealthy court. This plan shows the approach to power. Private apartments beyond the drawing would be needed to count sleepers.',
+history:'Repairs to the water supply predate the latest plaster. The court was maintained even during a period when the ruler stayed elsewhere.',
+src:['Court of the Myrtles, Alhambra','https://www.alhambra-patronato.es/elemento-del-mes/patio-de-los-arrayanes-the-courtyard-of-the-myrtles']},
+{
+place:'Córdoba · Orange Gate',type:'Friday mosque',level:'Prayer hall and open court',lat:38,
+rooms:[[0,0,24,10,'Court',3,1],[0,10,24,14,'Prayer hall',0,2],[9,24,6,3,'Mihrab',1,3]],
+doors:[[4,10],[12,10],[20,10],[12,24],[0,15,1]],
+site:'A court leads into parallel aisles. Their main direction runs north to south. The southern niche is an architectural focus.',
+notes:['People arrive by several streets and gather briefly in the open air. The busiest hour comes each Friday.','Lines of columns lead towards one wall. A row of newer bases continues the earlier spacing.','A richly finished recess marks the direction of prayer. No beds, cooking or domestic stores occupy the hall.'],
+people:'No regular sleepers · a weekly congregation',
+reading:'A large group gathers for communal prayer. The orientation here follows a local precedent at Córdoba. It cannot be applied to every mosque. Count the open court and covered hall separately when staging a gathering.',
+history:'The congregation extended the hall while retaining its earlier alignment. The scene predates a later change of religious use.',
+src:['Great Mosque of Córdoba, historical plan','https://mezquita-catedraldecordoba.es/site/assets/files/1060/folleto_espan_ol_web.pdf#page=2']},
+{
+place:'Norway · Birch Hollow',type:'Hearth house',level:'Farm dwelling',lat:60,
+rooms:[[0,0,8,7,'Living room',0,1],[8,0,3,4,'Chamber',1,2],[8,4,3,3,'Entry',0,3]],
+doors:[[8,5,1],[9.5,4],[10,7]],
+site:'A sheltered threshold faces south. A high roof opening lights the interior. Several detached buildings stand across the farmyard.',
+notes:['Earth-filled benches line the cold edges of a tall smoke-darkened room. Bedding rolls rest on their seats.','The small room contains clothing and a chest. A second chest has gone to an upper room across the yard.','Someone clears the path through new snow to a store before the sun reaches this slope.'],
+people:'Five regular sleepers · one farming household',
+reading:'Two adults, two children and an older relative use the 56 m² main room. The family lives, eats and sleeps around one source of warmth. Detached storage and occasional guest bedding extend the household across several roofs.',
+history:'The south threshold has been replaced twice. The original roof timbers still carry soot above a newer row of benches.',
+src:['Søre Rauland farmhouse, Numedal','https://norskfolkemuseum.no/raulandsstua']},
+{
+place:'Sweden · Gotland',type:'Enclosed farm',level:'Farmyard and two ranges',lat:57,
+rooms:[[0,0,12,6,'Dwelling',0,1],[12,0,12,6,'Garden',3],[0,6,24,6,'Yard',3,2],[0,12,16,8,'Livestock',2,3],[16,12,8,8,'Fodder',2]],
+doors:[[6,6],[8,12],[16,16,1],[20,12],[24,16,1]],
+site:'Stone enclosures divide the holding. The domestic range faces south across the yard. The largest roof lies directly in its winter light.',
+notes:['Six people eat beside the only active cooking fire. Bedding is stored here each morning.','Stone walls steer animals away from young trees. A worn gate leads to open grazing.','The longest range has repeated partitions, tether wear and forked tracks leading to a fodder store.'],
+people:'Six sleepers · livestock and orchard work',
+reading:'Four family members and two workers live in the smaller building. The larger 192 m² range indicates investment in animals and fodder. The holding occupies far more ground than its living quarters suggest.',
+history:'The fodder room extends an earlier range. A surviving gate now opens against its wall, revealing how traffic changed.',
+src:['Kattlunds farm, Gotland','https://www.gotlandsmuseum.se/besoksmal/kattlunds-museigard/']},
+{
+place:'Denmark · Sound Crossing',type:'Assembly castle',level:'Meeting floor',lat:55,
+rooms:[[0,0,6,10,'Services',2,1],[6,0,18,10,'Assembly hall',0,2],[24,0,6,5,'Chamber',1,3],[24,5,6,5,'Stair',0]],
+doors:[[0,5,1],[6,5,1],[24,3,1],[24,8,1],[27,5],[27,10]],
+site:'The main room is reached from a stair at the southeast. Supply rooms at the west end connect to stores below.',
+notes:['Casks and linen arrive together. Most of the shelving stood empty during the previous month.','Long benches face a raised seat. Delegates carry sealed documents from many districts.','A clerk prepares a smaller room for private discussions. No household has unpacked for a long stay.'],
+people:'Eight keepers across the site · 64 at an assembly',
+reading:'A visiting ruler is meeting representatives. Many participants lodge in town. The crowd indicates political activity and short-term demand for food, horses and beds.',
+history:'The meeting room is the oldest surviving part. Later private chambers changed the route by which officials reach it.',
+src:['Nyborg Castle and the Danehof','https://nyborgslot.dk/kongen-kommer/']},
+{
+place:'Norway · Valley Bend',type:'Stave church',level:'Worship floor',lat:61,
+rooms:[[0,0,14,2,'North gallery',0],[0,2,3,8,'Entry',0,1],[3,2,11,8,'Nave and sides',0,2],[14,3,6,6,'Chancel',1,3],[0,10,14,2,'South gallery',0]],
+doors:[[0,6,1],[3,6,1],[14,6,1],[5,2],[5,10],[1.5,2],[1.5,10]],
+site:'The timber building rises high above a modest footprint. Shingled roofs overlap above the side galleries. The valley path meets the west entrance.',
+notes:['A deeply carved doorway is worn at hand height. The threshold has been renewed recently.','Upright posts carry the tall centre. Looking up reveals one continuous space beneath several roof tiers.','A narrower raised space contains a cloth-covered table. Foot traffic thins sharply at its entrance.'],
+people:'No regular sleepers · 35 worshippers today',
+reading:'People walk in from scattered farms. The tall centre, carved work and sheltered galleries represent investment in worship. The roof silhouette suggests several floors from a distance, but only one is occupied.',
+history:'Some shingles are fresh. Older carved timbers survived the roof repair and still show a much earlier pattern of wear.',
+src:['Borgund stave church','https://fortidsminneforeningen.no/en/museum/borgund-stave-church/']}
+];
+const $=id=>document.getElementById(id);
+const nav=document.querySelector('nav');
+const colors=['#efd9ae','#cddbc3','#e8ba9e','#f1eee2'];
+const meanings=['Shared','Private / restricted','Work / service','Open to sky'];
+const selected=Number(location.hash.slice(1));
+let current=Number.isInteger(selected)&&selected>=1&&selected<=plans.length?selected-1:0, masked=false;
+function measure(rooms){
+ const w=Math.max(...rooms.map(([x,,a])=>x+a)),h=Math.max(...rooms.map(([,y,,b])=>y+b));
+ const area=rooms.reduce((sum,[,,a,b,,type])=>sum+(type===3?0:a*b),0);
+ return {w,h,area};
+}
+function draw(plan){
+ const {w,h,area}=measure(plan.rooms);
+ const scale=Math.min(486/w,295/h),x0=310-w*scale/2,y0=202-h*scale/2;
+ const X=x=>x0+x*scale,Y=y=>y0+y*scale;
+ const svg=document.querySelector('svg');
+ let html='<title id="diagramTitle">'+plan.place+'</title><desc id="diagramDesc">'+plan.rooms.map(([,,a,b,label,type,n])=>(n?'Note '+n+' · ':'')+(masked?(type===3?'Open':'Covered'):label)+' '+a+' by '+b+' metres').join('. ')+'</desc>';
+ html+='<g stroke="#38534b" fill="#38534b"><path d="M569 37l-8 25 8-5 8 5z"/><path d="M569 41v14l6 4z" fill="#fffaf0" stroke="none"/></g><text x="569" y="31" text-anchor="middle" fill="#38534b" font-size="13" font-weight="bold">N</text>';
+ const dim=(len,d,tx,ty,angle)=>'<g transform="translate('+tx+' '+ty+') rotate('+angle+')" stroke="#61736a"><path d="M0 -5v10 M0 0H'+len+' M'+len+' -5v10"/><rect x="'+(len/2-24)+'" y="-11" width="48" height="22" stroke="none" fill="#fffcf3"/><text x="'+len/2+'" y="5" text-anchor="middle" fill="#38534b" stroke="none" font-size="15">'+d+' m</text></g>';
+ html+=dim(w*scale,w,X(0),Y(0)-25,0)+dim(h*scale,h,X(0)-26,Y(h),-90);
+ const zones=[...plan.rooms].sort((a,b)=>(b[5]===3)-(a[5]===3));
+ for(const [x,y,a,b,label,t] of zones){
+  const open=t===3;
+  html+='<rect x="'+X(x)+'" y="'+Y(y)+'" width="'+a*scale+'" height="'+b*scale+'" fill="'+(masked&&!open?'#e7ddc5':colors[t])+'" stroke="'+(open?'#948f7d':'#304c43')+'" '+(open?'stroke-dasharray="5 5" stroke-width="1.6"':'stroke-width="4"')+'/>';
+ }
+ if(current===18){
+  html+='<rect x="'+X(9)+'" y="'+Y(7)+'" width="'+4*scale+'" height="'+16*scale+'" rx="3" fill="#aaccc6" stroke="#597b70"/>';
+ }
+ for(const [x,y,vertical] of plan.doors){
+  const g=Math.max(13,Math.min(30,scale*1.1));
+  html+='<g transform="translate('+X(x)+' '+Y(y)+') rotate('+(vertical?90:0)+')"><rect x="'+(-g/2)+'" y="-3" width="'+g+'" height="6" fill="#fffcf3"/><path d="M'+(-g/2)+' -4v8 M'+g/2+' -4v8" stroke="#304c43" stroke-width="2"/></g>';
+ }
+ for(const [x,y,a,b,label,t,n] of plan.rooms){
+  const turn=b>a*1.42 && a*scale<100, wide=scale*(turn?b:a),high=scale*(turn?a:b);
+  const name=masked?(a*b+' m²'):label;
+  const size=Math.min(18,(wide-11)/(name.length*.54),high/(n?2.85:1.6));
+  const line=n?Math.min(14,high*.25):0;
+  html+='<g transform="translate('+X(x+a/2)+' '+Y(y+b/2)+') rotate('+(turn?-90:0)+')" text-anchor="middle">';
+  if(n)html+='<g transform="translate(0 '+(-line)+') rotate('+(turn?90:0)+')"><circle r="11" fill="#974323"/><text y="4.5" font-size="13" fill="white" font-weight="bold">'+n+'</text></g>';
+  html+='<text y="'+(line+size*.33)+'" font-size="'+size+'" font-family="Georgia,serif" fill="#1f392f">'+name+'</text></g>';
+ }
+ const bar=scale>36?2:5;
+ html+='<g transform="translate(70 379)" fill="#37564d"><path d="M0 -6V0H'+(bar*scale)+'V-6" stroke="#37564d" stroke-width="2" fill="none"/><text x="'+(bar*scale+9)+'" y="4" font-size="14">'+bar+' m</text></g>';
+ svg.innerHTML=html;
+ document.querySelector('.legend').innerHTML=(masked?['Covered','','','Open to sky']:meanings).map((m,i)=>m?'<span><i style="background:'+(masked&&!i?'#e7ddc5':colors[i])+'"></i>'+m+'</span>':'').join('');
+ $('measure').textContent=(masked?'Plan':plan.level)+'  ·  '+area+' m² covered on this drawing';
+}
+function reveal(show){
+ $('answer').hidden=!show;
+ $('reveal').setAttribute('aria-expanded',show);
+ $('reveal').textContent=show?'Hide the story ↑':'Reveal the story ↓';
+ $('source').hidden=masked&&!show;
+ draw(plans[current]);
+}
+const regions=[['England',0],['Italy',12],['Spain',16],['Scandinavia',20]];
+function solarGeometry(latitude,tilt,gap){
+ const elevation=90-latitude+tilt;
+ if(elevation<=0)return {elevation,shadow:Infinity,shade:5};
+ const slope=Math.tan(elevation*Math.PI/180);
+ return {elevation,shadow:5/slope,shade:Math.max(0,5-gap*slope)};
+}
+function sunUpdate(){
+ const latitude=Number($('latitude').value), gap=Number($('gap').value);
+ const {elevation,shadow,shade}=solarGeometry(latitude,Number($('season').value),gap);
+ $('north').textContent=latitude+'° N';
+ $('spacing').textContent=gap+' m';
+ $('latSummary').textContent=latitude+'° N · '+gap+' m gap · '+(elevation<=0?'no direct sun':shade.toFixed(1)+' m of wall in shade');
+ $('wall').style.setProperty('--shade',shade*20+'%');
+ $('solarText').textContent=elevation<=0?'The sun does not rise above the horizon at noon.':
+  'Sun height '+elevation.toFixed(1)+'° · ground shadow '+shadow.toFixed(1)+' m · '+(shade===0?'the full wall receives sun.':'the lower '+shade.toFixed(1)+' m of wall is shaded.');
+}
+for(const id of ['latitude','gap','season'])$(id).oninput=sunUpdate;
+$('regions').onclick=e=>{const b=e.target.closest('button');if(b){select(Number(b.dataset.start));$('regions').querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+function render(){
+ const plan=plans[current];
+ const num=i=>String(i+1).padStart(2,'0');
+ const region=regions.filter(([,start])=>current>=start).length-1;
+ const start=regions[region][1],end=regions[region+1]?.[1]??plans.length;
+ $('regions').innerHTML=regions.map(([name,first],i)=>'<button data-start="'+first+'" aria-pressed="'+(region===i)+'">'+name+'</button>').join('');
+ const headings={0:'Home & trade',4:'Power & land',6:'Worship',8:'Shared services',12:'Italy',16:'Spain',20:'Scandinavia'};
+ nav.innerHTML=plans.slice(start,end).map((p,j)=>{
+  const i=j+start;
+  return ((!masked&&headings[i])?'<h3>'+headings[i]+'</h3>':'')+'<button data-i="'+i+'" '+(i===current?'aria-current="page"':'')+'><span>'+num(i)+'</span>'+(masked?'Site '+num(i):p.type)+'</button>';
+ }).join('');
+ $('latitude').value=plan.lat??52;
+ sunUpdate();
+ $('index').textContent='Plan '+num(current)+' / '+plans.length+'    ·    '+(masked?'Unidentified site':plan.place);
+ $('title').textContent=masked?'Read the evidence':plan.type;
+ $('quiz').textContent=masked?'Show uses & room names':'Hide uses & room names';
+ $('quiz').setAttribute('aria-pressed',masked);
+ $('site').textContent=plan.site;
+ document.querySelector('ol').innerHTML=plan.notes.map((note,i)=>'<li><b>'+(i+1)+'</b>'+note+'</li>').join('');
+ $('kind').textContent=plan.type+'   /   '+plan.place;
+ for(const key of ['people','reading','history'])$(key).textContent=plan[key];
+ $('source').href=plan.src[1];
+ $('source').textContent='Historical comparison · '+plan.src[0]+' ↗';
+ reveal(false);
+ const active=nav.querySelector('[aria-current]');
+ if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft+=active.getBoundingClientRect().left-nav.getBoundingClientRect().left-12;
+}
+function select(i){
+ current=(i+plans.length)%plans.length;
+ history.replaceState(null,'','#'+(current+1));
+ render();
+}
+nav.onclick=e=>{const button=e.target.closest('button');if(button){select(Number(button.dataset.i));nav.querySelector('[aria-current]').focus({preventScroll:true})}};
+$('next').onclick=()=>select(current+1);
+$('prev').onclick=()=>select(current-1);
+$('quiz').onclick=()=>{masked=!masked;render()};
+$('reveal').onclick=()=>reveal($('answer').hidden);
+render();
+</script>
+</body></html>

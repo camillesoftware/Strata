@@ -1,0 +1,12 @@
+{
+  "settings": { "history": 31, "weather": 61, "decline": 250, "floor": 4, "dues": 20 },
+  "present": 325,
+  "interval": 25,
+  "reference": { "year": 425 },
+  "alternate": {
+    "year": 425,
+    "events": [
+      { "kind": "source", "site": "cell-4822", "year": 326, "strength": 90 }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+STRATA   /   FARM VALLEYS   /   Windows x64
+
+Extract the complete folder and run Windows\Strata.exe.
+Choose Random village on the top bar. Choose New land to roll again.
+Enter seed 1 and press Generate to visit Aldermead, or 9 for dry Harewick.
+
+Wheel to zoom, drag or WASD to move. Click a field for soil, water and
+harvest. Double-click a house to see the inside with Auto roofs.
+Play, reverse or drag the slider. The local farm timeline covers years
+1 to 160. It starts in year 26. Return to a village by its seed.
+
+Back to Edrin restores the recorded settlement history. Select Fields
+to see the reconstructed plots in their original survey squares.
+
+See Windows\FARM-VALLEYS.md and Windows\EXPLORER.md for details.
+The PNG files here are screenshots of the game.

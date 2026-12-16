@@ -1,0 +1,14 @@
+Strata | Farmsteads for Windows x64
+
+Extract the whole folder. Open Windows\Strata.exe and choose Random village.
+To open the Gray family home in Aldermead directly, run this command from the Windows folder.
+
+Strata.exe -- --homestead 1 6 14
+
+Go back to year 1, then use +1 to watch the same home grow. Click the rear chamber, side bay, coop or byre to inspect each one. In the inspector, choose Find livestock and select Rabbits to visit a hutch. Choose the same species again to cycle through other yards.
+
+Select Village to see the houses along the lanes. Drag or use WASD to pan, scroll to zoom, and double-click a building to focus. Change Auto roofs to Show roofs to see the additions from outside.
+
+OriginalHall.png and OpenHall.png compare the Gray home in years 1 and 6. The Aldermead images show the same village at four dates. See Windows\FARM-VALLEYS.md for the simulation rules and limitations.
+
+The new farmsteads apply to generated valleys. The placement and family rules change the results of older seeds. Recorded Edrin and existing saves are unchanged. Keep an older build to reproduce its generated valleys.

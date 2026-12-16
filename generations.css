@@ -1,0 +1,139 @@
+#load{margin-left:auto}
+#target{position:static;transform:none;display:block}
+#records{display:block;margin:0}
+#comparison{margin-bottom:16px}
+#comparison .panelTitle{border:none}
+#comparison h2{margin-bottom:4px}
+#compareHint{font-size:13px;color:var(--muted)}
+#difference{padding:0 18px 14px;font-size:14px;line-height:1.75;color:#c8d8e2}
+#difference strong{color:var(--mint)}
+#difference span{color:#ffd397}
+.wrap{max-width:1440px}
+#notice{color:#ffd598;line-height:1.5;margin:20px 0}
+#dateTitle{margin:4px 0 0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row input{width:87px;padding:8px;background:#0a141d;border-radius:5px;border:1px solid #344553}
+button.primary{background:var(--mint);color:#0d2426;font-weight:650}
+button.primary:hover{background:#a3eeda}
+#pause{color:#ffc887}
+section,details{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}
+summary{cursor:pointer;padding:13px 18px;color:var(--mint);font-size:14px}
+#scheduled,#cash{color:var(--muted);font-size:13px}
+details{margin-bottom:16px}
+hr{border:none;border-top:1px solid var(--line);margin:18px 0}
+.overview{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin-bottom:18px}
+.inset,#mapKey{font-size:14px;line-height:1.6;color:#b8cbd6;padding:15px 18px}
+.inset p{margin:6px 0 12px}
+.inset strong{font-weight:550;color:#f1f6f8}
+.inset .panelTitle{padding:0 0 10px;margin-bottom:8px}
+#land{aspect-ratio:1000/940}
+#land,#planMap{cursor:pointer}
+#townInfo,#planSummary{padding:10px 18px}
+#planSummary{font-size:13px;color:var(--muted)}
+#plans{scroll-margin:12px}
+#plans .panelTitle{flex-wrap:wrap}
+#plans .subtle,#planRange{font-size:13px}
+#plans button:disabled{cursor:default}
+#planGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;padding:16px}
+#planGrid button{display:block;height:auto;min-width:0;overflow:hidden;padding:0;text-align:left}
+#planGrid button:hover{border-color:var(--mint)}
+#planGrid canvas{display:block;width:100%;height:auto;aspect-ratio:2}
+#planGrid strong,#planGrid span{display:block;padding:0 12px}
+#planGrid strong{margin:10px 0 4px}
+#planGrid span{color:#c2d5e0;margin-bottom:12px;font-weight:400}
+#mapKey{font-size:13px}
+.link{display:inline;padding:0;background:none;border:none;height:auto;color:var(--mint);font-size:inherit}
+.link:hover{color:white;text-decoration:underline;background:none}
+#placeInfo,#records,#person{max-height:300px;overflow-y:auto;scrollbar-color:#405462 transparent}
+#person{min-height:128px}
+#resident{max-width:70%}
+.lookup{padding:12px 18px 0}
+#lookup{width:175px;font:14px "Segoe UI",sans-serif}
+#matches{max-width:100%;width:100%}
+#series{aspect-ratio:1000/190}
+#sample{width:auto;flex:1;accent-color:var(--mint);cursor:pointer}
+#pyramid>div{display:grid;grid-template-columns:1fr 60px 1fr;text-align:center;align-items:center;font-size:13px;gap:5px}
+#pyramid>div span:first-child{text-align:right;color:#ffd397}
+#pyramid>div span:last-child{text-align:left;color:var(--mint)}
+#pyramid i{display:inline-block;background:currentColor;vertical-align:middle;height:12px;margin:0 5px;border-radius:2px}
+#occupations{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}
+#occupations div,.line{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+.line{justify-content:start;align-items:baseline}
+.line time{color:#ffda9c;min-width:38px;font-family:var(--mono)}
+#queue{margin-top:10px}
+.subtle{color:var(--muted)}
+@media(max-width:1050px){.overview{grid-template-columns:1fr 1fr;gap:10px}.panelTitle{padding:10px 14px}}
+@media(max-width:920px){.overview{grid-template-columns:1fr}.wrap{max-width:720px}.inset{padding:12px}.row{gap:8px}.metrics div{min-width:105px}.panelTitle{gap:6px}#resident{max-width:100%}}
+@media(max-width:480px){#load{margin-left:0}#occupations{grid-template-columns:1fr}#pyramid>div{grid-template-columns:1fr 42px 1fr}#pyramid i{margin:0 2px}}
+#jump {margin:0 0 16px;gap:8px 20px;font-size:14px}
+#jump a {text-decoration:none;color:var(--mint)}
+#rulesLabel {color:#ffd397;margin-right:auto}
+#vaultPanel,#archivePanel {margin:0 0 18px}
+#dayPanel{margin-bottom:18px;scroll-margin-top:12px}
+#training{margin-bottom:18px}
+#training .inset{min-width:0}
+#training .overview{margin:0}
+#training .scroll,#labourList,.students,#masters{overflow:auto;max-height:320px}
+#training details{margin:0;border-width:1px 0 0;padding-top:0}
+#training summary{padding:12px 0 0}
+#training #specialists{margin-top:10px;border-radius:0}
+#specialists summary{padding-bottom:5px}
+#training .share{background:#e3b264;height:6px;margin:10px 0}
+#training .share i{display:block;background:var(--mint);height:100%}
+#trainingYear{color:#ffd397}
+.students{max-height:148px;margin-top:6px}
+#dayPanel select{max-width:100%}
+#dayPanel button[aria-pressed]:focus-visible{outline-offset:-2px}
+#documents,.reigns,#fixtures {max-height:355px;overflow:auto;scrollbar-color:#405462 transparent}
+#villageBooks{padding:0 18px 10px}
+#archivePanel .panelTitle,#archivePanel label{flex-wrap:wrap}
+#archivePanel select,#archivePanel label{max-width:100%}
+#documents{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));align-items:start}
+#documents article{border:1px solid #44515a;border-radius:6px;overflow-wrap:anywhere}
+#documents .page{background:#f1e5c9;color:#382b21;padding:16px 18px;border-left:5px solid #ae643e;font:18px/1.45 Georgia,serif}
+#documents .page h3{margin:0 0 6px;color:#63372b;font:700 15px/1.4 "Segoe UI",sans-serif}
+#documents .page p{margin:0}
+#documents .source{padding:10px 16px}
+#archivePanel :focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+#folio{border-block:1px solid #4a565b;padding:14px 0 20px;margin:0 0 15px}
+#folio label{display:grid;gap:4px;min-width:0}
+#folio .subtle{margin:8px 0 12px}
+#folio select{width:min(260px,100%)}
+#reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}
+#reading article{display:flex;flex-wrap:wrap;background:#f5e8ca;color:#3b3026;border-radius:5px;overflow:hidden}
+#reading svg{display:block;flex:1 1 220px;align-self:center;max-width:370px;margin:auto;height:auto;stroke:none;fill:initial;min-width:0;aspect-ratio:4/3}
+#reading .caption{flex:1 1 240px;padding:14px 18px;overflow-wrap:anywhere}
+#reading h3{font:normal 23px Georgia,serif;margin:5px 0 10px;color:#653928}
+#reading p{font:18px/1.4 Georgia,serif;margin:8px 0}
+#reading strong{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#663422}
+#reading .stamp{border-top:1px solid #c6b396;margin-top:10px;padding-top:8px;font-size:13px}
+#reading .link{color:#1d534e;text-decoration:underline}
+#reading .link:focus-visible{outline-color:#1d534e}
+.proficiency {display:inline-block;background:#203646;color:#c6e6eb;padding:2px 8px;border-radius:4px;margin:3px 0}
+.crest {border-left:4px solid #7ee3c7;padding:3px 14px;margin:4px 0}
+.fitting {padding:10px 0;border-top:1px solid var(--line)}
+#comparison .panelTitle,#jump {flex-wrap:wrap}
+.metrics div {min-width:110px;padding:10px 12px}
+#courts select,#workshops select {max-width:100%}
+#farmland{margin-bottom:18px;scroll-margin-top:10px}
+.farmGrid{display:grid;grid-template-columns:minmax(360px,40%) 1fr}
+.farmGrid>div{min-width:0}
+#fieldMap{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;max-width:490px;margin:auto;aspect-ratio:1;background:#0d1720;padding:6px;border-radius:10px}
+#fieldMap button{min-width:0;padding:0;height:auto;border:0;border-radius:4px;font-size:clamp(11px,1vw,14px);font-weight:650;color:#10212b;position:relative;background:var(--tile);overflow:hidden}
+#fieldMap button[data-grain]{background:repeating-linear-gradient(var(--angle),#ffffff16 0 2px,#131a250d 2px 5px),var(--tile)}
+#fieldMap button[data-trees]{background:radial-gradient(circle,#3a322950 1px,transparent 2px) 0 0/8px 8px,var(--tile)}
+#fieldMap button[aria-pressed=true],#fieldMap button:hover{outline:2px solid white;outline-offset:-2px;box-shadow:inset 0 0 0 4px #10202e}
+#fieldMap b{position:absolute;left:3px;top:1px;font-size:10px}
+#fieldKey{display:flex;flex-wrap:wrap;gap:3px 14px;margin:12px 0 6px}
+#farmland i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#ground{border-bottom:1px solid var(--line);background:#172631;min-height:230px;overflow:auto}
+#ground .row{justify-content:space-between;margin-bottom:8px}
+#ground h2,#farmSummary h2{color:#f2f6fa}
+#farmPlace{max-width:min(80vw,340px)}
+#farmTrade{font-size:13px}
+#harvest th,#harvest td{padding:7px 12px}
+#harvest tr>:first-child{position:sticky;left:0;background:#162431}
+#harvest tr>:last-child{color:var(--mint)}
+#farmSummary{padding-bottom:10px}
+#farmSummary h2{margin-bottom:4px}
+@media(max-width:920px){.farmGrid{grid-template-columns:1fr}#ground{height:auto;max-height:320px}#farmland .row{max-width:100%}#harvest th,#harvest td{padding:6px;font-size:12px}}

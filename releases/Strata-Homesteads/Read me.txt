@@ -1,0 +1,18 @@
+STRATA    /    HOMESTEADS    /    Windows x64
+
+Keep the Windows folder together. Start Windows\Strata.exe.
+Choose Villages · Edrin. The viewer never moves a character or advances the clock.
+
+Hide roofs shows all occupied homes. Double-click one or choose See inside.
+Select the hearth, bedding, shelves, table or a room. Esc returns to the village.
+The rooms are illustrative plans fitted to existing footprints and doors.
+
+Fields shows the surrounding land. Select a strip for its estimated area, survey
+cell and production. Choose Find household to see who manages it. The household
+inspector compares annual demand to the ground needed at local yields.
+
+Each example is separate. Year 26 and Year 185 · Farms have detailed holdings.
+Year 185 · Hamlets has estimates based on earlier village accounts. Field
+placements are schematic. Read Windows\FARMLAND.md for the calculations.
+
+The six PNGs show the packaged game. export-smoke.log records the checks.

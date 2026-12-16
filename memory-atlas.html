@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The night ferry · Strata</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#192f2f;--paper:#f4efe4;--rust:#923d27;--muted:#535953;--line:#c7bdab;--green:#174e49}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+h1,h2,h3,blockquote{font-family:Georgia,serif;font-weight:normal;line-height:1.1;margin:0}
+h1{font-size:clamp(2.5rem,5vw,4.6rem);letter-spacing:-.045em}h2{font-size:1.85rem}h3{font-size:1.45rem}
+p{margin:.55rem 0}button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:1px solid var(--line);padding:.55em .85em;border-radius:3px}
+button:hover{border-color:var(--rust)}button:focus-visible,select:focus-visible,a:focus-visible{outline:4px double #ae4e10;outline-offset:4px}
+button[aria-pressed=true],.solid{background:var(--green);color:white;border-color:var(--green)}
+header{background:#162f30;color:#f6edd8}.wrap{max-width:1420px;margin:auto;padding-inline:clamp(1rem,4vw,4rem)}
+header .wrap,.row,.intro{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header .wrap{min-height:64px;padding-block:.7rem}.brand{font:1.35rem Georgia;letter-spacing:.18em}.brand span{color:#edb661}
+.eyebrow,label,header a{font:700 .74rem/1.4 system-ui;letter-spacing:.125em;text-transform:uppercase;color:var(--rust)}
+header a{color:#f4dbaf;text-underline-offset:4px}.intro{padding-block:1.8rem 1.4rem;border-bottom:1px solid var(--line)}
+.intro p{max-width:42rem;color:var(--muted);font-size:1.06rem}aside{min-width:0}
+.layout{display:grid;grid-template-columns:minmax(250px,23%) minmax(0,1fr);gap:clamp(1rem,3vw,2.7rem);margin:1.6rem 0}
+select{display:block;width:100%;padding:.5rem;border:1px solid #988b7a;background:#fffaf0;margin:.45rem 0 1.15rem}
+.map{position:relative;isolation:isolate;margin:.5rem 0 1.15rem;padding:.85rem;background:#e1ddc7;border:1px solid #c5bca1}
+.map svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.map button{display:block;padding:.45em .7em;background:#fffaef;font-size:.94rem;font-weight:600;box-shadow:0 1px 4px #20333226;max-width:100%}
+.map button[aria-pressed=true]{background:var(--green)}.map button:nth-of-type(2){margin:1.5rem auto}.map button:last-child{margin-left:auto}
+aside p,.small,footer{font-size:.93rem;color:var(--muted)}.school{border-top:1px solid var(--line);padding-top:1rem}
+#pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0 1.25rem}
+#pieces button{text-align:left;min-width:0;padding:0;background:#fffbf3;color:var(--ink);border:1px solid var(--line);overflow:hidden}
+#pieces button[aria-pressed=true]{outline:2px solid var(--green);border-color:var(--green)}
+#pieces button:hover{outline:2px solid var(--rust)}svg{display:block;width:100%}
+#pieces span{display:block;padding:.8rem 1rem;font:1.21rem Georgia,serif}
+#pieces button[aria-pressed=true] span{background:var(--green);color:white}
+#pieces span:after{content:'+';float:right}
+#pieces [aria-pressed=true] span:after{content:'✓'}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;padding:1.3rem 0;border-block:1px solid var(--line)}
+blockquote{font-size:1.48rem;line-height:1.35;margin:.62rem 0}
+#pinned{margin-top:1.3rem;padding:1rem;background:#e5decc}
+#pinned[hidden]{display:none}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.65rem}.pair p{font-size:.9rem}
+footer{border-top:1px solid var(--line);padding:1rem 0 2rem}
+@media(max-width:950px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}.map{margin-bottom:0}.school{border:0}}
+@media(max-width:650px){aside,.info,#pieces,.pair{grid-template-columns:1fr}.row{gap:.55rem}#pieces{gap:.7rem}#pieces button{display:flex;align-items:center}#pieces svg{width:43%;flex-shrink:0}#pieces span{flex:1;align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}#pieces button[aria-pressed=true]{display:block}#pieces [aria-pressed=true] svg{width:100%}.intro{gap:.25rem}}
+@media(forced-colors:active){[aria-pressed=true]{outline:3px solid Highlight}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><span>◈</span> STRATA</div><a href="HISTORICAL-ARTS.md">Read the design study</a></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow">Studies in memory &nbsp; / &nbsp; 01</div><h1>The night ferry</h1></div>
+<p>In year 112 the river rose. Which landing took the grain? Compare the clerk’s words with the stories a painter and a stonecutter chose to tell.</p></div>
+<div class="layout">
+<aside>
+<div><label for="date">Year of making</label>
+<select id="date"><option value="0">116 · Living witnesses</option><option value="1">158 · The new school</option><option value="2">212 · Centenary</option></select>
+<div class="eyebrow" id="where">Workshop location</div>
+<div class="map" role="group" aria-labelledby="where">
+<svg viewBox="0 0 300 202" preserveAspectRatio="none" aria-hidden="true">
+<defs><pattern id="hills" width="68" height="49" patternUnits="userSpaceOnUse"><path d="M3 42l12-19 8 12 10-18 16 25M24 42l9-15 6 10" fill="none" stroke="#b6b797" stroke-width="1.5"/></pattern></defs>
+<path fill="url(#hills)" d="M0 0H300V202H0Z"/>
+<path d="M58 -5C44 52 191 28 146 103S275 128 252 211" stroke="#82a69d" fill="none" stroke-width="23"/>
+<path d="M58 -5C44 52 191 28 146 103S275 128 252 211" stroke="#d3e0c6" fill="none" stroke-width="2"/>
+<path d="M57 9Q105 92 146 98T247 172" fill="none" stroke="#936958" stroke-dasharray="3 4" stroke-width="2"/>
+</svg>
+<button data-place="0">High Mill</button><button data-place="1">Willow Ford</button><button data-place="2">Salt Quay</button>
+</div></div>
+<div class="school"><div class="eyebrow">Local tradition</div><h3 id="school"></h3><p id="why"></p><p id="traits"></p></div>
+</aside>
+<section aria-label="Works">
+<div class="row"><div><div class="eyebrow">One event · Three interpretations</div><h2 id="title"></h2></div>
+<button id="pin" class="solid">Pin selected work</button></div>
+<div id="pieces" role="group" aria-label="Choose a work to inspect"><button></button><button></button><button></button></div>
+<div id="detail" class="info" aria-live="polite"></div>
+<section id="pinned" hidden aria-label="Side by side comparison"><div class="row"><h3>Compare the workshops</h3><button id="clear">Clear pin</button></div><div class="pair" id="pair"><div id="kept"></div><div id="current"></div></div></section>
+</section>
+</div>
+<footer>Offline design study · All settlements, dates and accounts here are fictional. Each selection models a possible commission. Changing the maker or year creates an alternative work. A pinned work keeps its original appearance.</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const names = ['High Mill','Willow Ford','Salt Quay'], years = [116,158,212];
+const styles = {
+  reed: ['Reed school','Split leaves, a rounded frame and low, looping water.','#123938','#388077','#b34a2a','#e9b352','#f3dfb1'],
+  tide: ['Tide school','Diamond cuts, stepped waves and a high, pointed frame.','#202f4b','#415d8c','#a33937','#ecb655','#f3d6a2'],
+  guild: ['Quay guild','A gilded double border encloses the old Tide diamonds and pointed frame.','#2e283e','#774556','#b84c2f','#f9c660','#f2d8ab'],
+  graft: ['Willow school','Quay diamonds around a round Reed frame. The water keeps its inland curves.','#28374a','#376271','#ae4231','#efbe64','#eee2bf'],
+  late: ['New Reed school','The old leaf pairs and round frame survive. A double line and rust ground mark the new generation.','#412e2b','#96513a','#2c6555','#e9b460','#f3deac']
+};
+const lineage = [
+ ['reed','reed','tide'],
+ ['reed','graft','tide'],
+ ['late','graft','guild']
+];
+const history = [
+ ['One inland workshop trains both upriver towns.','The ford’s apprentices train at High Mill.','The estuary carvers teach their own pattern book.'],
+ ['The inland masters keep teaching the older patterns.','A quay apprentice brings a book of border designs upriver. The ford adopts one motif.','The quay still teaches its pointed frames.'],
+ ['A patron pays for a second border. The old leaf pattern survives.','Two generations of local makers preserve the mixed style.','The harbour guild funds richer borders. The new painters keep the old wave cuts.']
+];
+const media = ['Register','Panel painting','Stone relief'];
+let place=1, epoch=0, medium=1, pinned=null;
+const selection = () => ({place,epoch,medium});
+const caption = s => names[s.place]+' · '+years[s.epoch];
+const school = s => lineage[s.epoch][s.place];
+const series = (n,draw) => Array.from({length:n},(_,i)=>draw(i)).join('');
+// Limited, authored shapes. Each medium receives only its chosen subject details.
+function illustration(s,id){
+ const k=school(s), style=styles[k], book=s.medium===0, stone=s.medium===2;
+ const point=k==='tide'||k==='guild', diamond=point||k==='graft', rich=k==='guild'||k==='late';
+ const [ink,sea,red,gold,ivory] = stone ? ['#473f36','#8e7e68','#695e4f','#d3bfa0','#f0dfc3'] : style.slice(2);
+ const arch=point?'M30 253V102L70 61L160 22L250 61L290 102V253Z':'M30 253V126C30 -6 290 -6 290 126V253Z';
+ const motif = diamond ? '<path d="M0 -10L8 0L0 10L-8 0Z" fill="'+gold+'"/><path d="M0 -5L3 0L0 5L-3 0Z" fill="'+ink+'"/>' :
+ '<path d="M0 10Q-15 -2 -6 -8Q1 -3 0 10M1 8Q-2 -5 7 -10Q14 2 1 8" fill="'+gold+'"/>';
+ const water=series(6,j=>'<path d="M-12 '+(184+j*13)+series(13,()=>point?'l7 -4 7 4 7 4 7 -4':'q7 -7 14 0t14 0')+'" fill="none" stroke="'+(j%2?ink:ivory)+'" stroke-width="2.4"/>');
+ const sky=series(13,i=>'<path transform="translate('+(40+(i*79)%245)+' '+(44+(i*37)%77)+')" d="M0 -5L1 -1L5 0L1 1L0 5L-1 1L-5 0L-1 -1Z" fill="'+ivory+'"/>');
+ const reeds=series(7,i=>'<path transform="translate('+(42+9*i)+' '+(122+Math.abs(3-i)*8)+')" d="M0 -24Q-9 -5 0 20Q12 0 0 -24" fill="'+(i%2?gold:ivory)+'" stroke="'+ink+'" stroke-width="2"/>');
+ const sack = x=>'<path d="M'+x+' 198q-4 -12 5 -22l-3 -5h10l-3 5q9 10 6 22Z" fill="'+ivory+'" stroke="'+ink+'" stroke-width="2"/>';
+ const boat = `<g stroke="${ink}" stroke-width="3" stroke-linejoin="round">
+ <path d="M119 203l6 -35 7 -11 10 2 11 43Z" fill="${red}"/><circle cx="134" cy="150" r="9" fill="${ivory}"/>
+ <path d="M121 147l9 -12 17 12Z" fill="${gold}"/>
+ <path d="M136 165l20 11 12 -6" stroke="${ivory}" stroke-width="6" fill="none"/>
+ ${sack(173)}${sack(191)}${sack(209)}
+ <path d="M87 184Q156 210 241 184L220 212H110Z" fill="${red}"/>
+ <path d="M103 196Q168 214 228 195" stroke="${gold}" fill="none"/>
+ <path d="M147 148L198 229" stroke="${ink}" stroke-width="7"/><path d="M147 148L198 229" stroke="${gold}" stroke-width="3"/>
+ </g>`;
+ const willow=`<path d="M55 184Q67 152 53 124L69 144L92 112L77 147L74 181Z" fill="${ink}"/>${reeds}`;
+ const tower=`<path d="M222 171V116H263V171" fill="${ivory}" stroke="${ink}" stroke-width="3"/>
+ <path d="M212 117L242 83L273 117Z" fill="${red}" stroke="${ink}" stroke-width="3"/>
+ <path d="M232 136V124M252 136V124M242 167V145" stroke="${ink}" stroke-width="7"/>
+ <path d="M242 92V62L272 73L242 80" fill="${gold}" stroke="${ink}" stroke-width="2"/>`;
+ const picture=`<g clip-path="url(#${id}a)">
+ <path fill="${sea}" d="M0 0H320V260H0Z"/>${sky}
+ <circle cx="150" cy="85" r="29" fill="${gold}"/><circle cx="162" cy="77" r="23" fill="${sea}"/>
+ <path d="M0 154L50 74L119 148L192 97L256 150L320 122V214H0Z" fill="${ink}" opacity=".66"/>
+ <path d="M0 145Q72 98 173 151T340 131V210H0Z" fill="${red}"/>
+ <path d="M0 177Q65 140 150 168T330 149V210H0Z" fill="${gold}"/>
+ ${stone?'':willow}${book?'':tower}
+ <path d="M0 181Q85 164 150 178T320 171V260H0Z" fill="${sea}"/>${water}
+ ${stone?'<path d="M30 178L83 140L124 177Z" fill="'+ink+'"/>':''}
+ ${boat}</g>`;
+ const panel = `<rect x="3" y="3" width="314" height="274" rx="4" fill="${ink}" stroke="${gold}" stroke-width="3"/>
+ ${rich?'<rect x="7" y="7" width="306" height="266" fill="none" stroke="'+gold+'" stroke-width="2"/>':''}
+ ${series(9,j=>'<g transform="translate(17 '+(25+28*j)+')">'+motif+'</g><g transform="translate(303 '+(25+28*j)+')">'+motif+'</g>')}
+ ${series(9,j=>'<g transform="translate('+(43+j*29)+' 264) scale(.72)">'+motif+'</g>')}
+ ${series(5,j=>'<g transform="translate('+(43+j*24)+' 17) scale(.62)">'+motif+'</g><g transform="translate('+(277-j*24)+' 17) scale(.62)">'+motif+'</g>')}
+ ${picture}<path d="${arch}" fill="none" stroke="${gold}" stroke-width="4"/>`;
+ const page=`<rect x="32" y="9" width="251" height="302" rx="4" fill="${ink}"/><path d="M42 15H278V301H42Z" fill="#f2dfba"/>
+ <path d="M53 17V299M61 19V299M258 19V299" stroke="${red}" fill="none"/>
+ <g transform="translate(76 27) scale(.55)">${panel}</g>
+ <text x="75" y="220" fill="${red}" font-family="Georgia,serif" font-size="48">S</text>
+ ${series(8,i=>'<path d="M'+(i<3?109:76)+' '+(193+12*i)+'H'+(i===7?187:241-i%3*5)+'" stroke="'+(i===4?red:ink)+'" stroke-dasharray="24 4 15 4 26 4 19 3 28 5" stroke-width="3"/>')}
+ <path d="M219 275v42l10 -9 10 9v-42" fill="${red}"/><circle cx="229" cy="275" r="13" fill="${red}" stroke="${gold}" stroke-width="2"/>`;
+ const relief = `<path d="M10 16L300 10L314 26V296L293 311H18L9 297Z" fill="#756753"/>
+ <path d="M10 16L300 10L307 25V294L19 302L9 294Z" fill="#d8c8ac"/>
+ <g transform="translate(15 29) scale(.9)" filter="url(#${id}r)">${panel}</g>
+ <path d="M22 230L84 206L102 180L85 169L96 144L64 120L21 132Z" fill="#998970"/>
+ <path d="M22 230L84 206L102 180L85 169L96 144L64 120L21 132M238 14l-12 25 8 17 -16 28" fill="none" stroke="${ink}" stroke-width="2"/>
+ <path d="M53 289H263" stroke="#897c6a" stroke-width="5" stroke-dasharray="4 6 10 4 7 8"/>`;
+ const alt = (book?'An inked page with a miniature of a loaded boat by a split willow.':stone?'A chipped carving of a boat below a tower. One bank is missing.':'A ferryman poles a loaded boat between a split willow and a flagged tower.')+' '+style[2];
+ return `<svg role="img" aria-label="${alt}" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+ <defs><clipPath id="${id}a"><path d="${arch}"/></clipPath>
+ <filter id="${id}r"><feDropShadow dx="1" dy="3" stdDeviation=".7" flood-color="#352a20"/><feDropShadow dx="-1" dy="-2" stdDeviation=".5" flood-color="#fff3cd"/></filter>
+ <filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" seed="14" stitchTiles="stitch"/></filter></defs>
+ <rect width="320" height="320" fill="${book?'#c4ac84':stone?'#b5a88e':'#51402d'}"/>
+ ${book?page:stone?relief:'<g transform="translate(7 26) scale(.956)">'+panel+'</g>'}
+ <rect width="320" height="320" opacity="${stone ? .33 : .16}" filter="url(#${id}g)" style="mix-blend-mode:multiply"/></svg>`;
+}
+function details(){
+ const copy = epoch!==0 || place!==1;
+ const pages = [
+  [copy?'Copy of the toll register':'The toll clerk’s entry', '“Six sacks paid at the split willow on the night the water took the ford. The far bank gave no mark.”',
+    copy?'This page repeats the Willow Ford clerk’s entry of year 116. A new illustration changes the border. Both texts trace back to one clerk.':'The clerk records payment four years after the flood. A later copy would preserve the same account.',
+    'The entry names a collection point. Payment alone cannot establish delivery.'],
+  ['The guild’s commission', 'A ferryman pushes off under a crescent moon. Three sacks rise above the gunwale. A flag flies over the quay tower.',
+    'The guild supplied the clerk’s account and asked for its own tower to appear. The artist uses the dress and emblems of year '+years[epoch]+'.',
+    'The tower suggests a destination. The patron had reason to claim credit, and the visible sacks give only a lower bound.'],
+  ['The landing stone', 'A loaded boat lies below a tower. The left bank has broken away. Several strokes remain along the base.',
+    'The stonecutter followed a boatmen’s refrain collected in year 115. The refrain places the boat below a tower. The surviving inscription gives no name.',
+    'This is a second account of the tower. Nothing here proves the sacks were unloaded. A receiving mark would help.']
+ ][medium];
+ $('detail').innerHTML='<div><div class="eyebrow">'+pages[0]+'</div><blockquote>'+pages[1]+'</blockquote></div><div><div class="eyebrow">Source &amp; limits</div><p>'+pages[2]+'</p><p class="small">'+pages[3]+'</p></div>';
+}
+function comparison(o,label,id){
+ return '<p><strong>'+label+' · '+caption(o)+'</strong><br>'+media[o.medium]+' · '+styles[school(o)][0]+'</p>'+illustration(o,id);
+}
+function render(){
+ const s=selection(), style=styles[school(s)];
+ $('title').textContent=caption(s);
+ $('school').textContent=style[0];
+ $('why').textContent=history[epoch][place];
+ $('traits').textContent=style[1];
+ document.querySelectorAll('[data-place]').forEach((b,i)=>b.setAttribute('aria-pressed',i===place));
+ document.querySelectorAll('#pieces button').forEach((b,i)=>{
+   b.setAttribute('aria-pressed',i===medium);
+   b.innerHTML=illustration({...s,medium:i},'m'+i)+'<span>'+media[i]+'</span>';
+ });
+ details();
+ $('pinned').hidden=!pinned;
+ $('pin').textContent=pinned?'Replace pin':'Pin selected work';
+ $('current').innerHTML=pinned?comparison(s,'Selected','c1'):'';
+}
+$('date').onchange=e=>{epoch=Number(e.target.value);render()};
+document.querySelectorAll('[data-place]').forEach((b,i)=>b.onclick=()=>{place=i;render()});
+document.querySelectorAll('#pieces button').forEach((b,i)=>b.onclick=()=>{medium=i;render()});
+$('pin').onclick=()=>{pinned=selection();$('kept').innerHTML=comparison(pinned,'Pinned','c0');render();$('pinned').scrollIntoView({block:'nearest'})};
+$('clear').onclick=()=>{pinned=null;$('kept').replaceChildren();render();$('pin').focus()};
+render();
+</script>
+</body></html>

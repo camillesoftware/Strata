@@ -1,0 +1,17 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="edrin_villages.json" LogicalName="Strata.Edrin" />
+    <EmbeddedResource Include="edrin_timeline.bin" LogicalName="Strata.Timeline" />
+    <ProjectReference Include="../../src/Strata.Contracts/Strata.Contracts.csproj" />
+    <ProjectReference Include="../../src/Strata.Core/Strata.Core.csproj" />
+    <ProjectReference Include="../../src/Strata.Simulation/Strata.Simulation.csproj" />
+    <ProjectReference Include="../../src/Strata.Storage/Strata.Storage.csproj" />
+    <ProjectReference Include="../../src/Strata.Diagnostics/Strata.Diagnostics.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,10 @@
+{
+  "protectCoast": true,
+  "edits": [
+    { "field": "Soil", "operation": "World", "value": 105 },
+    { "field": "Soil", "operation": "Range", "min": 120, "max": 140, "seed": 7, "order": 2 },
+    { "field": "Soil", "operation": "Range", "min": 25, "max": 35, "seed": 0, "order": 1 },
+    { "field": "Soil", "operation": "Lock" },
+    { "field": "Grade", "operation": "Pin", "value": 0 }
+  ]
+}

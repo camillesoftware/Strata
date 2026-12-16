@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strata · Edrin land survey</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4eb;color:#213f37;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:20px}
+header,.bar,.time,.legend,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #a7b8aa;padding-bottom:10px}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(25px,4vw,38px)}h2{font-size:28px;margin:8px 0}
+small,.label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.105em}
+.bar{margin:16px 0;gap:18px}label{display:grid;gap:4px}
+select,button{font:inherit;color:inherit;border:1px solid #a6b2a7;background:#fffef7;border-radius:4px;padding:8px;cursor:pointer}
+button:disabled{opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bb4c25;outline-offset:3px;z-index:3}
+.time{flex:1;min-width:220px;gap:8px}.time input{min-width:70px;flex:1;accent-color:#216558}.time button{padding:6px 12px}
+section{display:grid;grid-template-columns:1.32fr 1fr;gap:24px}
+figure{margin:0;min-width:0}
+#map{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);aspect-ratio:1;gap:2px;background:#e3e6d9;padding:8px;border-radius:5px}
+.tile{position:relative;display:grid;place-content:center;justify-items:center;gap:2px;border:0;border-radius:2px;padding:0;line-height:1.1;font-size:clamp(10px,1.5vw,14px);color:#142e29}
+.tile:hover{box-shadow:inset 0 0 0 2px #31544d}
+.tile[aria-pressed=true]{outline:3px solid #983011;z-index:1}
+.tile b{font-weight:650}.tile span{font-size:.88em}.tile em{position:absolute;right:2px;top:1px;font-style:normal;font-size:.8em}
+aside{align-self:start;border-top:3px solid #2c5f50;padding-top:14px}
+#detail{padding:16px 0;border-bottom:1px solid #acb7a8}#total{font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px;margin:14px 0}dd{margin:0;text-align:right;font-weight:600}
+#fit{font-size:15px;margin-top:6px}.legend{font-size:13px;gap:10px;margin:8px 0}.swatch{display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px}
+.note,footer{font-size:14px;color:#465e54}footer{border-top:1px solid #a7b8aa;padding:12px 0;margin-top:14px}
+@media(max-width:760px){main{padding:12px}section{grid-template-columns:1fr;gap:12px}.bar{gap:8px}.tile{font-size:clamp(9px,2.5vw,14px)}#map{padding:4px}.tile em{top:auto;bottom:0;right:0}.time{min-width:100%}}
+</style>
+<main>
+<header><h1>Strata · Edrin land survey</h1><small>Recorded history &nbsp; / &nbsp; Years 26–185</small></header>
+<div class="bar">
+<label><span class="label">Settlement</span><select id="town"></select></label>
+<label><span class="label">Land layer</span><select id="layer">
+<option value="fresh">Fresh water</option><option value="slope">Slope</option><option value="rain">Annual rain</option><option value="depth">Soil depth</option><option value="flood">Flood risk</option>
+<option value="Wheat">Wheat suitability</option><option value="Fruit">Orchard suitability</option><option value="Dairy">Dairy suitability</option>
+<option value="Barley">Barley suitability</option><option value="Oats">Oats suitability</option><option value="Rye">Rye suitability</option><option value="Millet">Millet suitability</option><option value="Beans">Bean suitability</option></select></label>
+<div class="time"><button id="prev" aria-label="Previous year">−</button><input id="year" type="range" min="26" max="185" value="26" aria-label="Year"><button id="next" aria-label="Next year">+</button><strong id="date"></strong></div>
+</div>
+<section>
+<figure>
+<div id="map" role="group" aria-label="Survey cells, north at top"></div>
+<figcaption><div class="legend" id="legend"></div>
+<p class="note">North ↑ &nbsp; · &nbsp; 1 km per square &nbsp; · &nbsp; ◆ village centre &nbsp; · &nbsp; — no holding<br>Each crop label locates a holding somewhere within 100 ha. The colours describe the land. Blank space lies outside this village’s survey.</p></figcaption>
+</figure>
+<aside>
+<small id="site"></small><h2 id="total"></h2><p id="output"></p>
+<div id="detail" aria-live="polite"></div>
+<dl id="soil"></dl>
+<small>Eligible uses under current rules</small><p id="fit"></p>
+</aside>
+</section>
+<footer>Change the year to follow a holding through planting, harvest and rest. The land layers show the fixed regional survey. Annual rain is a climate estimate. Fresh water counts horizontal and vertical grid steps to a source, without checking irrigation access. Crop eligibility excludes the effects of labour, rotation and tenure.</footer>
+</main>
+<script>
+const data = /* SURVEY */ null;
+const $ = s=>document.getElementById(s);
+const layers = {
+  fresh:[[0,2,4],['Source','1–2 km','3–4 km','5+ km'],['#80c0cf','#b6ded9','#e2dfad','#e9bf8d'],''],
+  slope:[[1,3,5],['0–1%','2–3%','4–5%','6%+'],['#c4dca5','#e1dfad','#edc695','#dca181'],'%'],
+  rain:[[1100,1400,1700],['≤1,100','≤1,400','≤1,700','>1,700 mm'],['#edc695','#e1dfad','#b6ded9','#80c0cf'],''],
+  depth:[[90,110,130],['≤90','≤110','≤130','>130 cm'],['#e9bf8d','#e1dfad','#c4dca5','#93c6ac'],''],
+  flood:[[0,35,68],['0','1–35','36–68','69–100'],['#e1dfad','#b6ded9','#80c0cf','#9eaed9'],'']
+};
+const binary=[[0],['Excluded','Eligible'],['#e2c1ab','#b4d6aa'],''];
+const cropName = k=>k==='Untended'?'Idle':k;
+let selected = 42929;
+for(const t of data.towns) $('town').add(new Option(t.name,t.home,false,t.name==='Heatherwood'));
+function draw() {
+  const town=data.towns.find(t=>t.home===+$('town').value);
+  const year=+$('year').value, record=town.years[year-data.start];
+  const k=$('layer').value, [cuts,keys,colors,unit]=layers[k]||binary;
+  const plots=new Map(record.plots.map(p=>[p[0],p]));
+  const active=record.plots.filter(p=>p[4]);
+  $('date').textContent='Year '+year;
+  $('prev').disabled=year===data.start;
+  $('next').disabled=year===data.start+town.years.length-1;
+  $('site').textContent=town.name+'  /  '+town.grid.length+' surveyed cells';
+  $('total').textContent=(record.area/10000).toFixed(2)+' ha worked';
+  $('output').textContent=active.length+' active · '+(record.plots.length-active.length)+' resting · '+record.harvest.toLocaleString('en')+' farm rations';
+  $('legend').innerHTML=keys.map((key,j)=>'<span><i class="swatch" style="background:'+colors[j]+'"></i>'+key+'</span>').join('');
+  $('map').replaceChildren();
+  for(const g of town.grid) {
+    const i=g.i, x=i%data.width-town.home%data.width, y=Math.floor(i/data.width)-Math.floor(town.home/data.width);
+    const p=plots.get(i), name=p?cropName(p[1]):'—';
+    const v=layers[k]?g[k]:Number(g.fit.includes(k));
+    const label=layers[k]?v+unit:(v?'Yes':'No');
+    const tile=document.createElement('button');
+    tile.className='tile';
+    tile.style.gridArea=(5+y)+' / '+(5+x);
+    tile.style.background=colors[cuts.filter(n=>v>n).length];
+    tile.setAttribute('aria-pressed',i===selected);
+    tile.setAttribute('aria-label','Cell '+i+', '+(p?p[1]:'no holding')+', '+$('layer').selectedOptions[0].text+' '+label+(town.home===i?', village centre':''));
+    tile.innerHTML='<b>'+name+'</b><span>'+label+'</span>'+(town.home===i?'<em>◆</em>':'');
+    tile.onclick=()=>{selected=i;draw();$('map').querySelector('[aria-pressed=true]').focus({preventScroll:true});};
+    $('map').append(tile);
+    if(i===selected) {
+      const km=Math.hypot(x,y)*data.cellKm;
+      $('detail').innerHTML='<small>Cell '+i+' · '+km.toFixed(2)+' km from centre</small><h2>'+(p?p[1]:'No recorded holding')+'</h2>'+
+        (p?'<p>~'+(p[2]/10000).toFixed(2)+' ha · '+p[4]+' workers · '+p[3]+' rations</p>':'<p>Land may be suitable and still unused.</p>');
+      const facts={'Elevation':g.height+' m','Slope':g.slope+'%','Soil':g.soil+' · '+g.depth+' cm','Annual rain':g.rain+' mm','Surface':data.water[g.water],'Nearest fresh water':g.fresh+' km','Flood risk':g.flood+' / 100'};
+      $('soil').innerHTML=Object.entries(facts).map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('');
+      $('fit').textContent=g.fit.join(', ')||'None';
+    }
+  }
+}
+$('town').onchange=()=>{selected=+$('town').value;draw();};
+$('layer').onchange=draw;
+$('year').oninput=draw;
+for(const [id,n] of [['prev',-1],['next',1]]) $(id).onclick=()=>{$('year').value=+$('year').value+n;draw();};
+draw();
+</script>
+</html>

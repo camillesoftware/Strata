@@ -1,0 +1,23 @@
+Godot Engine v4.8.stable.mono.official.6b1d9928d - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 610.88 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 4090
+
+RENDER_DEVICE NVIDIA GeForce RTX 4090 13th Gen Intel(R) Core(TM) i9-13900KF
+RENDER_INSPECT100 post_draw_p95_ms=12.091 median_ms=11.070
+RENDER_START (1920, 1080) (1126, 510)
+RENDER_PROGRESS seconds=35.9 phases=50 frames=3224
+RENDER_PROGRESS seconds=72.3 phases=100 frames=6499
+RENDER_PROGRESS seconds=108.7 phases=150 frames=9774
+RENDER_PROGRESS seconds=145.1 phases=200 frames=13049
+RENDER_PROGRESS seconds=181.6 phases=250 frames=16319
+RENDER_PROGRESS seconds=218.0 phases=300 frames=19593
+RENDER_PROGRESS seconds=254.4 phases=350 frames=22868
+RENDER_PROGRESS seconds=290.8 phases=400 frames=26144
+RENDER_PROGRESS seconds=327.2 phases=450 frames=29413
+RENDER_PROGRESS seconds=363.6 phases=500 frames=32688
+RENDER_PROGRESS seconds=400.0 phases=550 frames=35963
+RENDER_PROGRESS seconds=436.3 phases=600 frames=39238
+RENDER_PROGRESS seconds=472.7 phases=650 frames=42501
+RENDER_PROGRESS seconds=509.0 phases=700 frames=45776
+RENDER_PROGRESS seconds=545.4 phases=750 frames=49051
+RENDER_PROGRESS seconds=581.9 phases=800 frames=52323
+RENDER_END frames=53957 · Met target · 600.0 s · 89.93 fps · p95 11.25 ms · 1080p throughout True · 1649 steps · 165 crossings · 494 interactions

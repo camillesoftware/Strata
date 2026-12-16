@@ -1,0 +1,181 @@
+Plant,Group,Habitat,Occurrence,Product,Preferred summer C,Preferred rain mm per year,Minimum soil cm,Maximum slope percent,Maximum flood index,Maturity years,Life years,Peak local month,Spread,Reach km,Toxic tag,Medicinal tag
+Wheat,Field staples,Field,Farm,Food,24,1150,48,12,68,1,1,9,Seed,1,False,False
+Barley,Field staples,Field,Farm,Food,22,980,23,12,68,1,1,8,Seed,1,False,False
+Oats,Field staples,Field,Farm,Food,23,1640,23,12,68,1,1,8,Seed,1,False,False
+Rye,Field staples,Field,Farm,Food,19,1140,23,12,68,1,1,8,Seed,1,False,False
+Millet,Field staples,Field,Farm,Food,30,970,23,12,68,1,1,9,Seed,1,False,False
+Beans,Field staples,Field,Farm,Food,27,1630,23,12,68,1,1,9,Seed,1,False,False
+Apple,Field staples,Grove,Farm,Food,25,1620,65,19,35,4,50,9,Fruit,1,False,False
+Maize,Field staples,Field,Farm,Food,29,1050,23,12,68,1,1,9,Seed,1,False,False
+Sorghum,Field staples,Field,Farm,Food,32,660,23,12,68,1,1,9,Seed,1,False,False
+Buckwheat,Field staples,Field,Farm,Food,21,880,23,12,68,1,1,8,Seed,1,False,False
+Lentil,Pulses,Field,Farm,Food,22,550,22,14,50,1,1,7,Seed,1,False,False
+Chickpea,Pulses,Field,Farm,Food,27,610,22,14,50,1,1,8,Seed,1,False,False
+Green pea,Pulses,Field,Farm,Food,19,820,22,14,50,1,1,6,Seed,1,False,False
+Pigeon pea,Pulses,Field,Farm,Food,30,1060,22,14,50,1,4,9,Seed,1,False,False
+Soybean,Pulses,Field,Farm,Food,28,1050,22,14,50,1,1,9,Seed,1,False,False
+Cowpea,Pulses,Field,Farm,Food,31,760,22,14,50,1,1,8,Seed,1,False,False
+Mung bean,Pulses,Field,Farm,Food,30,860,22,14,50,1,1,8,Seed,1,False,False
+Broad bean,Pulses,Field,Farm,Food,18,930,22,14,50,1,1,7,Seed,1,False,False
+Peanut,Pulses,Field,Farm,Food,29,1120,22,14,50,1,1,9,Seed,1,False,False
+White lupin,Pulses,Field,Farm,Food,21,700,22,14,50,1,1,8,Seed,1,False,False
+Potato,Roots and tubers,Field,Farm,Food,18,980,35,12,48,1,1,9,Tuber,1,False,False
+Sweet potato,Roots and tubers,Field,Farm,Food,27,1240,35,12,48,1,1,9,Tuber,1,False,False
+Cassava,Roots and tubers,Field,Farm,Food,30,1480,35,12,48,1,3,10,Tuber,1,False,False
+Carrot,Roots and tubers,Field,Farm,Food,20,800,35,12,48,1,2,9,Tuber,1,False,False
+Turnip,Roots and tubers,Field,Farm,Food,17,890,35,12,48,1,2,10,Tuber,1,False,False
+Parsnip,Roots and tubers,Field,Farm,Food,18,840,35,12,48,1,2,10,Tuber,1,False,False
+Beetroot,Roots and tubers,Field,Farm,Food,21,760,35,12,48,1,2,8,Tuber,1,False,False
+Yam,Roots and tubers,Field,Farm,Food,29,1740,35,12,48,1,4,10,Tuber,1,False,False
+Radish,Roots and tubers,Field,Farm,Food,16,770,35,12,48,1,1,5,Tuber,1,False,False
+Jerusalem artichoke,Roots and tubers,Field,Farm,Food,23,960,35,12,48,1,6,10,Tuber,1,False,False
+Cabbage,Garden vegetables,Field,Farm,Food,18,1040,25,11,45,1,2,9,Seed,1,False,False
+Lettuce,Garden vegetables,Field,Farm,Food,17,1080,25,11,45,1,1,5,Seed,1,False,False
+Onion,Garden vegetables,Field,Farm,Food,24,710,25,11,45,1,2,8,Seed,1,False,False
+Leek,Garden vegetables,Field,Farm,Food,19,970,25,11,45,1,2,10,Seed,1,False,False
+Garlic,Garden vegetables,Field,Farm,Food,21,690,25,11,45,1,1,7,Seed,1,False,False
+Pumpkin,Garden vegetables,Field,Farm,Food,26,1050,25,11,45,1,1,10,Seed,1,False,False
+Cucumber,Garden vegetables,Field,Farm,Food,27,1130,25,11,45,1,1,7,Seed,1,False,False
+Tomato,Garden vegetables,Field,Farm,Food,26,840,25,11,45,1,1,8,Seed,1,False,False
+Eggplant,Garden vegetables,Field,Farm,Food,29,950,25,11,45,1,1,8,Seed,1,False,False
+Spinach,Garden vegetables,Field,Farm,Food,16,920,25,11,45,1,1,5,Seed,1,False,False
+Pear,Orchards,Grove,Both,Food,24,1150,49,20,42,5,70,9,Fruit,2,False,False
+Plum,Orchards,Grove,Both,Food,23,1050,49,20,42,4,40,8,Fruit,2,False,False
+Sweet cherry,Orchards,Grove,Both,Food,21,970,49,20,42,5,55,6,Fruit,2,False,False
+Apricot,Orchards,Grove,Both,Food,27,690,49,20,42,4,38,7,Fruit,2,False,False
+Peach,Orchards,Grove,Both,Food,26,870,49,20,42,3,25,7,Fruit,2,False,False
+Quince,Orchards,Grove,Both,Food,24,990,49,20,42,4,47,10,Fruit,2,False,False
+Fig,Orchards,Grove,Both,Food,29,680,49,20,42,3,55,9,Fruit,2,False,False
+Olive,Orchards,Grove,Both,Food,30,630,49,20,42,6,220,11,Fruit,2,False,False
+Pomegranate,Orchards,Grove,Both,Food,31,580,49,20,42,4,55,10,Fruit,2,False,False
+Grapevine,Orchards,Grove,Both,Food,26,730,49,20,42,3,58,9,Fruit,2,False,False
+Hazel,Fruit and nuts,Grove,Both,Food,20,1050,50,24,45,4,55,9,Fruit,2,False,False
+Walnut,Fruit and nuts,Grove,Both,Food,25,1060,50,24,45,8,150,10,Fruit,2,False,False
+Sweet chestnut,Fruit and nuts,Grove,Both,Food,23,1160,50,24,45,9,180,10,Fruit,2,False,False
+Almond,Fruit and nuts,Grove,Both,Food,28,550,50,24,45,4,50,8,Fruit,2,False,False
+Pistachio,Fruit and nuts,Grove,Both,Food,33,470,50,24,45,7,125,9,Fruit,2,False,False
+Mango,Fruit and nuts,Grove,Both,Food,31,1510,50,24,45,6,90,7,Fruit,2,False,False
+Banana,Fruit and nuts,Grove,Both,Food,30,2090,50,24,45,1,7,6,Fruit,2,False,False
+Orange,Fruit and nuts,Grove,Both,Food,28,1280,50,24,45,4,60,11,Fruit,2,False,False
+Coconut,Fruit and nuts,Grove,Both,Food,30,2250,50,24,45,6,85,7,Fruit,2,False,False
+Breadfruit,Fruit and nuts,Grove,Both,Food,29,2450,50,24,45,5,75,9,Fruit,2,False,False
+English oak,Broadleaf trees,Wood,Wild,Timber,22,970,26,42,65,30,360,10,Seed,3,False,False
+European beech,Broadleaf trees,Wood,Wild,Timber,19,1240,26,42,65,29,230,10,Seed,3,False,False
+Silver birch,Broadleaf trees,Wood,Wild,Timber,17,870,26,42,65,14,95,9,Seed,3,False,False
+Sugar maple,Broadleaf trees,Wood,Wild,Timber,21,1190,26,42,65,25,215,9,Seed,3,False,False
+Common ash,Broadleaf trees,Wood,Wild,Timber,21,1080,26,42,65,21,160,10,Seed,3,False,False
+Wych elm,Broadleaf trees,Wood,Wild,Timber,20,1010,26,42,65,20,170,9,Seed,3,False,False
+Hornbeam,Broadleaf trees,Wood,Wild,Timber,22,1090,26,42,65,22,155,10,Seed,3,False,False
+Small-leaved lime,Broadleaf trees,Wood,Wild,Timber,21,920,26,42,65,26,260,9,Seed,3,False,False
+Aspen,Broadleaf trees,Wood,Wild,Timber,17,820,26,42,65,11,74,8,Seed,3,False,False
+Sycamore maple,Broadleaf trees,Wood,Wild,Timber,21,1150,26,42,65,19,155,9,Seed,3,False,False
+Scots pine,Conifers,Wood,Wild,Timber,17,720,14,55,42,23,185,10,Wind,4,False,False
+Norway spruce,Conifers,Wood,Wild,Timber,16,1100,14,55,42,26,210,10,Wind,4,False,False
+European larch,Conifers,Wood,Wild,Timber,14,1050,14,55,42,22,190,9,Wind,4,False,False
+Silver fir,Conifers,Wood,Wild,Timber,18,1380,14,55,42,32,255,10,Wind,4,False,False
+Douglas fir,Conifers,Wood,Wild,Timber,22,1440,14,55,42,27,320,9,Wind,4,False,False
+Western red cedar,Conifers,Wood,Wild,Timber,20,1780,14,55,42,30,410,9,Wind,4,False,False
+Stone pine,Conifers,Wood,Wild,Timber,27,690,14,55,42,24,170,10,Wind,4,False,False
+Black spruce,Conifers,Wood,Wild,Timber,12,730,14,55,42,31,145,9,Wind,4,False,False
+White pine,Conifers,Wood,Wild,Timber,20,1010,14,55,42,26,210,10,Wind,4,False,False
+Mediterranean cypress,Conifers,Wood,Wild,Timber,28,620,14,55,42,20,245,9,Wind,4,False,False
+Teak,Tropical trees,Wood,Wild,Timber,31,1640,33,42,78,16,135,9,Fruit,3,False,False
+Mahogany,Tropical trees,Wood,Wild,Timber,29,1960,33,42,78,25,210,10,Fruit,3,False,False
+Kapok,Tropical trees,Wood,Wild,Timber,30,2170,33,42,78,14,140,8,Fruit,3,False,False
+African ebony,Tropical trees,Wood,Wild,Timber,29,1580,33,42,78,40,185,10,Fruit,3,False,False
+Balsa,Tropical trees,Wood,Wild,Timber,28,2450,33,42,78,5,32,8,Fruit,3,False,False
+Rosewood,Tropical trees,Wood,Wild,Timber,30,1710,33,42,78,26,170,10,Fruit,3,False,False
+Iroko,Tropical trees,Wood,Wild,Timber,31,1540,33,42,78,20,175,9,Fruit,3,False,False
+Brazil nut tree,Tropical trees,Wood,Wild,Timber,29,2280,33,42,78,19,320,10,Fruit,3,False,False
+Camphor tree,Tropical trees,Wood,Wild,Timber,27,1600,33,42,78,18,195,9,Fruit,3,False,False
+Rain tree,Tropical trees,Wood,Wild,Timber,30,1860,33,42,78,12,95,8,Fruit,3,False,False
+Blackberry,Berries and shrubs,Scrub,Both,Food,22,1140,14,40,58,2,14,8,Fruit,3,False,False
+Raspberry,Berries and shrubs,Scrub,Both,Food,19,1050,14,40,58,2,12,7,Fruit,3,False,False
+Bilberry,Berries and shrubs,Scrub,Both,Food,15,1210,14,40,58,3,28,8,Fruit,3,False,False
+Lingonberry,Berries and shrubs,Scrub,Both,Food,13,860,14,40,58,3,32,9,Fruit,3,False,False
+Gooseberry,Berries and shrubs,Scrub,Both,Food,18,990,14,40,58,2,16,7,Fruit,3,False,False
+Blackcurrant,Berries and shrubs,Scrub,Both,Food,19,1160,14,40,58,2,15,7,Fruit,3,False,False
+Wild strawberry,Berries and shrubs,Scrub,Both,Food,20,1060,14,40,58,1,5,6,Fruit,3,False,False
+Serviceberry,Berries and shrubs,Scrub,Both,Food,19,830,14,40,58,4,36,7,Fruit,3,False,False
+Mulberry,Berries and shrubs,Scrub,Both,Food,26,900,14,40,58,4,70,7,Fruit,3,False,False
+Cloudberry,Berries and shrubs,Scrub,Both,Food,12,1130,14,40,58,3,23,8,Fruit,3,False,False
+Perennial ryegrass,Meadow grasses,Grass,Both,Fodder,19,930,8,36,68,1,6,6,Wind,4,False,False
+Timothy grass,Meadow grasses,Grass,Both,Fodder,17,880,8,36,68,1,7,7,Wind,4,False,False
+Meadow fescue,Meadow grasses,Grass,Both,Fodder,18,890,8,36,68,1,9,7,Wind,4,False,False
+Orchard grass,Meadow grasses,Grass,Both,Fodder,21,840,8,36,68,1,8,6,Wind,4,False,False
+Blue grama,Meadow grasses,Grass,Both,Fodder,26,440,8,36,68,1,17,8,Wind,4,False,False
+Switchgrass,Meadow grasses,Grass,Both,Fodder,27,890,8,36,68,2,16,9,Wind,4,False,False
+Big bluestem,Meadow grasses,Grass,Both,Fodder,26,820,8,36,68,2,18,8,Wind,4,False,False
+Buffalo grass,Meadow grasses,Grass,Both,Fodder,29,480,8,36,68,1,12,8,Wind,4,False,False
+White clover,Meadow grasses,Grass,Both,Fodder,20,1020,8,36,68,1,5,6,Wind,4,False,False
+Alfalfa,Meadow grasses,Grass,Both,Fodder,25,740,8,36,68,1,7,7,Wind,4,False,False
+Flax,Fibre and oil,Field,Farm,Fibre,20,840,24,13,54,1,1,7,Seed,1,False,False
+Cotton,Fibre and oil,Field,Farm,Fibre,31,920,24,13,54,1,1,10,Seed,1,False,False
+Jute,Fibre and oil,Field,Farm,Fibre,30,1930,24,13,54,1,1,8,Seed,1,False,False
+Ramie,Fibre and oil,Field,Farm,Fibre,28,1670,24,13,54,2,9,8,Seed,1,False,False
+Sisal,Fibre and oil,Field,Farm,Fibre,29,720,24,13,54,3,12,9,Seed,1,False,False
+Kenaf,Fibre and oil,Field,Farm,Fibre,29,1290,24,13,54,1,1,8,Seed,1,False,False
+Sunflower,Fibre and oil,Field,Farm,Oil,26,730,24,13,54,1,1,9,Seed,1,False,False
+Sesame,Fibre and oil,Field,Farm,Oil,31,680,24,13,54,1,1,9,Seed,1,False,False
+Rapeseed,Fibre and oil,Field,Farm,Oil,20,850,24,13,54,1,1,7,Seed,1,False,False
+Safflower,Fibre and oil,Field,Farm,Oil,28,480,24,13,54,1,1,8,Seed,1,False,False
+Thyme,Herbs,Scrub,Both,Herbs,25,660,12,35,51,1,7,6,Seed,3,False,False
+Rosemary,Herbs,Scrub,Both,Herbs,27,650,12,35,51,2,16,7,Seed,3,False,False
+Lavender,Herbs,Scrub,Both,Herbs,26,710,12,35,51,2,14,7,Seed,3,False,False
+Sage,Herbs,Scrub,Both,Herbs,24,700,12,35,51,1,6,6,Seed,3,False,False
+Peppermint,Herbs,Scrub,Both,Herbs,21,1310,12,35,51,1,6,7,Seed,3,False,True
+Chamomile,Herbs,Scrub,Both,Herbs,20,860,12,35,51,1,1,6,Seed,3,False,True
+Yarrow,Herbs,Scrub,Both,Herbs,21,830,12,35,51,1,8,7,Seed,3,False,True
+Plantain herb,Herbs,Scrub,Both,Herbs,20,1010,12,35,51,1,6,7,Seed,3,False,True
+Lemon balm,Herbs,Scrub,Both,Herbs,23,1040,12,35,51,1,7,6,Seed,3,False,True
+Fennel,Herbs,Scrub,Both,Herbs,26,790,12,35,51,1,4,8,Seed,3,False,False
+Common reed,Wetlands,Marsh,Wild,Reeds,24,1120,1,18,100,1,18,9,Water,3,False,False
+Broadleaf cattail,Wetlands,Marsh,Wild,Reeds,23,1260,1,18,100,1,13,9,Water,3,False,False
+Papyrus,Wetlands,Marsh,Wild,Reeds,30,1570,1,18,100,2,12,8,Water,3,False,False
+Soft rush,Wetlands,Marsh,Wild,Reeds,18,1220,1,18,100,1,10,8,Water,3,False,False
+Marsh sedge,Wetlands,Marsh,Wild,Reeds,17,1280,1,18,100,1,12,8,Water,3,False,False
+Water lily,Wetlands,Marsh,Wild,Reeds,23,1280,1,18,100,2,14,7,Water,3,False,False
+Pondweed,Wetlands,Marsh,Wild,Reeds,19,1080,1,18,100,1,6,7,Water,3,False,False
+Duckweed,Wetlands,Marsh,Wild,Reeds,24,1200,1,18,100,1,1,7,Water,3,False,False
+Bulrush,Wetlands,Marsh,Wild,Reeds,22,1180,1,18,100,1,15,9,Water,3,False,False
+Lotus,Wetlands,Marsh,Wild,Reeds,28,1420,1,18,100,2,18,8,Water,3,False,False
+Prickly pear,Drylands,Desert,Wild,Cover,31,390,4,48,26,3,45,9,Seed,2,False,False
+Saguaro,Drylands,Desert,Wild,Cover,35,250,4,48,26,35,150,7,Seed,2,False,False
+Agave,Drylands,Desert,Wild,Cover,30,420,4,48,26,6,18,9,Seed,2,False,False
+Yucca,Drylands,Desert,Wild,Cover,29,390,4,48,26,4,36,8,Seed,2,False,False
+Creosote bush,Drylands,Desert,Wild,Cover,34,230,4,48,26,5,95,7,Seed,2,False,False
+Saltbush,Drylands,Desert,Wild,Cover,30,360,4,48,26,2,28,8,Seed,2,False,False
+Sagebrush,Drylands,Desert,Wild,Cover,23,390,4,48,26,3,58,9,Seed,2,False,False
+Camel thorn,Drylands,Desert,Wild,Cover,32,330,4,48,26,6,70,8,Seed,2,False,False
+Desert marigold,Drylands,Desert,Wild,Cover,29,310,4,48,26,1,3,6,Seed,2,False,False
+Spinifex grass,Drylands,Desert,Wild,Cover,33,350,4,48,26,2,14,9,Seed,2,False,False
+Arctic willow,Highlands,Alpine,Wild,Cover,10,520,0,76,62,4,45,7,Wind,4,False,False
+Dwarf birch,Highlands,Alpine,Wild,Cover,13,710,0,76,62,6,62,8,Wind,4,False,False
+Mountain avens,Highlands,Alpine,Wild,Cover,12,640,0,76,62,2,18,7,Wind,4,False,False
+Moss campion,Highlands,Alpine,Wild,Cover,9,680,0,76,62,3,40,7,Wind,4,False,False
+Purple saxifrage,Highlands,Alpine,Wild,Cover,8,740,0,76,62,2,24,7,Wind,4,False,False
+Alpine gentian,Highlands,Alpine,Wild,Cover,14,1030,0,76,62,2,12,7,Wind,4,False,False
+Edelweiss,Highlands,Alpine,Wild,Cover,15,860,0,76,62,2,10,8,Wind,4,False,False
+Alpine bluegrass,Highlands,Alpine,Wild,Cover,12,780,0,76,62,1,8,7,Wind,4,False,False
+Tufted hairgrass,Highlands,Alpine,Wild,Cover,14,1030,0,76,62,1,11,8,Wind,4,False,False
+Arctic poppy,Highlands,Alpine,Wild,Cover,10,560,0,76,62,1,6,7,Wind,4,False,False
+Bracken,Forest floor,Scrub,Wild,Cover,20,1150,6,46,60,2,30,7,Seed,3,False,False
+Lady fern,Forest floor,Scrub,Wild,Cover,18,1430,6,46,60,2,19,7,Seed,3,False,False
+Wood sorrel,Forest floor,Scrub,Wild,Cover,17,1140,6,46,60,1,7,6,Seed,3,False,False
+Foxglove,Forest floor,Scrub,Wild,Cover,18,1130,6,46,60,2,2,7,Seed,3,True,False
+Monkshood,Forest floor,Scrub,Wild,Cover,16,1280,6,46,60,2,9,7,Seed,3,True,False
+Lily of the valley,Forest floor,Scrub,Wild,Cover,17,1020,6,46,60,2,12,5,Seed,3,True,False
+Bluebell,Forest floor,Scrub,Wild,Cover,18,980,6,46,60,3,14,5,Seed,3,False,False
+Wild ginger,Forest floor,Scrub,Wild,Cover,23,1440,6,46,60,2,10,6,Seed,3,False,False
+Wood anemone,Forest floor,Scrub,Wild,Cover,16,1040,6,46,60,2,14,5,Seed,3,False,False
+Hellebore,Forest floor,Scrub,Wild,Cover,17,1120,6,46,60,3,16,4,Seed,3,True,False
+Rice,Water and shore,Marsh,Farm,Food,29,1790,1,18,100,1,1,9,Water,2,False,False
+Taro,Water and shore,Marsh,Farm,Food,28,2000,1,18,100,1,3,10,Water,2,False,False
+Watercress,Water and shore,Marsh,Both,Food,18,1350,1,18,100,1,5,6,Water,2,False,False
+Wild rice,Water and shore,Marsh,Both,Food,22,1250,1,18,100,1,1,9,Water,2,False,False
+Water chestnut,Water and shore,Marsh,Both,Food,27,1490,1,18,100,1,2,9,Water,2,False,False
+Eelgrass,Water and shore,Marine,Wild,Cover,18,1050,1,18,100,1,7,8,Water,2,False,False
+Turtle grass,Water and shore,Marine,Wild,Cover,29,1280,1,18,100,1,9,8,Water,2,False,False
+Surfgrass,Water and shore,Marine,Wild,Cover,16,1380,1,18,100,2,12,7,Water,2,False,False
+Red mangrove,Water and shore,Coast,Wild,Timber,30,2110,1,18,100,7,75,9,Water,2,False,False
+Black mangrove,Water and shore,Coast,Wild,Timber,28,1560,1,18,100,6,62,9,Water,2,False,False

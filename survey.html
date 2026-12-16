@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strata · Survey atlas</title>
+<link rel="stylesheet" href="survey-atlas.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html" title="Original planetary atlas"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m2 23 12-18 6 9 5-7 13 19-18 10L2 26m5-1 7-10 6 8 5-7 6 9-11 6-7-4 2-3 5 3 5-4"/></svg>Strata</a>
+  <span class="section">Survey atlas</span>
+  <div class="actions">
+    <button id="settings">Options</button>
+    <button id="open">Open survey</button><input type="file" accept=".json" hidden id="upload">
+    <button id="save" class="primary" disabled><span aria-hidden="true">↓</span> Save land</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <a class="skip" href="#inspect">Skip to inspection</a>
+  <div class="title"><div><div class="overline" id="tag">Physical survey</div><h1 id="title">Western strait</h1></div>
+    <div class="actions"><label>Survey<select id="preset">
+      <option value="strait">Western strait</option><option value="rift">Edrin rift</option><option value="basin">Sedimentary basin</option><option value="sea">Open sea</option>
+    </select></label><button id="custom">New survey</button></div>
+  </div>
+  <div id="status" role="status">Generating local terrain…</div>
+  <div class="layout">
+  <section class="panel" aria-label="Terrain">
+    <div class="tools"><div class="layers" role="group" aria-label="Map layer">
+      <button aria-pressed="true" data-layer="relief">Relief</button><button aria-pressed="false" data-layer="water">Water</button><button aria-pressed="false" data-layer="rock">Bedrock</button>
+    </div><div class="actions"><button id="minus" aria-label="Zoom out">−</button><button id="fit">Fit</button><button id="plus" aria-label="Zoom in">+</button></div></div>
+    <div class="frame"><canvas width="1600" height="800" id="map" tabindex="0" aria-label="Local terrain. Arrow keys move one cell, Shift moves ten. Enter inspects a cell." aria-describedby="help"></canvas></div>
+    <div class="legend" id="legend"></div>
+    <div class="selected">
+      <div class="tools"><h2 id="cellLabel">Selected ground</h2>
+      <form id="jump"><label>Cell <input id="cell" required type="number" min="0" max="79999" value="29000"></label><button>Inspect</button></form></div>
+      <dl id="facts"></dl>
+      <div id="help">Select the map or enter a cell number. Use arrows to move and Shift for ten cells. Zoom keeps this survey.</div>
+    </div>
+  </section>
+  <aside class="panel" aria-labelledby="inspect"><div class="pad">
+    <div class="overline">Walking routes</div>
+    <h2 id="inspect" tabindex="-1">Check a crossing</h2>
+    <label class="block">Route<select id="routes"></select></label>
+    <form id="routeForm">
+      <div class="pair">
+        <label>From cell<input type="number" id="from" min="0" max="79999" required></label>
+        <label>To cell<input type="number" id="to" min="0" max="79999" required></label>
+      </div>
+      <div class="pair"><button type="button" id="start">Use selection</button><button type="button" id="end">Use selection</button></div>
+      <button class="primary full" id="check" disabled>Check local route →</button>
+    </form>
+    <div id="outcome" role="status" aria-live="polite"></div>
+    <div id="routeDetails"></div>
+  </div></aside>
+  </div>
+  <section class="panel evidence">
+    <div><div class="overline">Planet samples</div><h2>Can you trust the coastline?</h2>
+    <p>Two views of the same footprint near the survey centre. Heights are in metres. Only dry cells sharing an edge suggest a link. The local survey decides where you can walk.</p></div>
+    <div id="samples"></div>
+  </section>
+  <footer><span id="identity"></span><a href="index.html">Planetary atlas ↗</a></footer>
+</main>
+<dialog id="create"><form id="createForm">
+  <h2>New physical survey</h2><p>This creates a separate survey. Save any land you want to keep first.</p>
+  <label>Planet seed<input id="seed" type="number" min="0" max="4294967295" required></label>
+  <div class="pair"><label>Latitude °<input id="lat" type="number" min="-90" max="90" step="any" required></label><label>Longitude °<input id="lon" type="number" min="-180" max="180" step="any" required></label></div>
+  <div class="actions"><button type="button" data-close>Cancel</button><button class="primary">Generate land</button></div>
+</form></dialog>
+<dialog id="options"><form id="optionsForm"><h2>Reading &amp; controls</h2>
+  <label>Text size<select id="size"><option>100%</option><option>125%</option><option>150%</option><option>200%</option></select></label>
+  <label>Control spacing<select id="density"><option>Standard</option><option>Compact</option><option>Generous</option></select></label>
+  <label><input type="checkbox" id="contrast"> High contrast</label>
+  <label>Check route shortcut (A–Z)<input id="binding" maxlength="1" pattern="[A-Za-z]" value="R" required></label>
+  <p>Applies when the map has focus. No animation or sound is required.</p>
+  <div class="actions"><button type="button" data-close>Cancel</button><button class="primary">Apply</button></div>
+</form></dialog>
+<script src="planet.js"></script><script src="watershed.js"></script><script src="ecology.js"></script><script src="territory.js"></script><script src="crossing.js"></script><script src="survey-atlas.js"></script>
+</body>
+</html>

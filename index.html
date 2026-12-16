@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strata · Planetary Atlas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+  <symbol id="planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="region" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+  <symbol id="territory" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="mountain" viewBox="0 0 24 24"><path d="m1 20 9-16 5 8 3-4 5 12ZM7 10l3 2 3-2"/></symbol>
+  <symbol id="plates" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l8 3 4-6m-4 6 2 6 8 1m-8-1-4 4"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.6 0 2.9-1.2 4-3m4-6c1-1.5 2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></symbol>
+</svg>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m2 23 12-18 6 9 5-7 13 19-18 10L2 26m5-1 7-10 6 8 5-7 6 9-11 6-7-4 2-3 5 3 5-4"/></svg>Strata</div>
+    <span class="subtitle">Planetary atlas</span>
+    <a class="marketLink" id="marketLink" href="markets.html">Economy <svg><use href="#arrow"/></svg></a>
+    <a class="marketLink" id="generationsLink" href="generations.html">Generations <svg><use href="#arrow"/></svg></a>
+    <form id="seedForm">
+      <label>Seed <input id="seed" type="text" inputmode="numeric" required pattern="[0-9]{1,10}" maxlength="10" value="5062" aria-label="Planet seed" title="Enter a whole number and press Enter"></label>
+      <button id="generate" title="Apply seed" hidden><svg><use href="#arrow"/></svg></button>
+    </form>
+    <button id="random" title="Generate a new planet"><svg><use href="#shuffle"/></svg>New planet</button>
+    <button id="export" title="Download the original elevation, rock and plate grids"><svg><use href="#save"/></svg>Export geology</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tools">
+    <nav aria-label="Scale">
+      <button data-level="0"><svg><use href="#planet"/></svg>Planet</button><svg><use href="#chev"/></svg>
+      <button data-level="1"><svg><use href="#region"/></svg>Region</button><svg><use href="#chev"/></svg>
+      <button data-level="2"><svg><use href="#territory"/></svg>Territory</button>
+    </nav>
+    <button id="settlers" title="Open the rift valley history example on this planet" hidden>First settlers demo <svg><use href="#arrow"/></svg></button>
+    <div class="switch" role="group" aria-label="Map layer">
+      <button data-layer="0"><svg><use href="#mountain"/></svg>Relief</button>
+      <button data-layer="1"><svg><use href="#plates"/></svg>Plates</button>
+      <button data-layer="2"><svg><use href="#layers"/></svg>Bedrock</button>
+    </div>
+  </div>
+  <div id="surveyTools" hidden>
+    <div class="switch" role="group" aria-label="Territory layers">
+      <button data-layer="3">Rivers</button>
+      <button data-layer="4">Rainfall</button>
+      <button data-layer="5">Habitats</button>
+      <button data-layer="6">Resources</button>
+      <button data-layer="7">Sites &amp; paths</button>
+      <button id="historyLayer" data-layer="8">History</button>
+    </div>
+    <select id="candidates" aria-label="Inspect candidate site"></select>
+    <button id="snapshot"><svg><use href="#save"/></svg>Save starting world</button>
+    <button id="planToggle" hidden>Village plan</button>
+    <select id="settlements" hidden aria-label="Inspect settlement"></select>
+    <button id="saveYear" hidden><svg><use href="#save"/></svg>Save year</button>
+  </div>
+  <div id="timeline" hidden>
+    <button id="earlier" aria-label="Previous year">−</button>
+    <strong id="yearLabel"></strong>
+    <button id="later" aria-label="Next year">+</button>
+    <input id="year" type="range" min="0" max="25" value="25" aria-label="Year">
+    <span id="census"></span>
+  </div>
+  <div class="layout">
+    <section class="mapbox">
+      <div id="stage">
+        <canvas id="map" width="1440" height="720" tabindex="0" aria-label="Select a site by clicking the map or using arrow keys. Press Enter to explore."></canvas>
+        <div id="labels"></div>
+        <canvas id="outline" width="1440" height="720" aria-hidden="true"></canvas>
+        <div id="target"><span></span></div>
+        <svg class="compass" viewBox="0 0 60 80" aria-hidden="true">
+          <text x="30" y="11" text-anchor="middle" fill="currentColor" stroke="none" font-size="13" font-family="Georgia">N</text>
+          <circle cx="30" cy="45" r="19" stroke-width=".9"/>
+          <path d="M30 17 35 45 30 40 25 45ZM30 73 25 45 30 50 35 45Z" stroke-width="1"/>
+          <path fill="currentColor" d="M30 17V45H25ZM30 73V45H35Z"/>
+          <path d="M4 45H56" stroke-width="1"/>
+        </svg>
+        <div class="distance" id="scale"></div><output id="cursor"></output>
+        <div id="busy" role="status">Generating planet…</div>
+      </div>
+      <div id="legend"></div>
+    </section>
+    <aside id="inspector">
+      <div class="eyebrow"><svg><use href="#cross"/></svg>Selected site
+        <select id="sites" aria-label="Jump to an example on this planet" title="Jump to an example on this planet"></select>
+      </div>
+      <h1 id="place">—</h1>
+      <div id="location"></div>
+      <div class="preview"><canvas id="preview" width="480" height="240"></canvas><span id="size"></span></div>
+      <div id="cellInfo" hidden></div>
+      <dl>
+        <div><dt>Elevation</dt><dd id="elevation"></dd></div>
+        <div><dt>Structure</dt><dd id="structure"></dd></div>
+        <div><dt>Bedrock</dt><dd id="rock"></dd></div>
+        <div><dt>Plate</dt><dd id="plate"></dd></div>
+      </dl>
+      <button id="explore"><span>Explore region</span><svg><use href="#arrow"/></svg></button>
+    </aside>
+    <aside id="village" hidden></aside>
+    <div class="meta">
+      <span id="hint"><svg><use href="#pin"/></svg>Click the map to select a site</span>
+      <span id="stats"></span>
+    </div>
+  </div>
+  <div id="shortcut">
+    <div><strong>Territory survey</strong>Compare water, habitats, resources and possible settlement sites.</div>
+    <button id="demo">Explore the rift valley <svg><use href="#arrow"/></svg></button>
+  </div>
+  <section id="records" hidden>
+    <section><h2>Chronicle</h2><div id="events"></div></section>
+    <section><h2 id="rosterTitle">Inhabitants</h2><div id="roster"></div></section>
+  </section>
+  <section id="survey" hidden>
+    <div class="summary"><strong id="readiness"></strong><span id="counts"></span></div>
+    <div id="facts"></div>
+  </section>
+</main>
+<script src="planet.js"></script>
+<script src="watershed.js"></script>
+<script src="ecology.js"></script>
+<script src="territory.js"></script>
+<script src="landscape.js"></script>
+<script src="village.js"></script>
+<script src="village-map.js"></script>
+<script src="settlement.js"></script>
+<script src="chronicle.js"></script>
+<script src="atlas.js"></script>
+</body>
+</html>

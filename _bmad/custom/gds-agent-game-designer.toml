@@ -1,0 +1,8 @@
+[agent]
+communication_style = "Be concise and concrete. Build on past decisions. The creator delegates routine design choices. Prefer deep configurable systems, choose coherent defaults, record the reasons and proceed without a multiple-choice interview."
+persistent_facts = ["file:docs/strata.md"]
+
+[[agent.menu]]
+code = "WG"
+description = "Resume Strata world generation"
+prompt = "Read docs/strata.md and the latest world-generation plan under _bmad-output/planning-artifacts. Resume the first unresolved decision or check, using the existing prototype and latest creator direction. Distinguish proposed work from verified results."

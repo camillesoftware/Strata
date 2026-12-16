@@ -1,0 +1,8 @@
+{
+  "settings": { "weather": 61, "dues": 20 },
+  "events": [
+    { "kind": "source", "year": 356, "site": "cell-4822", "strength": 88 },
+    { "kind": "drought", "year": 358, "strength": 55 },
+    { "kind": "crop", "year": 360, "site": "cell-4822" }
+  ]
+}

@@ -1,0 +1,28 @@
+STRATA    /    VILLAGES    /    Windows x64    /    16 December 2026
+
+Extract the whole archive and open Windows\Strata.exe. Keep Strata.pck
+and the data directory beside it. The atlas starts without a character.
+
+HOUSES AND BOOKS
+Choose Villages · Edrin. Heatherwood opens at year 26. Click a roof or
+focus the plan and use the arrows. Read the household in the side panel.
+The Building menu reaches the same sites. Select Year 185, then Next
+building with records. Browse the copies held by the council hall.
+These examples were generated separately. They stay unchanged when you
+edit the planet. Esc returns to the atlas. Neither view advances time.
+
+LAND AND PLANTS
+Click the globe, choose Survey this region, then Plants. Compare growing
+conditions with Shift-click. Use Local trial for a plot. Workshop opens
+the simulation, policies, history, branches, experiments and files.
+Save physical surveys and history checkpoints separately.
+
+ACCESS
+Reading options adjusts contrast and type. For the optional resident
+session only, run .\Strata.exe -- --resident from the Windows folder.
+That session creates a separate local investigation. It does not put a
+character into the archived village.
+
+Heatherwood.png and Repository.png show the packaged viewer.
+export-smoke.log records the exported journey. render.log records the
+ten-minute automated development benchmark before final UI adjustments.

@@ -1,0 +1,18 @@
+STRATA    /    LIVING VILLAGES    /    Windows x64
+
+Extract the full folder and open Windows\Strata.exe.
+Choose Random village, enter seed 1, press Generate, then Village.
+The included screenshots use Aldermead, seed 1, for years 1 through 160.
+
+Drag the year slider back to 1 and then forward to 160.
+Choose Village & families on the right to follow the Vale surname.
+Click a home to see changes at its address. Double-click to look inside.
+Gold outlines show building work. Turquoise marks the family you selected.
+Crossed roofs indicate vacancy.
+
+Village shows local events. Use [ and ] to step a year.
+Pan with WASD or drag. Wheel over a location to zoom.
+Back to Edrin restores the recorded map.
+
+For a direct start in Aldermead use Strata.exe -- --village-seed 1
+See Windows\FARM-VALLEYS.md for the model and limitations.

@@ -1,0 +1,30 @@
+# Local editors, credentials and development tools
+.vs/
+.idea/
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+*.user.toml
+/.agents/
+/.codex/
+/_bmad/*
+!/_bmad/custom/
+
+# .NET and Godot build output
+bin/
+obj/
+.godot/
+export_credentials.cfg
+*.log
+!/releases/*/export-smoke.log
+!/releases/*/render.log
+
+# Windows distributions are attached to GitHub Releases.
+# Keep screenshots, guides, catalogues and transfer kits in the repository.
+/releases/*/Windows/
+/releases/*Windows*.zip

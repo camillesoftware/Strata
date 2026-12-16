@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Strata.Contracts/Strata.Contracts.csproj" />
+    <ProjectReference Include="../Strata.Core/Strata.Core.csproj" />
+    <ProjectReference Include="../Strata.Simulation/Strata.Simulation.csproj" />
+    <ProjectReference Include="../Strata.Storage/Strata.Storage.csproj" />
+    <ProjectReference Include="../Strata.Diagnostics/Strata.Diagnostics.csproj" />
+  </ItemGroup>
+</Project>

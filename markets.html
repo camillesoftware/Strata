@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strata · Country economy</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="markets.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="m2 23 12-18 6 9 5-7 13 19-18 10L2 26m5-1 7-10 6 8 5-7 6 9-11 6-7-4 2-3 5 3 5-4 2-3"/></svg>Strata</div>
+  <span class="subtitle">Country economy</span>
+  <a class="marketLink" id="back" href="index.html">← Atlas</a>
+  <a class="marketLink" id="generations" href="generations.html">Generations</a>
+  <button id="save" disabled>Save economy ↓</button>
+</div></header>
+<main class="wrap">
+  <p id="loading" role="status">Surveying resources and assigning trades…</p>
+  <div id="ui" hidden>
+    <div class="countryTitle"><div><h1 id="country"></h1><span id="description"></span></div>
+      <label>Scenario <select id="scenario"><option value="base">Open trade</option><option value="minesClosed">Iron mines closed</option><option value="isolate">No trade</option></select></label>
+    </div>
+    <div id="timeline">
+      <button id="prev" aria-label="Previous month">−</button>
+      <strong id="date"></strong><button id="next" aria-label="Next month">+</button>
+      <input type="range" id="month" aria-label="Month" min="1" max="120" value="24">
+      <button id="play">Play</button>
+    </div>
+    <div class="metrics" id="totals"></div>
+    <div id="desk">
+      <section>
+        <div class="panelTitle"><h2 id="viewTitle">Trade routes</h2><button id="plan">Village plan</button><label>Good <select id="good"></select></label></div>
+        <div id="mapArea"><canvas id="countryMap" width="1000" height="940" aria-label="Select a village on the map or from the village menu"></canvas>
+          <span id="tip" hidden></span>
+        </div>
+        <div id="households" hidden><canvas id="plots" width="1440" height="720"></canvas><div id="house"></div></div>
+        <div id="key" class="key"><span>Village</span><span>Producer</span><span>Shortage</span><span>Shipment</span></div>
+      </section>
+      <section>
+        <div class="panelTitle"><h2>Village ledger</h2><select id="town" aria-label="Village"></select></div>
+        <div class="summary" id="vitals"></div>
+        <div class="scroll"><table><thead><tr><th>Good</th><th>Made</th><th>In</th><th>Used</th><th>Out</th><th>Stock</th><th>Price</th></tr></thead><tbody id="inventory"></tbody></table></div>
+        <div id="craft"></div>
+      </section>
+    </div>
+    <div class="bottom">
+      <section><div class="panelTitle"><h2 id="jobsTitle">Trades</h2><select id="peopleView" aria-label="Workers shown"><option value="local">This village</option><option value="country">All producers of selected good</option></select></div>
+      <div class="scroll"><table><thead><tr><th>Worker</th><th>Trade</th><th>Production</th></tr></thead><tbody id="workers"></tbody></table></div></section>
+      <section><div class="panelTitle"><h2>Caravans</h2>
+        <select id="filter" aria-label="Shipments shown"><option value="local">This village</option><option value="country">Selected good nationwide</option></select></div>
+        <div class="scroll"><table><thead><tr><th>Carrier &amp; cargo</th><th>Origin → destination</th><th>Days</th><th>Paid</th></tr></thead><tbody id="loads"></tbody></table></div>
+      </section>
+    </div>
+    <p id="notes">Each food unit feeds one person for 30 days. Other goods use game units. Prices are local quotes in coins. Caravans are paid on dispatch and unload at the next monthly market. All scenarios begin with the same households in year 26.</p>
+  </div>
+</main>
+<script src="planet.js"></script><script src="watershed.js"></script><script src="ecology.js"></script>
+<script src="territory.js"></script><script src="village.js"></script><script src="settlement.js"></script>
+<script src="village-map.js"></script><script src="country.js"></script><script src="country-map.js"></script><script src="economy.js"></script><script src="markets.js"></script>
+</body></html>
