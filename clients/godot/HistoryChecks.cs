@@ -212,6 +212,20 @@ public partial class SurveyView
         using (var image = world.Render(s, "Biome"))
             Require(image.SavePng(Path.Combine(folder, "region.png")) == Godot.Error.Ok, "Region export failed");
         foreach (var layer in RegionLayers) { lens = layer; RefreshAtlasImage(false); }
+        Require(s.Data.Geology != null && landscapePicker.Visible, "Missing regional landforms.");
+        int swamp = landscapePicker.GetItemIndex(100 + (int)Wetland.Swamp);
+        Require(swamp > 0, "Missing swamp in the reference rift.");
+        FindLandscape(swamp);
+        Require(lens == "Wetlands" && s.Data.Geology!.Wet[regionIndex] == Wetland.Swamp &&
+            measurements.Text.Contains("Forested swamp"), "Wetland lookup failed.");
+        int valley = landscapePicker.GetItemIndex(1 + (int)Landform.RiftValley);
+        FindLandscape(valley);
+        Require(lens == "Landforms" && s.Data.Geology!.Form[regionIndex] == Landform.RiftValley, "Valley lookup failed.");
+        globe.ScaleTo(1);
+        using (var image = world.Render(s, "Landforms"))
+            Require(image.SavePng(Path.Combine(folder, "landforms.png")) == Godot.Error.Ok, "Landform export failed.");
+        using (var image = world.Render(s, "Wetlands"))
+            Require(image.SavePng(Path.Combine(folder, "wetlands.png")) == Godot.Error.Ok, "Wetlands export failed.");
         CheckPlantAtlas(folder);
         lens = "Relief";
         RefreshAtlasImage(false);

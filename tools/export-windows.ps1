@@ -17,6 +17,7 @@ $target=New-Item -ItemType Directory -Path (Join-Path $stage.FullName 'Windows')
 $copy=Join-Path $stage.FullName 'src'
 Copy-Item -LiteralPath (Join-Path $root 'clients/godot/edrin_villages.json') -Destination $client.FullName
 Copy-Item -LiteralPath (Join-Path $root 'clients/godot/edrin_timeline.bin') -Destination $client.FullName
+Copy-Item -LiteralPath (Join-Path $root 'clients/godot/Surfaces') -Destination $client.FullName -Recurse
 Write-Output "Staging $($stage.FullName)"
 $release=(Resolve-Path -LiteralPath $Template).Path.Replace('\','/')
 foreach ($file in Get-ChildItem (Join-Path $root 'clients/godot') -File) {

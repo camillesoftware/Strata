@@ -54,6 +54,7 @@ internal static class Ecology
             Habitat(d, i, parent == null ? intrusion[i] : 0, parent == null ? prospects[i] : 0, rules, neighbors);
             if (parent != null) d.Cave[i] = parent.Cave[i];
         }
+        if (d.Geology is { } geo) Landscapes.Develop(d, geo);
     }
 
     private static void Habitat(Grid d, int i, int intrusion, int prospect, TerrainRules rules, int[] neighbors)

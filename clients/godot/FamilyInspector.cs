@@ -11,6 +11,7 @@ public partial class SurveyView
         if(m.Valley==null||item<0||item>rollNames.Length)return;
         if(item==0){LocalFrame(3);return;}
         m.LocalLot=m.LocalField=m.LocalFixture=-1;
+        m.Report=0;
         m.Following=rollNames[item-1];
         scrollInfo.ScrollVertical=0;
         DescribeLocal();
@@ -49,11 +50,13 @@ public partial class SurveyView
             pickedBody.Text="This name has no local record by this year.";
             return;
         }
-        string note=count>0?"Turquoise outlines mark homes with this family name.":
+        var land=v.Parcels.Where(p=>p.Register[y].Owner?.Family==family).ToArray();
+        string note=count>0?$"Turquoise outlines mark homes and land.\nPlots · {land.Length}   {land.Sum(p=>p.Area):N2} ha owned\n"+
+            $"{land.Count(p=>p.Register[y].Borrowed)} lent · {land.Count(p=>p.Register[y].Worker<0)} idle":
             $"No members remain. Last recorded in year {last}.";
         pickedBody.Text=$"First recorded in year {first}\nLargest count so far · {peak} in year {best}\n\n"+note;
         foreach(var group in members)
             pickedBody.Text+=$"\n\nHome {group.Key+1}\n"+string.Join("\n",group.Select(a=>a.Description));
-        focusPick.Text=focusPick.AccessibilityName="Show family homes";
+        focusPick.Text=focusPick.AccessibilityName="Show family holdings";
     }
 }

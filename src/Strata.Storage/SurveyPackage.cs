@@ -109,7 +109,7 @@ public sealed class SurveyPackage
         var payload = content[(Prefix + size)..];
         var meta = JsonSerializer.Deserialize<PhysicalManifest>(header, Options) ?? throw new InvalidDataException("Missing manifest.");
         if (meta.Format != "strata-survey" || meta.State != "physical" || meta.Version != 1 || meta.RulesVersion != 1 ||
-           meta.Content != "strata.base" || meta.ContentVersion != 1 || meta.PlanetVersion != 1)
+           meta.Content != "strata.base" || meta.ContentVersion != 1 || meta.PlanetVersion != (meta.Setup.Evolved ? 2 : 1))
             throw new InvalidDataException("Requires the supported physical rules and base content.");
         if (meta.Bytes != payload.Length || meta.Bytes > MaxLand || meta.Sha256 != Convert.ToHexStringLower(SHA256.HashData(payload)))
             throw new InvalidDataException("Damaged physical component.");
@@ -119,6 +119,7 @@ public sealed class SurveyPackage
         var terrain = (meta.PhysicalVersion, meta.Width, meta.Rows) switch
         {
             (1, 400, 200) => generate(meta.Setup.Seed, meta.Setup.Center, rules),
+            (2, 400, 200) when rules.Evolved => generate(meta.Setup.Seed, meta.Setup.Center, rules),
             (2, 200, 140) or (2, 600, 400) when generateSized != null =>
                 generateSized(meta.Setup.Seed, meta.Setup.Center, rules, meta.Width, meta.Rows),
             _ => throw new InvalidDataException("Unsupported physical version or dimensions.")

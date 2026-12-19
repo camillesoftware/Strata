@@ -38,7 +38,7 @@ public sealed partial class SurveyDraft
             return new FieldPlan(field, TerrainRules.Describe(field).Unit, value.Parent, value.Pin, value.Locked,
                 value.Draws.ToArray(), value.Effective);
         });
-        return new(seed, Geography.Normalize(center), ProtectCoast, plans.ToArray());
+        return new(seed, Geography.Normalize(center), ProtectCoast, plans.ToArray()) { Evolved = Evolved };
     }
 
     public static SurveyDraft Restore(SurveyPlan plan)
@@ -46,7 +46,7 @@ public sealed partial class SurveyDraft
         var expected = Enum.GetValues<TerrainField>();
         if (plan.Fields == null || plan.Fields.Length != expected.Length || plan.Center != Geography.Normalize(plan.Center))
             throw new InvalidDataException("Missing fields or noncanonical survey centre.");
-        var draft = new SurveyDraft(plan.ProtectCoast);
+        var draft = new SurveyDraft(plan.ProtectCoast) { Evolved = plan.Evolved };
         foreach (var field in expected)
         {
             var item = plan.Fields[(int)field];

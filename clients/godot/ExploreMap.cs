@@ -19,6 +19,7 @@ public partial class ExploreMap : VillagePlan
     internal Action<MapPick,bool>? Inspected;
     internal Action? Changed;
     internal FarmValley? Valley;
+    internal bool CityVisible=>Valley!=null && Report>=9;
     internal int SeasonIndex, LocalLot=-1, LocalField=-1,LocalFixture=-1;
     internal Vector2 LocalTarget;
     internal Action<Vector2,bool>? VisitLocal;
@@ -154,12 +155,21 @@ public partial class ExploreMap : VillagePlan
     public override string _GetTooltip(Vector2 at)
     {
         if (Page==null || drag!=MouseButton.None) return "";
+        if(SocietyVisible && PlanAt(at) is {Home:true} home && home.Id<MoneyByPlot.Length)
+            return home.Residents==0?"Vacant":$"Plot {home.Id+1} · Mean balance {MoneyByPlot[home.Id]:N0} coins";
+        if(PlanVisible)return PlanAt(at) is {} p?p.Home?$"{p.Value.Title} · Land value {p.Value.Score}/100":$"{p.Use} · {p.Fabric} · {p.Soil}":WardAt(at)?.Name??"";
+        if(CityVisible)return "Use the year slider to follow trade and study. Select Village to return to the map.";
         if(Valley!=null)
         {
-            var target=MapPoint(at);
+            var target=WorksPoint(at);
             int lot=LocalHouseAt(target,out var part);
             if(lot>=0) return FarmValley.Label(Valley.History[SeasonIndex].Sites[lot]!.Value,part);
-            return Valley.Parcels.Find(f=>f.Contains(target))?.Years[SeasonIndex].Crop??"Inspect ground";
+            var plot=Valley.Parcels.Find(f=>f.Contains(target));
+            return Valley.ReportAt(target,plot?.Id??-1) switch {
+                3=>"Pine wood",4=>"Oak wood",5=>"Willow wood",
+                6=>Valley.Works[SeasonIndex].Stage>=2?"Iron mine":"Mine site",
+                7=>Valley.Works[SeasonIndex].Stage>=3?"Windmill":"Mill site",
+                8=>"Dam & irrigation",_=>plot?.Years[SeasonIndex].Crop??"Inspect ground"};
         }
         var pick = PickAt(at);
         if (pick.Town<0) return pick.Cell>=0 ? $"Edrin · cell {pick.Cell}" : "";
@@ -173,12 +183,21 @@ public partial class ExploreMap : VillagePlan
 
     private void SelectAt(Vector2 cursor,bool focus)
     {
-        if(Valley!=null) VisitLocal?.Invoke(MapPoint(cursor),focus);
+        if(Valley!=null) VisitLocal?.Invoke(WorksPoint(cursor),focus);
         else Inspected?.Invoke(PickAt(cursor),focus);
     }
     public override void _GuiInput(InputEvent input)
     {
         if (Page==null) return;
+        if(PlanVisible && input is InputEventMouseButton {Pressed:true} planClick)
+        {
+            PlanInput(planClick);AcceptEvent();return;
+        }
+        if(CityVisible && input is not InputEventKey {Keycode:Key.Space or Key.Bracketleft or Key.Bracketright})
+        {
+            if(input is InputEventMouseButton {Pressed:true})GrabFocus();
+            return;
+        }
         if (input is InputEventMouseButton b)
         {
             if (b.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
@@ -247,6 +266,8 @@ public partial class ExploreMap : VillagePlan
     {
         if (!IsVisibleInTree() || Page==null) return;
         Tick?.Invoke(delta);
+        TickStreetLife(delta);
+        if(CityVisible)return;
         if (!HasFocus() || !GetWindow().HasFocus() || drag!=MouseButton.None) return;
         static int Held(Key a,Key b) => Input.IsKeyPressed(a)||Input.IsKeyPressed(b) ? 1 : 0;
         var v = new Vector2(Held(Key.D,Key.Right)-Held(Key.A,Key.Left),Held(Key.S,Key.Down)-Held(Key.W,Key.Up));

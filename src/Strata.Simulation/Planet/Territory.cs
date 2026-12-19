@@ -17,7 +17,7 @@ public static class Territory
     public static Survey Preview(uint seed, Position center, TerrainRules rules)
     {
         var land = Build(seed, new Planet(seed, rules), Normalize(center));
-        if (rules.Standard) return land;
+        if (rules.Standard || rules.Evolved) return land;
         return land with { Format = "strata-preview", Id = $"preview/1/{rules.Fingerprint}/{land.Id}" };
     }
 
@@ -35,10 +35,10 @@ public static class Territory
         var sites = FindSites(grid);
         var routes = Corridors(grid, sites);
         string? start = sites.FirstOrDefault(s => routes.Any(r => r.From == s.Id || r.To == s.Id))?.Id;
-        bool legacy = columns == Grid.Width && rows == Grid.Rows;
+        bool legacy = !planet.Rules.Evolved && columns == Grid.Width && rows == Grid.Rows;
         string id = legacy ? Identity(seed, center) : FormattableString.Invariant(
             $"2/{columns}x{rows}/{planet.Rules.Fingerprint}/{seed}/{Coordinate(center.Lat)}/{Coordinate(center.Lon)}");
-        return new(legacy ? "strata-physical" : "strata-region", legacy ? 1 : 2, 1, seed, id, center, columns, rows, 1, Watershed.Pad,
+        return new(legacy ? "strata-physical" : "strata-region", legacy ? 1 : 2, planet.Rules.Evolved ? 2 : 1, seed, id, center, columns, rows, 1, Watershed.Pad,
             "azimuthal equidistant", new Legend(), grid, sites, routes, start)
         {
             SampleElevation = position => planet.Sample(position).Height
@@ -77,6 +77,7 @@ public static class Territory
         Array.Fill(stamps, -1);
         for (int i = 0; i < d.Length; i++)
         {
+            if (d.Geology is { } geo && (geo.Wet[i] != Wetland.None || geo.Form[i] is Landform.Sinkhole or Landform.SaltFlat)) continue;
             if (d.Cost[i] == 0 || d.Water[i] != 0 || d.Fresh[i] > 2 || d.Flood[i] > 60 || d.Slope[i] > 7 ||
                d.Temp[i] + d.Range[i] < 100 || d.Temp[i] < -25 || d.SoilDepth[i] < 20) continue;
             int count = 1, food = 0, wood = 0, game = 0, fish = 0, pasture = 0, stone = 0, ore = 0, source = -1;

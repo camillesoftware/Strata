@@ -6,6 +6,7 @@ using System.Collections.Generic;
 public partial class ExploreMap
 {
     internal string Following="";
+    internal int Report;
     internal FarmValley.Part SelectedPart;
     private ImageTexture? earth;
     private readonly List<(Vector2 p,float r,bool stone)> copse=[];
@@ -13,9 +14,10 @@ public partial class ExploreMap
     private static readonly Vector2 Half=new(.5f,.5f);
     internal void ResetValley()
     {
+        Plan=null;ResetPlanCamera();
         earth?.Dispose(); earth=null; copse.Clear();
         foreach(var t in crowns)t.Dispose();
-        crowns.Clear(); Valley=null; Following=""; LocalLot=LocalField=LocalFixture=-1;
+        crowns.Clear(); Valley=null; Following=""; Report=0; LocalLot=LocalField=LocalFixture=-1;
         SelectedPart=FarmValley.Part.Hall;
         QueueRedraw();
     }
@@ -78,7 +80,7 @@ public partial class ExploreMap
             var p=new Vector2(random.Next(-1200,1200),random.Next(-1200,1200));
             var q=v.Unwarp(p);
             if(Math.Abs(q.Y)<7 || Math.Abs(q.X-v.Bridges[0])<6 || Math.Abs(q.Y-v.Channel(q.X))<v.Width*.7f)continue;
-            if(Math.Abs(q.X)<145&&Math.Abs(q.Y)<33) continue;
+
             var a=v.Ground(q.X,q.Y);
             float density=Math.Clamp((a.Wood-.28f)*1.43f,.012f,.92f)*Math.Clamp(v.Rain/730f,.35f,1);
             bool stone=a.Stone>.4f&&random.NextSingle()<a.Stone;
@@ -103,6 +105,9 @@ public partial class ExploreMap
         foreach(var (p,r,stone) in copse)
         {
             if(!view.HasPoint(p))continue;
+            if(p.LengthSquared()<400*400 && v.History[SeasonIndex].Sites.Any(site=>site is {} h && h.At.DistanceSquaredTo(p)<2401 &&
+                (FarmValley.Court.Grow(3).HasPoint(h.Local(p)) ||
+                Geometry2D.GetClosestPointToSegment(p,h.At,h.Lane).DistanceTo(p)<4)))continue;
             if(!stone)Tree(p,r,(int)(p.X+p.Y));
             else
             {
@@ -132,10 +137,10 @@ public partial class ExploreMap
             if(j%4!=0) Tree(p+normal*(j%2==0?1:-1)*(v.Width*.5f+3+j%5),3+j%4,j);
             if(j%3==0)DrawLine(p+normal*2,p.Lerp(v.Stream[j+1],.6f)+normal*2,new("C7E5C884"),.48f);
         }
-        foreach(var line in v.Ditches)
+        if(v.Works[SeasonIndex].Stage>0)foreach(var line in v.Ditches)
         {
             Stroke(line,"526139",3.5f);
-            Stroke(line,"6FA9A2",1.85f);
+            Stroke(line,v.Works[SeasonIndex].Watered?"6FA9A2":"99764D",v.Works[SeasonIndex].Stage>=5?2.6f:1.85f);
         }
         foreach(var road in v.Tracks)
         {
@@ -155,14 +160,38 @@ public partial class ExploreMap
                 DrawLine(m-d,m+d,new("EDC185"),.56f);
             }
         }
+        DrawWorks(v,view);
+        var selected=Report==0 && LocalField>=0 && LocalField<v.Parcels.Count?v.Parcels[LocalField]:null;
+        var title=selected?.Register[SeasonIndex];
+        if(Report==0 && (LocalLot>=0 || Following!=""))
+        {
+            DrawSetTransform(ScreenPoint(Vector2.Zero),0,Vector2.One*Density);
+            foreach(var p in v.Parcels)
+            {
+                if(!p.Bounds.Intersects(view))continue;
+                var holding=p.Register[SeasonIndex];
+                if(holding.Owner is not {} owner)continue;
+                bool own=Following!=""?owner.Family==Following:owner.Site==LocalLot;
+                if(!own && (LocalLot<0 || holding.Worker!=LocalLot))continue;
+                var ring=p.Edge.Append(p.Edge[0]).ToArray();
+                DrawColoredPolygon(p.Edge,new Color(own?"55F5D236":"F9C45138"));
+                Stroke(ring,"20332E",4/Density);
+                Stroke(ring,own?"80FFE4":"FFCF65",2/Density);
+            }
+        }
+        if(selected?.JourneyAt(SeasonIndex).Path is {Length:>1} route)
+        {
+            DrawSetTransform(ScreenPoint(Vector2.Zero),0,Vector2.One*Density);
+            Stroke(route,"273828",4.5f/Density);
+            Stroke(route,"FFE398",2.1f/Density);
+            DrawCircle(route[0],5/Density,new("FFE398"));
+        }
         for(int i=0;i<v.Lots.Count;i++)
         {
             if(v.History[SeasonIndex].Sites[i] is not {} h)continue;
             if(!view.Grow(52).HasPoint(h.At))continue;
             DrawSetTransform(ScreenPoint(Vector2.Zero),0,Vector2.One*Density);
-            var door=h.At+new Vector2(1,-h.Side*h.House.H).Rotated(h.Angle);
-            var elbow=door.Lerp(h.Lane,.45f)+new Vector2(h.Plan%5-2,0).Rotated(h.Angle);
-            DrawPolyline([door,elbow,h.Lane],new(h.House.Occupied?"D3B985":"988D5C"),h.House.Occupied?1.55f:1.2f,true);
+            DrawPolyline([h.Door,h.Elbow,h.Lane],new(h.House.Occupied?"D3B985":"988D5C"),h.House.Occupied?1.55f:1.2f,true);
             DrawSetTransform(ScreenPoint(h.At),h.Angle,h.Axes*Density);
             DrawCourt(h);
             DrawSetTransform(ScreenPoint(h.At)-h.House.Area.GetCenter().Rotated(h.Angle)*2*Density,h.Angle,Vector2.One*2*Density);
@@ -181,6 +210,25 @@ public partial class ExploreMap
                 DrawRect(h.House.Area.Grow(.3f),new("52382C"),false,1.05f/Density);
         }
         DrawSetTransform(Vector2.Zero);
+        if(title?.Owner is {} holder)
+        {
+            void LabelHome(int index,string label,Color color,bool below=false)
+            {
+                var point=ScreenPoint(v.Lots[index].Door);
+                if(!new Rect2(Vector2.Zero,Size).HasPoint(point))return;
+                var font=GetThemeDefaultFont();
+                var width=font.GetStringSize(label,fontSize:14).X+18;
+                var pos=new Vector2(Math.Clamp(point.X-width*.5f,3,Math.Max(3,Size.X-width-3)),point.Y<46 || below && point.Y<Size.Y-46?point.Y+15:point.Y-41);
+                DrawCircle(point,6,new("182D2C"));DrawCircle(point,3.7f,color);
+                DrawRect(new Rect2(pos,new(width,26)),new("132828F0"));
+                DrawRect(new Rect2(pos,new(width,26)),color,false,1);
+                DrawString(font,pos+new Vector2(9,18),label,fontSize:14,modulate:color);
+            }
+            var who=title.Value;
+            if(who.Borrowed)LabelHome(holder.Site,$"Owner · {holder.Site+1}",new("80FFE4"),true);
+            int home=who.Worker<0?holder.Site:who.Worker;
+            LabelHome(home,who.Borrowed?$"Farmer · {home+1}":$"Home {home+1} · {holder.Family}",new("FFE398"));
+        }
     }
 
     private void PaintParcel(FarmValley v,FarmValley.Parcel f,FarmValley.Season a,Rect2 view)
@@ -202,7 +250,7 @@ public partial class ExploreMap
             float step=Density>2?1.5f:Math.Max(3,2.8f/Density);
             for(float y=y0+1.5f;y<y0+f.Span-1;y+=step)
             {
-                var row=FarmValley.Line(x0+1,x0+f.Length-1,12,x=>v.Warp(x,y));
+                var row=FarmValley.Line(x0+1,x0+f.Length-1,12,x=>v.FieldPoint(f,x,y));
                 DrawPolyline(row,new Color("49361F").Lerp(c,.72f+.21f*R()),Math.Min(2.6f,step*.43f),true);
             }
         }
@@ -211,7 +259,7 @@ public partial class ExploreMap
             for(float y=y0+4;y<y0+f.Span-3;y+=7)
             for(float x=x0+4;x<x0+f.Length-3;x+=7)
             {
-                var p=v.Warp(x,y);
+                var p=v.FieldPoint(f,x,y);
                 if(view.HasPoint(p))Tree(p,Math.Min(3.7f,1+a.Age*.57f),(int)x);
             }
         }
@@ -219,7 +267,7 @@ public partial class ExploreMap
         {
             for(int j=0;j<120*f.Area;j++)
             {
-                var p=v.Warp(x0+4+R()*(f.Length-8),y0+4+R()*(f.Span-8));
+                var p=v.FieldPoint(f,x0+4+R()*(f.Length-8),y0+4+R()*(f.Span-8));
                 float r=R();
                 if(!view.HasPoint(p))continue;
                 if(r<a.Cover*.35f) Tree(p,2.5f,j);
@@ -227,7 +275,7 @@ public partial class ExploreMap
             }
             for(int i=0;i<Math.Min(80,a.Animals-a.Sheltered);i++)
             {
-                var p=v.Warp(f.X+(R()-.5f)*f.Length*.5f,f.Y+(R()-.5f)*f.Span*.5f);
+                var p=v.FieldPoint(f,f.X+(R()-.5f)*f.Length*.5f,f.Y+(R()-.5f)*f.Span*.5f);
                 if(!view.HasPoint(p)) continue;
                 float r=a.Crop=="Cattle"?1:.6f;
                 DrawCircle(p+Half*r,r,new("38443299"));
@@ -238,7 +286,7 @@ public partial class ExploreMap
         if(a.Terrace)
             for(float y=y0+21;y<y0+f.Span-6;y+=21)
             {
-                var contour=FarmValley.Line(x0,x0+f.Length,8,x=>v.Warp(x,y));
+                var contour=FarmValley.Line(x0,x0+f.Length,8,x=>v.FieldPoint(f,x,y));
                 DrawPolyline(contour,new("706341"),1.7f,true);
                 DrawPolyline(contour,new("CCBD88"),.75f,true);
             }

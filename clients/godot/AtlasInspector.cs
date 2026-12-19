@@ -27,7 +27,53 @@ public partial class SurveyView
         }
         string kind = site != null ? $"{s.Legend.Sites[site.Type]} site" : d.Water[i] != 0 ?
             s.Legend.Water[d.Water[i]] : s.Legend.Biomes[d.Biome[i]];
+        if (d.Geology is { } geo && lens is "Landforms" or "Wetlands" or "Range age")
+            kind = geo.Describe(i);
         return $"{kind}  ·  {d.Height[i]:N0} m  ·  #{i}";
+    }
+
+    private void FindBelt(int setting)
+    {
+        if (relief == null) return;
+        for (int n = 1; n <= relief.Points.Length; n++)
+        {
+            int i = (globalIndex + n) % relief.Points.Length;
+            var p = relief.Points[i];
+            if (p.Setting != setting || p.Height <= 1000) continue;
+            if (relief.Setup.Evolved) { lens = "Range age"; RefreshAtlasImage(false); }
+            InspectAtlas(i, false);
+            return;
+        }
+        atlasStatus.Text = "No range above 1,000 m appears at this scale.";
+    }
+
+    private void ListLandscapes(Geology? geo)
+    {
+        landscapePicker.Clear();
+        landscapePicker.Visible = geo != null;
+        if (geo == null) return;
+        landscapePicker.AddItem("Find terrain…", 0);
+        foreach (var g in geo.Wet.Where(w => w != Wetland.None).GroupBy(w => w).OrderBy(g => g.Key))
+            landscapePicker.AddItem($"{Geology.Name(g.Key)} · {g.Count():N0} km²", 100 + (int)g.Key);
+        foreach (var g in geo.Form.GroupBy(f => f).OrderBy(g => g.Key))
+            landscapePicker.AddItem($"{Geology.Name(g.Key)} · {g.Count():N0} km²", 1 + (int)g.Key);
+    }
+
+    private void FindLandscape(int index)
+    {
+        if (index <= 0 || region?.Data.Geology is not { } geo) return;
+        int id = landscapePicker.GetItemId(index);
+        landscapePicker.Select(0);
+        for (int n = 1; n <= geo.Form.Length; n++)
+        {
+            int i = (regionIndex + n) % geo.Form.Length;
+            if (id >= 100 ? (int)geo.Wet[i] != id - 100 : (int)geo.Form[i] != id - 1) continue;
+            lens = id >= 100 ? "Wetlands" : "Landforms";
+            RefreshAtlasImage(false);
+            InspectAtlas(i, false);
+            globe.ScaleTo(Math.Max(4, globe.Zoom));
+            return;
+        }
     }
 
     private void NextAtlasSite()
@@ -50,6 +96,7 @@ public partial class SurveyView
             var p = relief.Points[i];
             var names = relief.Names;
             placeName.Text = names.Settings[p.Setting];
+            if (p.RangeAgeMa > 0) placeName.Text += $" · {p.RangeAgeMa} Ma";
             coordinates.Text = Coords(WorldRelief.At(i));
             featureText.Text = p.Height > 0 ? $"Land    ·    {p.Height:N0} m above sea level" : $"Ocean    ·    {Math.Abs(p.Height):N0} m deep";
             measurements.Text = $"Surface rock    {names.Rocks[p.Rock]}\nBasement    {names.Rocks[p.Basement]}\nSediment cover    {p.Cover:N0} m\n\nFractures    {p.Fracture} / 100\nIgneous intrusion    {p.Intrusion} / 100\nMineral potential    {p.Prospect} / 100";
@@ -80,6 +127,7 @@ public partial class SurveyView
             $"Temperature    {d.Temp[i] / 10d:F1} °C\nRainfall    {d.Rain[i]:N0} mm / year\n" +
             $"{l.Soils[d.Soil[i]]} soil    ·    {d.SoilDepth[i]} cm\n\n" +
             $"Flow    {d.Flow[i] * 1000L:N0} m³ / year\n{outlet}\nAquifer    {d.Aquifer[i]} / 100    ·    Flood {d.Flood[i]} / 100";
+        if (d.Geology is { } geo) measurements.Text = geo.Measurements(i) + "\n" + measurements.Text;
         deposits.Text = $"Food {d.Food[i]}    ·    Pasture {d.Pasture[i]}    ·    Timber {d.Timber[i]}\n" +
             $"Game {d.Game[i]}    ·    Fish {d.Fish[i]}    ·    Stone {d.Stone[i]}\n" +
             (d.Mineral[i] == 0 ? "No mapped deposit" : $"{l.Minerals[d.Mineral[i]]}    ·    {d.Stock[i]:N0} units");

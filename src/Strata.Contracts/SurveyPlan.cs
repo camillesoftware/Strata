@@ -7,7 +7,11 @@ public sealed record RegionalDraw(int Order, int Min, int Max, uint Seed, int Re
 public sealed record FieldPlan(TerrainField Field, string Unit, int Parent, int? Pin, bool Locked,
     RegionalDraw[] Draws, int Effective);
 
-public sealed record SurveyPlan(uint Seed, Position Center, bool ProtectCoast, FieldPlan[] Fields);
+public sealed record SurveyPlan(uint Seed, Position Center, bool ProtectCoast, FieldPlan[] Fields)
+{
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Evolved { get; init; }
+}
 
 public sealed record PhysicalManifest(string Format, int Version, string State, string Content,
     int ContentVersion, int RulesVersion, int PlanetVersion, int PhysicalVersion, SurveyMode Mode,

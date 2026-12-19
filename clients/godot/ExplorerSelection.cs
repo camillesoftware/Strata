@@ -50,7 +50,30 @@ public partial class SurveyView
     }
     private void FocusOn(MapPick p)
     {
-        if(explorerMap.Valley!=null){FocusLocal();return;}
+        if(explorerMap.Valley is {} v)
+        {
+            if(explorerMap.PlanVisible && v.Country.Shared && explorerMap.HousingLayer is 2 or 6 or 7)
+            {
+                PlayHistory(0,false);
+                for(int n=1;n<=v.Market.Length;n++)
+                {
+                    int t=(explorerMap.SeasonIndex+n)%v.Market.Length;
+                    var c=v.Market[t].Civic;
+                    if(c.Burned+c.Illness==0)continue;
+                    ChangeHousing(6);SeekHistory(t+1);return;
+                }
+                pickedPlace.Text="No fires or outbreaks in this replay";
+                return;
+            }
+            int id=v.Returns[explorerMap.SeasonIndex].Example;
+            if(explorerMap.Report==13 && id>=0)
+            {
+                PlayHistory(0,false);
+                VisitLocal(v.Parcels[id].Centre,true);
+            }
+            else FocusLocal();
+            return;
+        }
         if(p.Town>=0)
         {
             var t=CurrentPage.Towns[p.Town];

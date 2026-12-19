@@ -32,8 +32,10 @@ public partial class SurveyView
     private VBoxContainer atlasSettings = null!;
     private HFlowContainer regionTools = null!, planetTools = null!;
     private string lens = "Relief";
-    private static readonly string[] PlanetLayers = ["Relief", "Rock", "Fractures"];
-    private static readonly string[] RegionLayers = ["Relief", "Plants", "Biome", "Water", "Rain", "Food", "Deposits", "Rock", "Fractures"];
+    private CheckBox evolved = null!;
+    private OptionButton landscapePicker = null!;
+    private static readonly string[] PlanetLayers = ["Relief", "Rock", "Fractures", "Range age"];
+    private static readonly string[] RegionLayers = ["Relief", "Landforms", "Range age", "Wetlands", "Plants", "Biome", "Water", "Rain", "Food", "Deposits", "Rock", "Fractures"];
 
     private void BuildWorldAtlas(ScrollContainer workshop, Control bar)
     {
@@ -76,6 +78,7 @@ public partial class SurveyView
             atlasRules[f] = number;
         }
         var generate = Add(atlasSettings, new HFlowContainer());
+        evolved = Add(generate, new CheckBox { Text = "Geological history", ButtonPressed = true });
         applyWorld = ActionButton(generate, "Generate preview", ApplyWorldSettings);
         ActionButton(generate, "Random seed", () => atlasSeed.Text = GD.Randi().ToString(Inv));
         ActionButton(generate, "Reset terrain values", () =>
@@ -137,6 +140,8 @@ public partial class SurveyView
             globe.QueueRedraw();
         });
         nextSiteButton = ActionButton(regionTools, "Next site", NextAtlasSite);
+        landscapePicker = Add(regionTools, new OptionButton { AccessibilityName = "Find a landform or wetland" });
+        landscapePicker.ItemSelected += n => FindLandscape((int)n);
         findRiver = ActionButton(regionTools, "Find river", () => FindFeature(true));
         findDeposit = ActionButton(regionTools, "Find deposit", () => FindFeature(false));
         downstream = ActionButton(regionTools, "Downstream", () =>
@@ -153,6 +158,8 @@ public partial class SurveyView
         comparisonText = Text(side, "", true);
         planetTools = Add(side, new HFlowContainer());
         ActionButton(planetTools, "Highest point", () => { if (relief != null) InspectAtlas(relief.Summit, false); });
+        ActionButton(planetTools, "Young range", () => FindBelt(3));
+        ActionButton(planetTools, "Ancient range", () => FindBelt(4));
         ActionButton(planetTools, "Deepest point", () => { if (relief != null) InspectAtlas(relief.Trench, false); });
         ActionButton(planetTools, "Rift", () =>
         {
@@ -191,7 +198,7 @@ public partial class SurveyView
         {
             if (!uint.TryParse(atlasSeed.Text, NumberStyles.None, Inv, out uint world))
                 throw new ArgumentException("Enter a seed from 0 to 4294967295.");
-            var settings = new SurveyDraft();
+            var settings = new SurveyDraft { Evolved = evolved.ButtonPressed };
             foreach (var (f, box) in atlasRules)
             {
                 if (!int.TryParse(box.Text, NumberStyles.Integer, Inv, out int value))
@@ -217,6 +224,7 @@ public partial class SurveyView
             globalIndex = WorldRelief.Index(plan.Center);
             regionIndex = existing == null ? 0 : selected;
             atlasSeed.Text = plan.Seed.ToString(Inv);
+            evolved.ButtonPressed = plan.Evolved;
             var snapshot = SurveyDraft.Restore(plan).Snapshot();
             foreach (var (f, box) in atlasRules) box.Text = snapshot[f].ToString(Inv);
             atlasSettings.Visible = false;
@@ -253,6 +261,7 @@ public partial class SurveyView
         {
             findRiver.Disabled = !region!.Data.Water.Contains(4);
             findDeposit.Disabled = !region.Data.Mineral.Any(n => n > 0);
+            ListLandscapes(region.Data.Geology);
         }
         if (!ReferenceEquals(region, plantSurvey)) ClearPlantLayer();
         localScale = regional;
@@ -279,11 +288,16 @@ public partial class SurveyView
         foreach (var b in lenses)
         {
             b.Visible = localScale || PlanetLayers.Contains(b.Text);
+            if (b.Text is "Landforms" or "Wetlands" or "Range age")
+                b.Visible &= localScale ? shown?.Data.Geology != null : relief.Setup.Evolved;
             b.SetPressedNoSignal(lens == b.Text);
             b.AddThemeColorOverride("font_color", lens == b.Text ? Accent : Colors.White);
         }
         atlasKey.Text = lens switch
         {
+            "Landforms" => "Teal valleys · Mint floodplains · Ice blue glacial terrain · Orange young ranges · Violet ancient ranges · Gold passes",
+            "Range age" => "Last uplift in millions of years · Gold to orange 5–65 · Lilac to violet 180–700 · Grey outside mapped ranges",
+            "Wetlands" => "Turquoise marsh · Green swamp · Pink bog · Yellow fen · Lime mangrove · Peach salt marsh",
             "Plants" => WildRange ? "Wild presence · Slate absent. Teal to gold shows habitat fit where established." :
                 plantPeriod.Selected == 0 ? "Habitat fit · Slate unsuitable, teal low, gold high. Weather changes output, not habitat." :
                 "Potential yield per worker · Slate zero, teal low, gold regional maximum. No existing farm is implied.",
@@ -379,7 +393,7 @@ public partial class SurveyView
             return;
         }
         if (relief != null) { globe.GrabFocus(); return; }
-        await BuildPlanet(new SurveyDraft().Capture(5062, new(-16.33250803, -139.69979153)), null, null);
+        await BuildPlanet(new SurveyDraft { Evolved = true }.Capture(5062, new(-16.33250803, -139.69979153)), null, null);
     }
 
     private void ClearAtlas()
@@ -401,6 +415,7 @@ public partial class SurveyView
         foreach (var box in new[] { villageDate, villageTown, villageWard, dwelling, holding }) box.Clear();
         relief = null; region = null; preview = null; workshopBase = null;
         globe.ClearImage();
+        landscapePicker.Clear();
         ClearPlantLayer();
         atlasStatus.Text = atlasSummary.Text = atlasKey.Text = atlasZoom.Text = "";
         placeName.Text = coordinates.Text = measurements.Text = deposits.Text = featureText.Text = comparisonText.Text = "";

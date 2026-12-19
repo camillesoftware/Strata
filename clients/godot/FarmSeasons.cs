@@ -18,15 +18,16 @@ internal sealed partial class FarmValley
     {
         var s=f.Soil;
         if(s.Stone>.85f||s.Grade>51||f.Reach>1050||s.Wet>.91f) return "Wild";
-        if(s.Grade<16 && f.Reach<410 && s.Stone<.35f && s.Wood<.55f) return "Cattle";
+        if(s.Grade<16 && f.Reach<410 && s.Stone<.35f && s.Wood<.55f &&
+            f.Area*(1-f.Reach/750)*(1-s.Stone)*(1-.75f*Math.Min(.24f,s.Wood))*3200>=1500) return "Cattle";
         if(s.Wood>.41f||s.Grade>25||s.Stone>.52f) return "Goats";
         return "Sheep";
     }
     private void Simulate()
     {
         // One land budget. Tenure follows the parcel through rotation and rest.
-        float Cost(Parcel p)=>p.Centre.Length()+p.Soil.Grade*9+p.Soil.Stone*240+p.Soil.Wood*190+
-            (p.Y>River?100:0)-(p.Canal && Rain<700?190:0);
+        float Cost(Parcel p)=>p.Effort+270*Clearing(p,p.Soil.Wood)+p.Soil.Grade*6-
+            (p.Canal && Rain<700?130:0);
         var village=new Community(this);
         float support=1;
         var byCost=Parcels.OrderBy(Cost).ToArray();
@@ -36,42 +37,39 @@ internal sealed partial class FarmValley
         {
             var s=f.Soil;
             f.Use="Wild";
-            if(s.Wood>.79f||s.Stone>.85f) continue;
+            if(!float.IsFinite(f.Effort)||s.Wood>.79f||s.Stone>.85f) continue;
             bool watered=f.Canal||Rain>640;
             if(watered && orchards<Math.Max(1,Lots.Count/6) && Eligible(s,Crops[5]) &&
-                s.Grade>2 && f.Centre.Length()<410 && f.Area<2.3f)
+                s.Grade>2 && f.Effort<510 && f.Area<2.3f)
             { f.Use="Orchard"; orchards++; }
             else if(s.Wet>.42f && s.Wet<.83f && s.Grade<9 && s.Stone<.3f) f.Use="Hay";
             else if(Crops.Take(5).Any(c=>Eligible(s,c))&&s.Wood<.64f&&
-                (watered||Rain>410||s.Wet>.45f) && f.Id%8!=0) f.Use="Arable";
+                (watered||Rain>410||s.Wet>.45f||Rain>=305 && Eligible(s,Crops[2]))) f.Use="Arable";
             else f.Use=Herd(f);
             // Potential use stays tied to terrain. Labour is allocated anew each year.
         }
+        ReserveWorks();
+        var nation=Country.Shared?new Strata.Simulation.CountryEconomy(Seed,Country,
+            Trade==Strata.Simulation.MarketCase.CountrySiege,Plans[^1].Research):null;
+        var city=nation==null?new Strata.Simulation.CitySupply(Seed,Trade,Plans[^1].Research,Country):null;
         for(int year=0;year<Weather.Length;year++)
         {
-            var census=History[year]=village.Step(year+1,support);
-            float budget=census.Budget,worked=0,pasture=0;
-            var staffed=new bool[Parcels.Count];
-            // Keep established orchards when a shortage of adults forces land to rest.
-            foreach(var f in byCost.OrderByDescending(f=>year>0 && f.Years[year-1].Crop=="Orchard"))
-            {
-                if(f.Use=="Wild" || worked+f.Area>budget || year<(int)(f.Centre.Length()/70)+f.Id%6)continue;
-                if(Grazing(f.Use))
-                {
-                    if(pasture+f.Area>budget*.37f)continue;
-                    pasture+=f.Area;
-                }
-                staffed[f.Id]=true;
-                worked+=f.Area;
-            }
-            // Four growth stages. Each stage gets its own rain and diversion allowance.
+            var works=BeginWorks(year);
             float anomaly=R(.54f,1.45f);
+            bool route=nation?.SpringRoute(anomaly)??city!.SpringRoute(anomaly);
+            var census=History[year]=village.Step(year+1,support,route);
+            works.Knowledge=nation?.SpringKnowledge(anomaly)??city!.SpringKnowledge(anomaly);
+            Improve(works,census);
+            FishRiver(year,census,anomaly);
+            AllocateLand(year,census,village.Deaths,works.Watered);
+            // Four growth stages. Each stage gets its own rain and diversion allowance.
             float[] rain=[R(.16f,.25f),R(.11f,.23f),R(.05f,.21f),R(.04f,.12f)];
             float[] demand=[.14f,.31f,.36f,.19f];
             for(int j=0;j<4;j++) rain[j]*=Rain*anomaly;
             Weather[year]=anomaly*Rain;
-            Supply[year]=Weather[year]*Width*2.65f;
-            float[] supply=[.3f*Supply[year],.3f*Supply[year],.24f*Supply[year],.16f*Supply[year]];
+            float flow=works.Inflow=Weather[year]*Width*2.65f;
+            Supply[year]=flow+works.Stored;
+            float[] supply=[.3f*flow,.3f*flow,.24f*flow,.16f*flow];
             float taken=0;
             foreach(var f in byStream)
             {
@@ -80,8 +78,8 @@ internal sealed partial class FarmValley
                 float cover=last.Cover,loss=last.Loss,area=f.Area;
                 var actual=s with{Depth=s.Depth-loss};
                 string crop=f.Use;
-                int start=(int)(f.Centre.Length()/70)+f.Id%6;
-                if(!staffed[f.Id]) crop="Wild";
+                int start=f.Opened-1;
+                if(f.Register[year].Worker<0) crop="Wild";
                 // Households build contour banks only after several years of loss.
                 bool terrace=last.Terrace || (crop=="Arable" && s.Grade>=8 && loss>.07f);
                 if(crop=="Arable" && year>=4 && Enumerable.Range(year-4,4).All(i=>
@@ -90,11 +88,11 @@ internal sealed partial class FarmValley
                 if(crop=="Fallow" && last.Crop=="Fallow" && last.Age>=2) crop="Wild";
                 if(crop=="Arable")
                 {
-                    int rotation=(year-start+f.Id)%5;
-                    float moisture=.6f*Rain+(f.Canal?195:0)+90*s.Wet;
-                    float Fit(Profile c)=>c.Productivity-Math.Abs(c.Need-moisture)*.036f+
-                        (c.Name=="Oats"&&Rain>950?5:0)+(rotation==2 && c.Name=="Beans"?22:0)-
-                        (c.Name==last.Crop?6:0);
+                    int rotation=(year-start+(int)(Math.Abs(f.X+f.Y)/27)%4)%5;
+                    float moisture=.6f*Rain+(f.Canal && works.Watered?195:0)+90*s.Wet;
+                    float Fit(Profile c)=>c.Productivity-Math.Max(0,c.Need-moisture)*.085f+
+                        (c.Name=="Oats"&&Rain>950?5:0)+(rotation==2 && c.Name=="Beans"?13:0)-
+                        (c.Name==last.Crop?4:0);
                     crop=rotation==4?"Fallow":Crops.Take(5).Where(c=>Eligible(actual,c)).OrderByDescending(Fit)
                         .Select(c=>c.Name).FirstOrDefault()??"Fallow";
                 }
@@ -133,10 +131,14 @@ internal sealed partial class FarmValley
                         float need=demand[stage]*c.Need;
                         float available=soil+rain[stage]*Clamp(.91f-(terrace ? .003f : .009f)*s.Grade-.25f*s.Stone);
                         float deficit=Math.Max(0,need-available);
-                        // 1 mm over 1 ha = 10 cubic metres. 60% reaches the roots.
-                        float draw=f.Canal?Math.Min(supply[stage],deficit*area*10/.6f):0;
-                        supply[stage]-=draw; taken+=draw; water+=draw;
-                        available+=draw*.6f/(area*10);
+                        // The dam only releases water carried over from earlier years.
+                        float request=f.Canal && works.Watered?deficit*area*10/works.Efficiency:0;
+                        float direct=Math.Min(supply[stage],request);
+                        float released=Math.Min(works.Stored,request-direct);
+                        supply[stage]-=direct; works.Stored-=released; works.Released+=released;
+                        float draw=direct+released;
+                        taken+=draw; water+=draw;
+                        available+=draw*works.Efficiency/(area*10);
                         missing+=Math.Max(0,need-available);
                         yield*=1-(stage==2?.71f:.4f)*Clamp(1-available/need);
                         soil=Math.Clamp(available-need,0,capacity);
@@ -144,16 +146,24 @@ internal sealed partial class FarmValley
                     float maturity=crop=="Orchard"?Clamp(age/5f):1;
                     output=area*c.Productivity*yield*maturity*(1-.5f*s.Stone)*s.Sun;
                     if(terrace)output*=.94f;
+                    if(works.Grinding && crop is "Wheat" or "Barley" or "Oats" or "Millet")
+                    {
+                        // Rations recovered during processing, without increasing the field harvest.
+                        works.Flour+=output*.12f;
+                    }
                     if(crop!="Orchard") loss+=.00045f*s.Grade*anomaly*(1+s.Stone)*(terrace ? .35f : 1);
                     cover=crop=="Orchard"?maturity:.025f;
                 }
+                if(crop=="Wild")f.Register[year]=f.Register[year] with{Worker=-1};
                 f.Years[year]=new(crop,output,water,missing,cover,loss,age,animals,stored,terrace);
             }
             Withdrawn[year]=taken;
+            float unused=supply.Sum();
+            float saved=works.Stage>=4?Math.Min(unused,Capacity-works.Stored):0;
+            works.Stored+=saved;works.Spill=unused-saved;
             SettleStock(year);
-            float foodDemand=census.Sites.Sum(l=>l?.House.Demand??0);
-            float supplyRatio=Parcels.Sum(p=>p.Years[year].Yield)/Math.Max(1,foodDemand);
-            support=.6f*support+.4f*Clamp(supplyRatio);
+            Feed(year,census,anomaly,nation,city);
+            support=.38f*support+.62f*Food[year].Fed;
         }
     }
 }

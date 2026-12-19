@@ -134,6 +134,7 @@ public partial class SurveyView : Control
         brand.AddThemeColorOverride("font_color", Accent);
         explore = ActionButton(bar, "Create world & explore", () => _ = ExploreLand());
         optionsButton = ActionButton(bar, "Options", ToggleOptions);
+        StreetShortcut(bar);
         Add(body, options);
         ReadingOptions();
         status = Text(body, "Choose World atlas to inspect the planet or Generate land to create a regional survey.");
@@ -158,7 +159,41 @@ public partial class SurveyView : Control
         Style();
         Resized += HandleResize;
         optionsButton.GrabFocus();
-        if (args is ["--farm-test"]) FarmTests();
+        if(args.Length>0 && args[0] is "--world-init" or "--climate-init" or "--climate-basin" or "--world-worker" or "--world-households")GetTree().Quit(WorldJobs.Run(args));
+        else if(args is ["--river-basins"] or ["--river-smoke"]){PickMode(SurveyMode.WorldBuilder);OpenRiver(2,args[0]=="--river-smoke");}
+        else if(args is ["--climate"]){PickMode(SurveyMode.WorldBuilder);StartStreet(climate:true);}
+        else if(args is ["--production"]){PickMode(SurveyMode.WorldBuilder);StartStreet(climate:true,production:true);}
+        else if(args is ["--city-knowledge"] or ["--knowledge-smoke"])
+        {
+            PickMode(SurveyMode.WorldBuilder);
+            StartStreet(climate:true,production:true,people:true);
+        }
+        else if(args is ["--fields"]){PickMode(SurveyMode.WorldBuilder);StartStreet(climate:true,atField:true);}
+        else if(args is ["--wilds"])OpenWilds(false);
+        else if(args is ["--wilds-smoke"] or ["--wilds-preview",_])OpenWilds(true,args.Length==2?args[1]:null);
+        else if(args is ["--people"]){PickMode(SurveyMode.WorldBuilder);StartStreet(climate:true,people:true);}
+        else if(args is ["--climate-preview",var weatherShots]){PickMode(SurveyMode.WorldBuilder);StartStreet(weatherShots,climate:true);}
+        else if (args is ["--farm-test"]) FarmTests();
+        else if (args is ["--fps-preview", var fpsFolder]){PickMode(SurveyMode.WorldBuilder);StartStreet(fpsFolder);}
+        else if (args is ["--skelwick",var art]){PickMode(SurveyMode.WorldBuilder);StartStreet(collection:art);}
+            else if (args is ["--skelwick-houses",var homes]){PickMode(SurveyMode.WorldBuilder);StartStreet(collection:homes,houses:true);}
+            else if (args is ["--skelwick-interiors",var interiors]){PickMode(SurveyMode.WorldBuilder);StartStreet(collection:interiors,interiors:true);}
+        else if (args is ["--skelwick-wildlife",var nature]){PickMode(SurveyMode.WorldBuilder);StartStreet(collection:nature,wildlife:true);}
+        else if (args is ["--skelwick-objects",var objects]){PickMode(SurveyMode.WorldBuilder);StartStreet(collection:objects,objects:true);}
+        else if (args is ["--skelwick-preview",var exhibits,var artCaptures]){PickMode(SurveyMode.WorldBuilder);StartStreet(artCaptures,collection:exhibits);}
+        else if (args is ["--fps"]){PickMode(SurveyMode.WorldBuilder);StartStreet();}
+        else if (args is ["--world",var realm]){PickMode(SurveyMode.WorldBuilder);StartStreet(null,realm);}
+        else if (args is ["--world-preview",var saved,var worldCaptures]){PickMode(SurveyMode.WorldBuilder);StartStreet(worldCaptures,saved);}
+        else if (args is ["--walks-preview", var walkFolder]) MillenniumPreview(walkFolder,walking:true);
+        else if (args is ["--buildings-preview", var facilityFolder]) MillenniumPreview(facilityFolder,buildings:true);
+        else if (args is ["--transport-preview", var haulFolder]) MillenniumPreview(haulFolder,transport:true);
+        else if (args is ["--cultures-preview", var customsFolder]) MillenniumPreview(customsFolder,true);
+        else if (args is ["--millennium-preview", var imperialFolder]) MillenniumPreview(imperialFolder);
+        else if (args is ["--trades-preview", var tradesFolder]) TradesPreview(tradesFolder);
+        else if (args is ["--economy-preview", var econFolder]) EconomyPreview(econFolder);
+        else if (args is ["--country-preview", var countryFolder]) CountryPreview(countryFolder);
+        else if (args is ["--food-preview", var foodFolder]) FoodPreview(foodFolder);
+        else if (args is ["--terrain-preview", var terrainFolder]) FarmPreview(terrainFolder,true);
         else if (args is ["--farm-preview", var location]) FarmPreview(location);
         else if (args is ["--explorer-preview", var captures]) ExplorerPreview(captures);
         else if (args is ["--explorer-test"]) ExplorerSmoke();
@@ -175,6 +210,26 @@ public partial class SurveyView : Control
             PickMode(SurveyMode.WorldBuilder);
             if (args is ["--open", var path]) { file.Text = path; _ = RequestSurvey(true, true); }
             else if (args is ["--atlas"]) _ = ReturnToAtlas();
+            else if (args is ["--landworks"]) _=OpenValley(6,100,report:1);
+            else if (args is ["--cities"]) _=OpenValley(6,50,report:9);
+            else if (args is ["--plans"]) _=OpenValley(6,50,report:12);
+            else if (args is ["--society"]) _=OpenValley(6,50,report:12,society:true);
+            else if (args is ["--walks"]) OpenWalks();
+            else if (args is ["--buildings"]) OpenBuildings();
+            else if (args is ["--transport"]) OpenTransport();
+            else if (args is ["--cultures"]) OpenCustoms();
+            else if (args is ["--millennium"]) ShowEmpire();
+            else if (args is ["--trades"]) _=OpenTrades();
+            else if (args is ["--economy"]) _=OpenEconomy();
+            else if (args is ["--city-life"]) _=OpenCityLife();
+            else if (args is ["--country"]) _=OpenValley(6,305,report:9,country:true);
+            else if (args is ["--field-walk"]) _=OpenFieldWalk();
+            else if (args is ["--inheritance"]) _=OpenInheritance();
+            else if (args is ["--resettle"]) _=OpenReturns();
+            else if (args is ["--food"]) _=OpenValley(1,107,report:13);
+            else if (args is ["--realm"]) _=OpenValley(6,110,report:12,realm:true);
+            else if (args is ["--quarters"]) _=OpenValley(6,50,report:12,quarters:true);
+            else if (args is ["--growth"]) _=OpenValley(6,1,report:12,growth:true);
             else if (args is ["--homestead",var s,var y,var a] && int.TryParse(s,out int farmSeed) &&
                 farmSeed is >=1 and <=999999 && int.TryParse(y,out int farmYear) && int.TryParse(a,out int farmSite))
                 _=OpenValley(farmSeed,farmYear,farmSite);
@@ -399,7 +454,8 @@ public partial class SurveyView : Control
         string Describe(int k)
         {
             string walk = d.Cost[k] == 0 ? "Blocked" : $"{d.Cost[k]} min base cost";
-            return $"Cell {k} · {d.Height[k]} m\n{l.Rocks[d.Rock[k]]} · {l.Water[d.Water[k]]}\n{l.Biomes[d.Biome[k]]} · {d.Rain[k]} mm/yr\n{l.Soils[d.Soil[k]]} · {d.SoilDepth[k]} cm\n{l.Minerals[d.Mineral[k]]} · {d.Stock[k]} units\n{walk}";
+            string geography = d.Geology == null ? "" : d.Geology.Measurements(k) + "\n";
+            return geography + $"Cell {k} · {d.Height[k]} m\n{l.Rocks[d.Rock[k]]} · {l.Water[d.Water[k]]}\n{l.Biomes[d.Biome[k]]} · {d.Rain[k]} mm/yr\n{l.Soils[d.Soil[k]]} · {d.SoilDepth[k]} cm\n{l.Minerals[d.Mineral[k]]} · {d.Stock[k]} units\n{walk}";
         }
         facts.Text = Describe(selected) + (comparison is int other ? $"\n\nComparison\n{Describe(other)}\nElevation change {d.Height[selected] - d.Height[other]:+0;-0;0} m" : "");
         map.Mark(selected, comparison);

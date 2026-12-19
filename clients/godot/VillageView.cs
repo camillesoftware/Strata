@@ -29,6 +29,7 @@ public partial class SurveyView
         var root = Add(frame, new VBoxContainer());
         var bar = Add(root, new HFlowContainer());
         ActionButton(bar, "Back to atlas", CloseVillages);
+        StreetShortcut(bar);
         Text(bar, "EDRIN    /    SETTLEMENT ARCHIVE", true).AutowrapMode = TextServer.AutowrapMode.Off;
         findBook = ActionButton(bar, "Next building with records", NextRepository);
         Text(root, "Independent examples · seed 5062. Inspection leaves your survey and clock unchanged.");

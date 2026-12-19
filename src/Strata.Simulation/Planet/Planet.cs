@@ -162,7 +162,7 @@ public sealed class Planet
         return (coast - Sqrt(best), dx, dy, dz);
     }
     public readonly record struct Point(int Height, int Rock, int Setting, int Cover, int Basement,
-        int Fracture, int Intrusion, int Prospect);
+        int Fracture, int Intrusion, int Prospect, int RangeAgeMa = 0);
     public Point Sample(Position pos)
     {
         double l = Wrap(pos.Lon) * Rad, t = Clamp(pos.Lat, -90, 90) * Rad;
@@ -176,13 +176,19 @@ public sealed class Planet
         double shelf = Smooth(Unit((land + .15) / .16));
         double broad = Noise(y, x, z, 7.6), beds = Noise(z, y, x, 15.3) + Noise(x, z, y, 38) * .54;
         double basin = Unit(.46 - broad * 1.6 - .45 * beds - remnant - fold);
+        // Model time since the last uplift independently of the simulation calendar.
+        // Active folds can rejuvenate an older belt. Avoid a step at the map legend boundary.
+        double epoch = Rules.Evolved ? Unit(.5 + Noise(z, x, y, 9)) : 0;
+        int young = Nearest(5 + 60 * epoch), old = Nearest(180 + 520 * epoch);
+        double wear = Rules.Evolved ? Unit(remnant * 5) * (1 - Unit(fold * 5)) * old / 700d : 0;
         double grain = 0, ridge = 0, amp = 1;
         for (double f = 18; f < 24576; f *= 2.07)
         {
             double n = Noise(x, y, z, f);
-            grain += amp * n; ridge += amp * (.32 - Abs(n)); amp *= .62;
+            double detail = amp * (1 - wear * .96 * Unit((f - 35) / 160));
+            grain += detail * n; ridge += detail * (.32 - Abs(n)); amp *= .62;
         }
-        double mass = fold * 3600 + remnant * 1850 + fault * 460;
+        double mass = fold * 3600 + remnant * 1850 * (1 - .38 * wear) + fault * 460;
         double uplift = mass * Clamp(.72 + ridge * 1.38 + grain * .21, .05, 1.85);
         double volcano = arc * Unit(.45 + Noise(x, z, y, 58) * 2.6 + grain * .8) * 4900;
         double elevation = Mix(-4450 + grain * 880 + rift * 2250 - fold * 3400,
@@ -203,7 +209,8 @@ public sealed class Planet
         double prospect = Noise(z, x, y, 420) + .62 * Noise(x, y, z, 1290) + .34 * Noise(y, z, x, 2600);
         return new(height, rock, setting, sediment ? Max(1, Nearest(cover)) : 0, sediment ? basement : rock,
             Nearest(Unit(.6 * fold + .6 * rift + fault + .35 * remnant + .55 * arc) * 100),
-            Nearest(Unit(.5 + intrusion * .6) * 100), Nearest(Unit(.5 + prospect * .58) * 100));
+            Nearest(Unit(.5 + intrusion * .6) * 100), Nearest(Unit(.5 + prospect * .58) * 100),
+            !Rules.Evolved || height <= 0 ? 0 : setting switch { 3 => young, 4 => old, _ => 0 });
     }
 
     public Position Example(int setting)

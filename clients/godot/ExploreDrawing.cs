@@ -52,6 +52,8 @@ public partial class ExploreMap
         if (Page==null || World==null || Land==null || landTexture==null || planetTexture==null) return;
         labels.Clear(); pins.Clear();
         var viewport = new Rect2(Vector2.Zero,Size);
+        if(PlanVisible){DrawPlan();return;}
+        if(CityVisible){DrawCity(Valley!);return;}
         if(Valley!=null) DrawValley(Valley);
         else
         {

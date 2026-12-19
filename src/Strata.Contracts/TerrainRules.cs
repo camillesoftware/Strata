@@ -20,6 +20,7 @@ public sealed record TerrainRules
     };
 
     private readonly int[] values;
+    public bool Evolved { get; init; }
     public TerrainRules() : this(Enum.GetValues<TerrainField>().Select(f => Describe(f).Default).ToArray()) { }
     private TerrainRules(int[] values) => this.values = values;
     public int this[TerrainField field] => values[(int)field];
@@ -31,8 +32,8 @@ public sealed record TerrainRules
             throw new ArgumentOutOfRangeException(nameof(value), $"{spec.Label} requires {spec.Minimum} to {spec.Maximum} {spec.Unit}.");
         int[] next = (int[])values.Clone();
         next[(int)field] = value;
-        return new(next);
+        return new(next) { Evolved = Evolved };
     }
-    public string Fingerprint => string.Join("-", values);
+    public string Fingerprint => (Evolved ? "geo2-" : "") + string.Join("-", values);
     public bool Standard => Enum.GetValues<TerrainField>().All(f => this[f] == Describe(f).Default);
 }

@@ -42,10 +42,11 @@ internal sealed class Frontier
     }
 }
 
-internal sealed class Watershed
+internal sealed partial class Watershed
 {
     public const int Pad = 64;
     private readonly Planet world;
+    private readonly Geology? history;
     private readonly Position center;
     private readonly int columns, rows, W, H, N;
     private readonly int[] Offsets;
@@ -63,11 +64,15 @@ internal sealed class Watershed
         W = columns + 2 * Pad;
         H = rows + 2 * Pad;
         N = W * H;
+        if (world.Rules.Evolved) history = new Geology(N);
         Offsets = [-W, -1, 1, W, -W - 1, -W + 1, W - 1, W + 1];
         height = new int[N]; rock = new int[N]; cover = new int[N]; rain = new int[N];
         temp = new int[N]; range = new int[N]; runoff = new int[N]; cut = new int[N]; silt = new int[N];
         setting = new int[N]; basement = new int[N]; fracture = new int[N]; intrusion = new int[N]; prospect = new int[N];
     }
+
+    private static int Runoff(double mm, double heat, int material) =>
+        Nearest(mm * Clamp(.88 - Retention[material] - .017 * Max(0, heat) - 130 / mm, .04, .85));
 
     // Each sweep is independent. Start 1,200 km upwind to establish the rain shadow.
     private void Sweep(int y)
@@ -87,6 +92,7 @@ internal sealed class Watershed
             previous = z;
             if (n < 0) continue;
             height[i] = elev; rock[i] = pt.Rock; cover[i] = pt.Cover; setting[i] = pt.Setting;
+            if (history != null) history.RangeAgeMa[i] = pt.RangeAgeMa;
             basement[i] = pt.Basement; fracture[i] = pt.Fracture;
             intrusion[i] = pt.Intrusion; prospect[i] = pt.Prospect;
             double a = Abs(pos.Lat), s = Sin(a * PI / 180);
@@ -96,7 +102,7 @@ internal sealed class Watershed
             temp[i] = Nearest(heat * 10);
             range[i] = Nearest(season * 10);
             rain[i] = Nearest(mm);
-            runoff[i] = elev <= 0 ? 0 : Nearest(mm * Clamp(.88 - Retention[rock[i]] - .017 * Max(0, heat) - 130 / mm, .04, .85));
+            runoff[i] = elev <= 0 ? 0 : Runoff(mm, heat, rock[i]);
         }
     }
 
@@ -164,19 +170,38 @@ internal sealed class Watershed
     {
         var (down, flow, surface, order) = Drain();
         double[] load = new double[N];
+        int[]? banks = history == null ? null : new int[N];
         for (int k = N - 1; k >= 0; k--)
         {
             int i = order[k], j = down[i];
             if (j < 0) continue;
             int fall = surface[i] - surface[j];
             int loss = Min(height[i] - 1, (int)Floor(Softness[rock[i]] * Min(56, fall * .6) * Log(1 + flow[i] / 1400d) * .42));
+            if (history != null && flow[i] >= 15000 && fall > 0)
+            {
+                double duration = 1.25 + history.RangeAgeMa[i] / 700d;
+                loss = Min(height[i] - 1, Nearest(loss * duration));
+                // River incision destabilises soft banks. Use a separate pass so two
+                // channels sharing a bank cannot cut it twice in traversal order.
+                foreach (int delta in Offsets)
+                {
+                    int b = i + delta;
+                    if (height[b] <= height[i] || flow[b] >= 15000) continue;
+                    banks![b] = Max(banks[b], Min(height[b] - height[i], Nearest(loss * .38 * Softness[rock[b]])));
+                }
+            }
             int deposit = (int)Floor(Min(16, Min(load[i] * (fall < 3 ? .46 : .025), Max(0, surface[i] - height[i]) + 2)));
             cut[i] += loss;
             height[i] -= loss;
             silt[i] = deposit;
             load[j] += load[i] + loss - deposit;
         }
-        for (int i = 0; i < N; i++) height[i] += silt[i];
+        for (int i = 0; i < N; i++)
+        {
+            int retreat = Min(banks?[i] ?? 0, Max(0, height[i] - 1));
+            cut[i] += retreat;
+            height[i] += silt[i] - retreat;
+        }
     }
 
     private bool Inside(int i) => i >= Pad * W && i < (H - Pad) * W && i % W >= Pad && i % W < Pad + columns;
@@ -185,10 +210,11 @@ internal sealed class Watershed
     public Grid Run()
     {
         Parallel.For(0, H, new ParallelOptions { MaxDegreeOfParallelism = 8 }, Sweep);
+        if (history != null) Glaciate(history);
         Breach();
         Erode();
         var (down, flow, surface, _) = Drain();
-        var d = new Grid(columns, rows);
+        var d = new Grid(columns, rows) { Geology = history == null ? null : new Geology(columns * rows) };
         int[] localIntrusion = new int[d.Length], localProspect = new int[d.Length];
         (int[] Source, int[] Target)[] fields = [(height,d.Height),(rain,d.Rain),(temp,d.Temp),(range,d.Range),
             (runoff,d.Runoff),(cover,d.Cover),(cut,d.Cut),(rock,d.Rock),(setting,d.Setting),(basement,d.Basement),
@@ -202,6 +228,17 @@ internal sealed class Watershed
             int j = down[i];
             if (Inside(i)) d.Down[Index(i)] = j < 0 ? -1 : Inside(j) ? Index(j) : -2;
             else if (Inside(j)) d.Inflow[Index(j)] += flow[i];
+        }
+        if (history != null && d.Geology is { } geo)
+        {
+            for (int i = 0; i < d.Length; i++)
+            {
+                int j = (i / columns + Pad) * W + i % columns + Pad;
+                geo.RangeAgeMa[i] = history.RangeAgeMa[j];
+                geo.IceCut[i] = history.IceCut[j];
+                geo.Till[i] = history.Till[j];
+                d.Cut[i] += geo.IceCut[i];
+            }
         }
         Ecology.Develop(d, localIntrusion, localProspect, world.Rules);
         return d;

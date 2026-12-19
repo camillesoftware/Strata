@@ -98,7 +98,7 @@ public static class ValleyEditor
         if (parent.CellKm != 1 || plan.Edits is not { Length: >= 1 and <= Limit })
             throw new InvalidDataException($"Use a 1 km survey and 1–{Limit} edits per variant.");
 
-        var d = new Grid(p.Columns, p.RowCount);
+        var d = new Grid(p.Columns, p.RowCount) { Geology = p.Geology == null ? null : new Geology(p.Length) };
         // Copy only primary measurements. Secondary layers start empty so
         // cells changing from dry ground to lake lose their old walking costs.
         static void Copy(int[] src, int[] dst) => src.CopyTo(dst, 0);
@@ -106,6 +106,12 @@ public static class ValleyEditor
         Copy(p.Range,d.Range); Copy(p.Runoff,d.Runoff); Copy(p.Inflow,d.Inflow);
         Copy(p.Cover,d.Cover); Copy(p.Cut,d.Cut); Copy(p.Setting,d.Setting);
         Copy(p.Basement,d.Basement); Copy(p.Fracture,d.Fracture); Copy(p.Silt,d.Silt);
+        if (p.Geology is { } history && d.Geology is { } geo)
+        {
+            Copy(history.RangeAgeMa, geo.RangeAgeMa);
+            Copy(history.IceCut, geo.IceCut);
+            Copy(history.Till, geo.Till);
+        }
         var stock = (int[])p.Stock.Clone();
         var floors = new Dictionary<int,int>();
         foreach (var e in plan.Edits)

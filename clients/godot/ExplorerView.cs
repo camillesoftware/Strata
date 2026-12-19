@@ -30,6 +30,8 @@ public partial class SurveyView
 
     private void BuildExplorer(Control bar)
     {
+        ActionButton(bar,"Millennium",ShowEmpire);
+        StreetShortcut(bar);
         explorerEntry=ActionButton(bar,"Explore Edrin",()=>_ = OpenExplorer());
         Add(this,explorerScreen);
         explorerScreen.Visible=false;
@@ -53,16 +55,22 @@ public partial class SurveyView
             return menu;
         }
         placeHeader=Line(top,"STRATA   /   EDRIN    ",21);
+        StreetShortcut(top);
         valleyToggle=ActionButton(top,"Random village",SwitchVillage);
         localStrip=Add(top,new HBoxContainer {Visible=false});
         ActionButton(localStrip,"New land",()=>NewValley(Random.Shared.Next(1,1000000)));
-        seedBox=Add(localStrip,new SpinBox{MinValue=1,MaxValue=999999,Value=1,CustomMinimumSize=new(132,height),AccessibilityName="Land seed"});
+        seedBox=Add(localStrip,new SpinBox{MinValue=1,MaxValue=999999,Value=1,CustomMinimumSize=new(101,height),AccessibilityName="Land seed"});
         ActionButton(localStrip,"Generate",()=>NewValley((int)seedBox.Value));
         ActionButton(localStrip,"Fields",()=>Navigate(2));
         ActionButton(localStrip,"Village",()=>Navigate(3));
         ActionButton(localStrip,"House",()=>Navigate(4));
+        ActionButton(localStrip,"Food",()=>{if(!information.Visible)ToggleDetails();SelectWorks(13);});
+        ActionButton(localStrip,"City",()=>{if(!information.Visible)ToggleDetails();SelectWorks(9);});
+        ActionButton(localStrip,"Plans",()=>{if(!information.Visible)ToggleDetails();if(explorerMap.HousingLayer==3)ChangeHousing(0);SelectWorks(12);});
+        ActionButton(localStrip,"Society",()=>{if(!information.Visible)ToggleDetails();SelectWorks(12);ChangeHousing(3);});
         explorerMap.VisitLocal=VisitLocal;
         travelStrip=Add(top,new HBoxContainer());
+        ActionButton(travelStrip,"Millennium",ShowEmpire);
         ActionButton(travelStrip,"Planet",()=>Navigate(0));
         ActionButton(travelStrip,"Region",()=>Navigate(1));
         ActionButton(travelStrip,"Fields",()=>Navigate(2));
@@ -74,7 +82,7 @@ public partial class SurveyView
             InspectPoint(new(townsOrder[i]),false);
             Navigate(3);
         });
-        roofMenu=Menu(top,"Roof visibility",163,["Auto roofs","Hide roofs","Show roofs"],i=>
+        roofMenu=Menu(top,"Roof visibility",135,["Auto roofs","Hide roofs","Show roofs"],i=>
         {
             explorerMap.RoofMode=i;
             if(explorerMap.Valley!=null) { explorerMap.LocalFixture=-1;DescribeLocal(); }
@@ -82,10 +90,57 @@ public partial class SurveyView
                 InspectPoint(explorerMap.Selection with { Fixture=-1 },false);
             explorerMap.QueueRedraw(); explorerMap.GrabFocus();
         });
+        housingMenu=Menu(top,"City map layer",163,["Housing","Air exposure","Roof materials","Households","Growth","Quarters","Water & fire","Street traffic","Freight guilds","City trades"],ChangeHousing);
+        housingMenu.Visible=false;
         hideDetails=ActionButton(top,"Hide info",ToggleDetails);
-        explorerExit=ActionButton(top,"World atlas",()=>_ = LeaveExplorer());
+        explorerExit=ActionButton(top,"Atlas",()=>_ = LeaveExplorer());
         explorerStatus=Text(root,"Preparing Edrin…",true);
         explorerStatus.AccessibilityLive=AccessibilityServer.AccessibilityLiveMode.Polite;
+        cultureBar=Add(root,new HFlowContainer {Visible=false});
+        Line(cultureBar,"Starting culture");
+        firstCustom=Menu(cultureBar,"Starting culture",209,Customs,_=>ChangeCustom());
+        Line(cultureBar," From");
+        changeDate=Add(cultureBar,new SpinBox {MinValue=2,MaxValue=160,Value=40,
+            CustomMinimumSize=new(108,height),AccessibilityName="Year customs change"});
+        changeDate.ValueChanged+=_=>ChangeCustom();
+        laterCustom=Menu(cultureBar,"Culture after change",209,Customs,_=>ChangeCustom());
+        laterCustom.Select(2);
+        ActionButton(cultureBar,"City totals",CityTotals);
+        ActionButton(cultureBar,"Mobility",ShowMobility);
+        moverButton=ActionButton(cultureBar,"Follow a mover",FollowMover);
+        freightBar=Add(root,new HFlowContainer {Visible=false});
+        freightLaw=Menu(freightBar,"Freight charter",225,["Open hiring","Local only · from Y210","Port bonus · from Y210"],_=>ChangeTrade(tradeMenu.Selected));
+        firmMenu=Menu(freightBar,"Employer",215,["All freight firms",..Firms],SelectFleet);
+        findCarrier=ActionButton(freightBar,"Find carrier",()=>FindCarrier(0));
+        otherCity=ActionButton(freightBar,"Working away",()=>FindCarrier(1));
+        changedJob=ActionButton(freightBar,"Changed jobs",()=>FindCarrier(2));
+        seeBudget=ActionButton(freightBar,"Household",SeeBudget);
+        ActionButton(freightBar,"Overview",()=>SelectFleet(0));
+        ActionButton(freightBar,"City trades",()=>ChangeHousing(9));
+        tradesBar=Add(root,new HFlowContainer {Visible=false});
+        toolMenu=Menu(tradesBar,"Tool orders",203,["Mixed orders","Farms first · Y210","Frames first · Y210"],_=>ChangeTrade(tradeMenu.Selected));
+        shopMenu=Menu(tradesBar,"Business",190,["All businesses",..Shops],SelectShop);
+        findWorker=ActionButton(tradesBar,"Find worker",()=>FindJob(false));
+        newArrival=ActionButton(tradesBar,"New arrivals",()=>FindJob(true));
+        exitWorker=ActionButton(tradesBar,"Next departure",NextDeparture);
+        farmBooks=ActionButton(tradesBar,"Origin farm",ToggleHolding);
+        openBooks=ActionButton(tradesBar,"Household",SeeBudget);
+        ActionButton(tradesBar,"Overview",()=>SelectShop(0));
+        ActionButton(tradesBar,"Freight",()=>ChangeHousing(8));
+        villageBar=Add(root,new HFlowContainer{Visible=false});
+        Line(villageBar,"Inheritance");
+        firstLaw=Menu(villageBar,"Initial village inheritance",185,LawNames,_=>ChangeLaw());
+        Line(villageBar,"   From year");
+        lawDate=Add(villageBar,new SpinBox{MinValue=2,MaxValue=160,Value=60,
+            CustomMinimumSize=new(98,height),AccessibilityName="Inheritance reform year"});
+        lawDate.ValueChanged+=_=>ChangeLaw();
+        laterLaw=Menu(villageBar,"New village inheritance",185,LawNames,_=>ChangeLaw());
+        Line(villageBar," Reserve");
+        foodTarget=Menu(villageBar,"Reserve target",146,["0 months","2 months","4 months","6 months"],_=>ChangeLaw());
+        Line(villageBar," Vacant land");
+        vacantLaw=Menu(villageBar,"Rights after abandonment",170,VacantNames,_=>ChangeLaw());
+        ActionButton(villageBar,"Next return",NextReturn);
+        ActionButton(villageBar,"Next shortage",NextShortage);
 
         var row=Add(root,new HBoxContainer { SizeFlagsVertical=SizeFlags.ExpandFill });
         mapRow=row;
@@ -105,10 +160,30 @@ public partial class SurveyView
         explorerMap.FocusExited+=explorerMap.QueueRedraw;
         explorerMap.Resized+=explorerMap.Refit;
         Add(row,explorerMap);
+        explorerMap.InstallStreetLife();
         information=Add(row,new PanelContainer());
         information.AddThemeStyleboxOverride("panel",Surface("12222D","365360"));
         scrollInfo=Add(information,new ScrollContainer {FollowFocus=true,HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled});
         var side=Add(scrollInfo,new VBoxContainer {SizeFlagsHorizontal=SizeFlags.ExpandFill});
+        worksMenu=Menu(side,"Land, timber and cities",160,["Land & timber","Village improvements","Timber ledger","Pine wood","Oak wood","Willow wood","Iron mine","Windmill","Dam & irrigation","City & scholars","Grain accounts","Design history","City plans","Food & inheritance"],SelectWorks);
+        worksMenu.Visible=false;
+        tradeMenu=Menu(side,"Compare supply conditions",160,["Connected markets","Blockade · years 45–52","Isolated valley","No city granaries","Realm economy","Realm blockade · Y100–107","Shared country","Country blockade · Y320–327"],ChangeTrade);
+        realmMenu=Menu(side,"Territory supplying this city",160,["County · 2 provinces","Kingdom · 6 provinces","Empire · 12 provinces","Expansion and partition"],i=>ChangeRealm(i,roleMenu.Selected));
+        roleMenu=Menu(side,"Role of this city",160,["Merchant port","Capital","Regional market"],i=>ChangeRealm(realmMenu.Selected,i));
+        policyMenu=Menu(side,"City works and relief",160,["Regular public works","Defer works · Y210–249","Prevention · from Y210"],_=>ChangeTrade(tradeMenu.Selected));
+        policyMenu.Visible=false;
+        realmMenu.Select(2);
+        realmMenu.Visible=roleMenu.Visible=false;
+        tradeMenu.Visible=false;
+        groundMenu=Menu(side,"City terrain",160,["Marsh delta","Limestone ridge","Clay plain"],_=>ChangePlan());
+        supplyMenu=Menu(side,"Building materials",160,["Local materials","Timber only","Imported stone"],_=>ChangePlan());
+        windMenu=Menu(side,"Prevailing wind",160,["Wind   W → E","Wind   E → W","Wind   S → N","Wind   N → S"],ChangeWind);
+        groundMenu.Visible=supplyMenu.Visible=windMenu.Visible=false;
+        explorerMap.PlanPicked=InspectPlan;
+        tenantList=Menu(side,"Households at this address",160,[],i=>FollowFamily(tenantList.GetItemId(i)));
+        tenantList.Visible=false;
+        marketDay=Add(side,new CheckButton{Text="Market traffic",ButtonPressed=true,Visible=false});
+        marketDay.Toggled+=on=>explorerMap.StreetMotion=on;
         familyMenu=Menu(side,"Follow a family",160,[],SelectFamily);
         stockMenu=Menu(side,"Find livestock",160,["Find livestock","Cattle","Sheep","Goats","Chickens","Rabbits"],FindStock);
         stockMenu.Visible=familyMenu.Visible=false;
@@ -119,6 +194,8 @@ public partial class SurveyView
         pickedPlace=Text(side,"",true);
         focusPick=ActionButton(side,"Focus selection",()=>FocusOn(explorerMap.Selection));
         Add(side,new HSeparator());
+        worksChart=Add(side,new Control {CustomMinimumSize=new(160,92),Visible=false,MouseFilter=MouseFilterEnum.Ignore});
+        worksChart.Draw+=DrawWorksChart;
         pickedBody=Text(side);
         bookRow=Add(side,new HFlowContainer());
         recordPrev=ActionButton(bookRow,"Previous record",()=>ReadExplorerRecord(recordIndex-1));
@@ -127,7 +204,7 @@ public partial class SurveyView
         Add(side,new HSeparator());
         yearSummary=Text(side,"",true);
 
-        var nav=Add(root,new HFlowContainer());
+        var nav=mapControls=Add(root,new HFlowContainer());
         void Magnify(float factor) { explorerMap.ZoomAt(factor,explorerMap.Size/2); explorerMap.GrabFocus(); }
         ActionButton(nav," − ",()=>Magnify(1/1.6f)).AccessibilityName="Zoom out";
         ActionButton(nav," + ",()=>Magnify(1.6f)).AccessibilityName="Zoom in";
@@ -161,7 +238,15 @@ public partial class SurveyView
             hint.Visible=size.X*100/percent>=990;
             information.CustomMinimumSize=new(Math.Min(size.X*.42f,Math.Clamp(size.X*.25f,300,410)*percent/100f),0);
             townsMenu.CustomMinimumSize=new(195*percent/100f,height);
-            roofMenu.CustomMinimumSize=new(163*percent/100f,height);
+            roofMenu.CustomMinimumSize=new(135*percent/100f,height);
+            housingMenu.CustomMinimumSize=new(151*percent/100f,height);
+            toolMenu.CustomMinimumSize=shopMenu.CustomMinimumSize=new(192*percent/100f,height);
+            freightLaw.CustomMinimumSize=new(220*percent/100f,height);
+            firmMenu.CustomMinimumSize=new(190*percent/100f,height);
+            firstCustom.CustomMinimumSize=laterCustom.CustomMinimumSize=new(209*percent/100f,height);
+            firstLaw.CustomMinimumSize=laterLaw.CustomMinimumSize=new(178*percent/100f,height);
+            vacantLaw.CustomMinimumSize=new(170*percent/100f,height);
+            foodTarget.CustomMinimumSize=new(128*percent/100f,height);
             speedMenu.CustomMinimumSize=new(122*percent/100f,height);
         }
         explorerScreen.Resized+=Arrange;
@@ -245,8 +330,13 @@ public partial class SurveyView
         observedTown=null;
         explorerScreen.Visible=false;
         explorerMap.ClearExplorer(); townsMenu.Clear();
+        villageBar.Visible=false;
         pickedKind.Text=pickedName.Text=pickedBody.Text=pickedPlace.Text=recordBody.Text=yearSummary.Text=explorerStatus.Text="";
         townsOrder=[];
-        rollNames=[];familyMenu.Clear();stockMenu.Visible=familyMenu.Visible=false;
+        rollNames=[];familyMenu.Clear();tradeMenu.Visible=worksChart.Visible=worksMenu.Visible=stockMenu.Visible=familyMenu.Visible=false;
+        marketDay.Visible=policyMenu.Visible=realmMenu.Visible=roleMenu.Visible=groundMenu.Visible=supplyMenu.Visible=windMenu.Visible=housingMenu.Visible=false;
+        freightBar.Visible=tradesBar.Visible=false;
+        ShowCultureControls(false);
+        mapControls.Visible=focusPick.Visible=true;
     }
 }

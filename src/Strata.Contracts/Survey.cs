@@ -109,6 +109,8 @@ public sealed class Grid
     public int[] Fresh { get; init; }
     public int[] Coast { get; init; }
     public int[] Stock { get; init; }
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public Geology? Geology { get; init; }
 }
 
 public sealed record Survey(string Format, int Version, int PlanetVersion, uint Seed,

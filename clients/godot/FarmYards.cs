@@ -42,6 +42,7 @@ internal sealed partial class FarmValley
     private void SettleStock(int year)
     {
         var sites=History[year].Sites;
+        var works=Works[year];
         int[] order=Enumerable.Range(0,sites.Length).Where(i=>sites[i] is {House.Occupied:true} &&
             sites[i]!.Value.House.Kind!="Granary").OrderBy(i=>sites[i]!.Value.House.Kind=="Barn"?0:1)
             .ThenBy(i=>(i*373+Seed)%97).ToArray();
@@ -49,6 +50,8 @@ internal sealed partial class FarmValley
         {
             if(n==0)return prior with{Head=0};
             if(prior.Kind==species)return prior with{Head=n};
+            if(!prior.Exists && !works.Spend(species is "Chickens" or "Rabbits" ? new(0,0,1) : new(2,0,0),ref works.Yards))
+                return default;
             var shelter=new Shelter(species,n,year+1);
             Chronicle.Add((year+1,i,prior.Exists?$"The shelter became a {shelter.Label.ToLowerInvariant()}.":
                 $"Built a {shelter.Label.ToLowerInvariant()}."));
@@ -80,7 +83,9 @@ internal sealed partial class FarmValley
                 var lot=sites[i]!.Value;
                 if(lot.Stock.Fold.Head>0)continue;
                 int head=Math.Min(remaining,species=="Cattle"?4:10);
-                sites[i]=lot with{Stock=lot.Stock with{Fold=Keep(lot.Stock.Fold,species,head,i)}};
+                var fold=Keep(lot.Stock.Fold,species,head,i);
+                if(!fold.Exists)continue;
+                sites[i]=lot with{Stock=lot.Stock with{Fold=fold}};
                 remaining-=head;
             }
             int home=reserve-remaining;

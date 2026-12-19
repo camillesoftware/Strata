@@ -34,7 +34,7 @@ public partial class SurveyView
         if(chronicle==null) return;
         bool generated=explorerMap.Valley!=null;
         int year=generated?explorerMap.SeasonIndex+1:CurrentPage.Year;
-        bool first=year==(generated?1:chronicle.First),last=year==(generated?160:chronicle.Last);
+        bool first=year==(generated?1:chronicle.First),last=year==(explorerMap.Valley?.Market.Length??chronicle.Last);
         if(first && timeDirection<0 || last && timeDirection>0) timeDirection=0;
         yearsBar.SetValueNoSignal(year);
         clockYear.Text=$"Year {year}   ";
@@ -46,6 +46,21 @@ public partial class SurveyView
         if(explorerMap.Valley is {} valley)
         {
             var roll=valley.History[year-1];
+            if(explorerMap.PlanVisible)
+            {
+                explorerStatus.Text=$"{state}   /   Seed {valley.Seed}   ·   {valley.Market[year-1].People:N0} residents   ·   Click a district or roof   ·   Wheel to zoom   ·   Right-click to reset";
+                return;
+            }
+            if(explorerMap.CityVisible)
+            {
+                if(valley.Country.Shared && explorerMap.Report!=13)
+                {
+                    explorerStatus.Text=$"{state}   /   Seed {valley.Seed}   ·   Choose a role to follow a city   ·   Plans opens its streets   ·   One ration feeds one person for a month";
+                    return;
+                }
+                explorerStatus.Text=$"{state}   /   {valley.Name}  ·  Seed {valley.Seed}  ·  {roll.Count} villagers  ·  Grain in monthly rations  ·  Choose Village to return";
+                return;
+            }
             explorerStatus.Text=$"{state}   /   {valley.Name}  ·  Seed {valley.Seed}  ·  {roll.Count} people  ·  {roll.Homes} occupied homes  ·  {roll.Empty} vacant  ·  {roll.Built} built  ·  {valley.Weather[year-1]:N0} mm rain";
             return;
         }
@@ -105,7 +120,7 @@ public partial class SurveyView
         if(explorerMap.Valley!=null)
         {
             if(year!=explorerMap.SeasonIndex+1)explorerMap.LocalFixture=-1;
-            explorerMap.SeasonIndex=Math.Clamp(year-1,0,159);
+            explorerMap.SeasonIndex=Math.Clamp(year-1,0,explorerMap.Valley.Market.Length-1);
             DescribeLocal(); RefreshClock(); return;
         }
         int target=Math.Clamp(year,chronicle.First,chronicle.Last);

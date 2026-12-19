@@ -51,5 +51,6 @@ public sealed partial class SurveyDraft
         Revision++;
         return field;
     }
-    public TerrainRules Snapshot() => fields.Aggregate(new TerrainRules(), (r, p) => r.With(p.Key, p.Value.Effective));
+    public bool Evolved { get; init; }
+    public TerrainRules Snapshot() => fields.Aggregate(new TerrainRules { Evolved = Evolved }, (r, p) => r.With(p.Key, p.Value.Effective));
 }
